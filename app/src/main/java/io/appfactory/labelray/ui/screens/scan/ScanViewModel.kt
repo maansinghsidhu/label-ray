@@ -12,7 +12,6 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
-import io.appfactory.labelray.data.repository.ScanHistoryRepository
 import io.appfactory.labelray.data.repository.resolveEffectiveProfilesForScan
 import io.appfactory.labelray.domain.engine.IngredientMatcher
 import io.appfactory.labelray.domain.engine.ScanMetadata
