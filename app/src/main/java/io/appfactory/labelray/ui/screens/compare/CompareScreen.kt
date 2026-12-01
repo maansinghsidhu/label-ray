@@ -141,16 +141,35 @@ fun CompareScreen(
         item { Spacer(modifier = Modifier.padding(bottom = 16.dp)) }
     }
 
+    CompareDialogsHost(
+        state = state,
+        pendingDeleteScanId = pendingDeleteScanId,
+        pendingDeleteBarcodeId = pendingDeleteBarcodeId,
+        onAction = viewModel::dispatch,
+        onDismissScan = { pendingDeleteScanId = null },
+        onDismissBarcode = { pendingDeleteBarcodeId = null },
+    )
+}
+
+@Composable
+private fun CompareDialogsHost(
+    state: CompareUiState,
+    pendingDeleteScanId: Long?,
+    pendingDeleteBarcodeId: String?,
+    onAction: (CompareAction) -> Unit,
+    onDismissScan: () -> Unit,
+    onDismissBarcode: () -> Unit,
+) {
     val scanToDelete = state.savedScans.firstOrNull { it.id == pendingDeleteScanId }
     if (scanToDelete != null) {
         ConfirmDeleteDialog(
             title = "Delete Saved Scan?",
             body = "Remove \"${scanToDelete.productName}\" from your offline scan history?",
             onConfirm = {
-                pendingDeleteScanId = null
-                viewModel.dispatch(CompareAction.DeleteScan(scanToDelete.id))
+                onDismissScan()
+                onAction(CompareAction.DeleteScan(scanToDelete.id))
             },
-            onDismiss = { pendingDeleteScanId = null },
+            onDismiss = onDismissScan,
         )
     }
     val barcodeToDelete = state.barcodeMemory.firstOrNull { it.barcode == pendingDeleteBarcodeId }
@@ -159,10 +178,10 @@ fun CompareScreen(
             title = "Remove Saved Barcode?",
             body = "Forget local barcode ${barcodeToDelete.barcode} (${barcodeToDelete.productName})?",
             onConfirm = {
-                pendingDeleteBarcodeId = null
-                viewModel.dispatch(CompareAction.DeleteBarcode(barcodeToDelete.barcode))
+                onDismissBarcode()
+                onAction(CompareAction.DeleteBarcode(barcodeToDelete.barcode))
             },
-            onDismiss = { pendingDeleteBarcodeId = null },
+            onDismiss = onDismissBarcode,
         )
     }
 }

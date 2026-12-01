@@ -73,96 +73,36 @@ fun SettingsScreen(
             if (uri != null) viewModel.importBackupFromUri(context, uri)
         }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize().statusBarsPadding().imePadding().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item {
-            Text(
-                text = "Settings",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.semantics { heading() },
-            )
-        }
-        item {
-            AccountAndSyncCard(
-                state = state,
-                onOpenAuthScreen = onOpenAuthScreen,
-                onSyncProfiles = { viewModel.dispatch(SettingsAction.SyncProfilesNow) },
-                onRequestLogout = { showLogoutConfirm = true },
-                onRequestDeleteAccount = { deleteAccountStep = 1 },
-                onClearMessage = { viewModel.dispatch(SettingsAction.ClearAuthStatus) },
-            )
-        }
-        item {
-            SubscriptionSummaryCard(
-                tier = state.tier,
-                onManagePlans = onOpenPlansScreen,
-            )
-        }
-        item {
-            PreferencesSectionCard(
-                state = state,
-                onSelectTheme = { viewModel.dispatch(SettingsAction.SetThemePreference(it)) },
-                onSelectDefaultMode = { viewModel.dispatch(SettingsAction.SetDefaultScanMode(it)) },
-                onToggleDynamic = { viewModel.dispatch(SettingsAction.SetUseDynamicColor(it)) },
-                onToggleHaptics = { viewModel.dispatch(SettingsAction.SetAllergenHaptics(it)) },
-                onToggleAutoSave = { viewModel.dispatch(SettingsAction.SetAutoSaveScans(it)) },
-            )
-        }
-        item {
-            DataAndPrivacySectionCard(
-                savedScanCount = state.savedScanCount,
-                onExportJson = {
-                    try {
-                        exportLauncher.launch("labelray-backup.json")
-                    } catch (_: ActivityNotFoundException) {
-                        onShowSnackbar("No document saver available on this device.")
-                    }
-                },
-                onImportJson = {
-                    try {
-                        importLauncher.launch(arrayOf("application/json", "text/*"))
-                    } catch (_: ActivityNotFoundException) {
-                        onShowSnackbar("No file picker available on this device.")
-                    }
-                },
-                onRequestClearCache = { showClearCacheConfirm = true },
-                onOpenPrivacy = { showPrivacyDialog = true },
-                onOpenTerms = { showTermsDialog = true },
-            )
-        }
-        item {
-            AboutAndGrowthSectionCard(
-                onRateApp = {
-                    if (!SettingsExternalActions.openRateApp(context)) {
-                        onShowSnackbar("No app store or browser available to open rating page.")
-                    }
-                },
-                onShareApp = {
-                    if (!SettingsExternalActions.shareApp(context)) {
-                        onShowSnackbar("No share sheet handler available on this device.")
-                    }
-                },
-                onSendFeedback = {
-                    if (!SettingsExternalActions.sendFeedback(context)) {
-                        onShowSnackbar("No email app configured. Reach us at support@appfactory.io.")
-                    }
-                },
-                onOpenLicenses = { showLicensesDialog = true },
-            )
-        }
-        item {
-            DeveloperPreviewSectionCard(
-                expanded = developerExpanded,
-                tier = state.tier,
-                isBillingLive = state.isBillingLive,
-                onToggleExpanded = { developerExpanded = !developerExpanded },
-                onToggleProPreview = { viewModel.dispatch(SettingsAction.ToggleProPreview(it)) },
-            )
-        }
-        item { Spacer(modifier = Modifier.padding(bottom = 16.dp)) }
-    }
+    SettingsContentList(
+        state = state,
+        developerExpanded = developerExpanded,
+        onAction = viewModel::dispatch,
+        onOpenAuthScreen = onOpenAuthScreen,
+        onOpenPlansScreen = onOpenPlansScreen,
+        onToggleDeveloper = { developerExpanded = !developerExpanded },
+        onRequestLogout = { showLogoutConfirm = true },
+        onRequestDeleteAccount = { deleteAccountStep = 1 },
+        onExportJson = {
+            try {
+                exportLauncher.launch("labelray-backup.json")
+            } catch (_: ActivityNotFoundException) {
+                onShowSnackbar("No document saver available on this device.")
+            }
+        },
+        onImportJson = {
+            try {
+                importLauncher.launch(arrayOf("application/json", "text/*"))
+            } catch (_: ActivityNotFoundException) {
+                onShowSnackbar("No file picker available on this device.")
+            }
+        },
+        onRequestClearCache = { showClearCacheConfirm = true },
+        onOpenPrivacy = { showPrivacyDialog = true },
+        onOpenTerms = { showTermsDialog = true },
+        onOpenLicenses = { showLicensesDialog = true },
+        onShowSnackbar = onShowSnackbar,
+        modifier = modifier,
+    )
 
     SettingsDialogsHost(
         showLogoutConfirm = showLogoutConfirm,
@@ -179,6 +119,107 @@ fun SettingsScreen(
         onDismissPrivacy = { showPrivacyDialog = false },
         onDismissTerms = { showTermsDialog = false },
         onDismissLicenses = { showLicensesDialog = false },
+    )
+}
+
+@Composable
+private fun SettingsContentList(
+    state: SettingsUiState,
+    developerExpanded: Boolean,
+    onAction: (SettingsAction) -> Unit,
+    onOpenAuthScreen: () -> Unit,
+    onOpenPlansScreen: () -> Unit,
+    onToggleDeveloper: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+    onExportJson: () -> Unit,
+    onImportJson: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    onOpenTerms: () -> Unit,
+    onOpenLicenses: () -> Unit,
+    onShowSnackbar: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize().statusBarsPadding().imePadding().padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text(
+                text = "Settings",
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
+        item {
+            AccountAndSyncCard(
+                state = state,
+                onOpenAuthScreen = onOpenAuthScreen,
+                onSyncProfiles = { onAction(SettingsAction.SyncProfilesNow) },
+                onRequestLogout = onRequestLogout,
+                onRequestDeleteAccount = onRequestDeleteAccount,
+                onClearMessage = { onAction(SettingsAction.ClearAuthStatus) },
+            )
+        }
+        item { SubscriptionSummaryCard(tier = state.tier, onManagePlans = onOpenPlansScreen) }
+        item {
+            PreferencesSectionCard(
+                state = state,
+                onSelectTheme = { onAction(SettingsAction.SetThemePreference(it)) },
+                onSelectDefaultMode = { onAction(SettingsAction.SetDefaultScanMode(it)) },
+                onToggleDynamic = { onAction(SettingsAction.SetUseDynamicColor(it)) },
+                onToggleHaptics = { onAction(SettingsAction.SetAllergenHaptics(it)) },
+                onToggleAutoSave = { onAction(SettingsAction.SetAutoSaveScans(it)) },
+            )
+        }
+        item {
+            DataAndPrivacySectionCard(
+                savedScanCount = state.savedScanCount,
+                onExportJson = onExportJson,
+                onImportJson = onImportJson,
+                onRequestClearCache = onRequestClearCache,
+                onOpenPrivacy = onOpenPrivacy,
+                onOpenTerms = onOpenTerms,
+            )
+        }
+        item { SettingsAboutGrowthItem(onOpenLicenses = onOpenLicenses, onShowSnackbar = onShowSnackbar) }
+        item {
+            DeveloperPreviewSectionCard(
+                expanded = developerExpanded,
+                tier = state.tier,
+                isBillingLive = state.isBillingLive,
+                onToggleExpanded = onToggleDeveloper,
+                onToggleProPreview = { onAction(SettingsAction.ToggleProPreview(it)) },
+            )
+        }
+        item { Spacer(modifier = Modifier.padding(bottom = 16.dp)) }
+    }
+}
+
+@Composable
+private fun SettingsAboutGrowthItem(
+    onOpenLicenses: () -> Unit,
+    onShowSnackbar: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    AboutAndGrowthSectionCard(
+        onRateApp = {
+            if (!SettingsExternalActions.openRateApp(context)) {
+                onShowSnackbar("No app store or browser available to open rating page.")
+            }
+        },
+        onShareApp = {
+            if (!SettingsExternalActions.shareApp(context)) {
+                onShowSnackbar("No share sheet handler available on this device.")
+            }
+        },
+        onSendFeedback = {
+            if (!SettingsExternalActions.sendFeedback(context)) {
+                onShowSnackbar("No email app configured. Reach us at support@appfactory.io.")
+            }
+        },
+        onOpenLicenses = onOpenLicenses,
     )
 }
 
@@ -289,38 +330,51 @@ private fun SettingsDialogsHost(
         )
     }
     if (showClearCacheConfirm) {
-        AlertDialog(
-            onDismissRequest = onDismissClearCache,
-            title = { Text("Clear Saved Scan Cache?") },
-            text = {
-                Text(
-                    "Remove all ${state.savedScanCount} saved scan entries from local history? " +
-                        "Your dietary profiles and barcode memory stay intact.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+        ClearCacheConfirmDialog(
+            savedScanCount = state.savedScanCount,
+            onConfirmClear = {
+                onDismissClearCache()
+                viewModel.dispatch(SettingsAction.ClearCachedScans)
             },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        onDismissClearCache()
-                        viewModel.dispatch(SettingsAction.ClearCachedScans)
-                    },
-                    colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError,
-                    ),
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text("Clear Scans") }
-            },
-            dismissButton = {
-                TextButton(onClick = onDismissClearCache, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Cancel")
-                }
-            },
+            onDismiss = onDismissClearCache,
         )
     }
     if (showPrivacyDialog) PrivacyPolicyDialog(onDismiss = onDismissPrivacy)
     if (showTermsDialog) TermsOfServiceDialog(onDismiss = onDismissTerms)
     if (showLicensesDialog) OpenSourceLicensesDialog(onDismiss = onDismissLicenses)
+}
+
+@Composable
+private fun ClearCacheConfirmDialog(
+    savedScanCount: Int,
+    onConfirmClear: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Clear Saved Scan Cache?") },
+        text = {
+            Text(
+                "Remove all $savedScanCount saved scan entries from local history? " +
+                    "Your dietary profiles and barcode memory stay intact.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirmClear,
+                colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text("Clear Scans") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Cancel")
+            }
+        },
+    )
 }

@@ -128,19 +128,38 @@ fun ProfilesScreen(
         item { Spacer(modifier = Modifier.padding(bottom = 16.dp)) }
     }
 
+    ProfilesDialogsHost(
+        state = state,
+        showAddMemberDialog = showAddMemberDialog,
+        pendingDeleteMemberId = pendingDeleteMemberId,
+        onAction = viewModel::dispatch,
+        onDismissAddMember = { showAddMemberDialog = false },
+        onDismissDeleteMember = { pendingDeleteMemberId = null },
+    )
+}
+
+@Composable
+private fun ProfilesDialogsHost(
+    state: ProfilesUiState,
+    showAddMemberDialog: Boolean,
+    pendingDeleteMemberId: Long?,
+    onAction: (ProfilesAction) -> Unit,
+    onDismissAddMember: () -> Unit,
+    onDismissDeleteMember: () -> Unit,
+) {
     if (showAddMemberDialog) {
         AddFamilyMemberDialog(
-            onDismiss = { showAddMemberDialog = false },
+            onDismiss = onDismissAddMember,
             onAdd = { name, presets, customTerms ->
-                showAddMemberDialog = false
-                viewModel.dispatch(ProfilesAction.AddFamilyMember(name, presets, customTerms))
+                onDismissAddMember()
+                onAction(ProfilesAction.AddFamilyMember(name, presets, customTerms))
             },
         )
     }
     val memberToDelete = state.profiles.firstOrNull { it.id == pendingDeleteMemberId }
     if (memberToDelete != null) {
         AlertDialog(
-            onDismissRequest = { pendingDeleteMemberId = null },
+            onDismissRequest = onDismissDeleteMember,
             title = { Text("Remove Family Profile?") },
             text = {
                 Text(
@@ -151,8 +170,8 @@ fun ProfilesScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        pendingDeleteMemberId = null
-                        viewModel.dispatch(ProfilesAction.DeleteMember(memberToDelete.id))
+                        onDismissDeleteMember()
+                        onAction(ProfilesAction.DeleteMember(memberToDelete.id))
                     },
                     colors =
                     ButtonDefaults.buttonColors(
@@ -164,14 +183,14 @@ fun ProfilesScreen(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { pendingDeleteMemberId = null },
+                    onClick = onDismissDeleteMember,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) { Text("Cancel") }
             },
         )
     }
     state.selectedGlossaryEntry?.let { entry ->
-        GlossaryDetailDialog(entry) { viewModel.dispatch(ProfilesAction.SelectGlossaryEntry(null)) }
+        GlossaryDetailDialog(entry) { onAction(ProfilesAction.SelectGlossaryEntry(null)) }
     }
 }
 

@@ -167,24 +167,13 @@ class SettingsViewModel(
         )
 
     fun dispatch(action: SettingsAction) {
-        when (action) {
-            is SettingsAction.ToggleProPreview,
-            is SettingsAction.SelectPlan,
-            SettingsAction.ActivateSelectedPlan,
-            SettingsAction.RestorePurchases,
-            is SettingsAction.SetThemePreference,
-            is SettingsAction.SetUseDynamicColor,
-            is SettingsAction.SetAllergenHaptics,
-            is SettingsAction.SetAutoSaveScans,
-            is SettingsAction.SetDefaultScanMode,
-            SettingsAction.ClearCachedScans,
-            SettingsAction.ClearLocalFeedback,
-            -> dispatchSettingsAndPlans(action)
-            else -> dispatchAccountAction(action)
-        }
+        if (dispatchPlanAction(action)) return
+        if (dispatchPrefAction(action)) return
+        if (dispatchAuthSignInAction(action)) return
+        dispatchSessionAction(action)
     }
 
-    private fun dispatchSettingsAndPlans(action: SettingsAction) {
+    private fun dispatchPlanAction(action: SettingsAction): Boolean {
         when (action) {
             is SettingsAction.ToggleProPreview ->
                 viewModelScope.launch {
@@ -211,6 +200,13 @@ class SettingsViewModel(
                             else -> "No previous Pro purchase found; Free features remain ready."
                         }
                 }
+            else -> return false
+        }
+        return true
+    }
+
+    private fun dispatchPrefAction(action: SettingsAction): Boolean {
+        when (action) {
             is SettingsAction.SetThemePreference ->
                 viewModelScope.launch { preferencesRepository.setThemePreference(action.preference) }
             is SettingsAction.SetUseDynamicColor ->
@@ -227,11 +223,12 @@ class SettingsViewModel(
                     localFeedback.value = "Cleared saved scan history cache."
                 }
             SettingsAction.ClearLocalFeedback -> localFeedback.value = null
-            else -> Unit
+            else -> return false
         }
+        return true
     }
 
-    private fun dispatchAccountAction(action: SettingsAction) {
+    private fun dispatchAuthSignInAction(action: SettingsAction): Boolean {
         when (action) {
             is SettingsAction.SignInWithGoogle ->
                 viewModelScope.launch {
@@ -266,6 +263,13 @@ class SettingsViewModel(
                     val res = accountAuthRepository.signInLocalProfile(action.displayName, action.email)
                     if (res is AuthResult.Success) action.onSuccess()
                 }
+            else -> return false
+        }
+        return true
+    }
+
+    private fun dispatchSessionAction(action: SettingsAction) {
+        when (action) {
             SettingsAction.SyncProfilesNow ->
                 viewModelScope.launch {
                     accountAuthRepository.syncProfiles(profileRepository.getProfilesOnce())

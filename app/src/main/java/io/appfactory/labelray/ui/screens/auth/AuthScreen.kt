@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -275,7 +276,6 @@ fun LabelRayAuthHeroVisual(modifier: Modifier = Modifier) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PlayAuthFormsCard(
     state: SettingsUiState,
@@ -301,121 +301,42 @@ private fun PlayAuthFormsCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(
-                onClick = onGoogleSignIn,
-                enabled = !isBusy,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-            ) {
-                Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(if (isBusy) "Signing In..." else "Continue with Google")
-            }
+            GoogleSignInButton(isBusy = isBusy, onClick = onGoogleSignIn)
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                HorizontalDivider(modifier = Modifier.weight(1f))
-                Text(
-                    "or with email",
-                    style = MonoCodeStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                HorizontalDivider(modifier = Modifier.weight(1f))
-            }
+            AuthModeChipsAndDivider(
+                isCreateMode = isCreateMode,
+                onSelectMode = { create ->
+                    isCreateMode = create
+                    inlineError = null
+                },
+            )
 
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
-                    selected = !isCreateMode,
-                    onClick = {
-                        isCreateMode = false
-                        inlineError = null
-                    },
-                    label = { Text("Sign In") },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-                FilterChip(
-                    selected = isCreateMode,
-                    onClick = {
-                        isCreateMode = true
-                        inlineError = null
-                    },
-                    label = { Text("Create Account") },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-            }
-
-            if (isCreateMode) {
-                OutlinedTextField(
-                    value = displayName,
-                    onValueChange = {
-                        displayName = it
-                        inlineError = null
-                    },
-                    label = { Text("Display Name") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            OutlinedTextField(
-                value = email,
-                onValueChange = {
+            EmailAuthInputFields(
+                isCreateMode = isCreateMode,
+                displayName = displayName,
+                email = email,
+                password = password,
+                showPassword = showPassword,
+                onDisplayNameChange = {
+                    displayName = it
+                    inlineError = null
+                },
+                onEmailChange = {
                     email = it
                     inlineError = null
                 },
-                label = { Text("Email Address") },
-                singleLine = true,
-                keyboardOptions =
-                KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
-                    imeAction = ImeAction.Next,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            OutlinedTextField(
-                value = password,
-                onValueChange = {
+                onPasswordChange = {
                     password = it
                     inlineError = null
                 },
-                label = { Text("Password") },
-                singleLine = true,
-                visualTransformation =
-                if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions =
-                KeyboardOptions(
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Done,
-                ),
-                trailingIcon = {
-                    IconButton(onClick = { showPassword = !showPassword }, modifier = Modifier.size(48.dp)) {
-                        Icon(
-                            imageVector =
-                            if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                            contentDescription = if (showPassword) "Hide password" else "Show password",
-                        )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
+                onToggleShowPassword = { showPassword = !showPassword },
             )
 
-            inlineError?.let { msg ->
-                Text(
-                    text = msg,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-
-            Button(
-                onClick = {
+            AuthSubmitSection(
+                isCreateMode = isCreateMode,
+                isBusy = isBusy,
+                inlineError = inlineError,
+                onSubmit = {
                     val trimmedEmail = email.trim()
                     val error = validateAuthInputs(isCreateMode, displayName, trimmedEmail, password)
                     if (error != null) {
@@ -426,22 +347,8 @@ private fun PlayAuthFormsCard(
                         onEmailSignIn(trimmedEmail, password)
                     }
                 },
-                enabled = !isBusy,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
-            ) {
-                Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(if (isCreateMode) "Create Account" else "Sign In with Email")
-            }
-
-            if (!isCreateMode) {
-                TextButton(
-                    onClick = { showForgotDialog = true },
-                    modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp),
-                ) {
-                    Text("Forgot Password?")
-                }
-            }
+                onForgotClick = { showForgotDialog = true },
+            )
         }
     }
 
@@ -455,6 +362,158 @@ private fun PlayAuthFormsCard(
             },
         )
     }
+}
+
+@Composable
+private fun GoogleSignInButton(
+    isBusy: Boolean,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        enabled = !isBusy,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) {
+        Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(if (isBusy) "Signing In..." else "Continue with Google")
+    }
+}
+
+@Composable
+private fun ColumnScope.AuthSubmitSection(
+    isCreateMode: Boolean,
+    isBusy: Boolean,
+    inlineError: String?,
+    onSubmit: () -> Unit,
+    onForgotClick: () -> Unit,
+) {
+    inlineError?.let { msg ->
+        Text(
+            text = msg,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+        )
+    }
+
+    Button(
+        onClick = onSubmit,
+        enabled = !isBusy,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+    ) {
+        Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(if (isCreateMode) "Create Account" else "Sign In with Email")
+    }
+
+    if (!isCreateMode) {
+        TextButton(
+            onClick = onForgotClick,
+            modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp),
+        ) {
+            Text("Forgot Password?")
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AuthModeChipsAndDivider(
+    isCreateMode: Boolean,
+    onSelectMode: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        HorizontalDivider(modifier = Modifier.weight(1f))
+        Text(
+            "or with email",
+            style = MonoCodeStyle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        HorizontalDivider(modifier = Modifier.weight(1f))
+    }
+
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        FilterChip(
+            selected = !isCreateMode,
+            onClick = { onSelectMode(false) },
+            label = { Text("Sign In") },
+            modifier = Modifier.heightIn(min = 48.dp),
+        )
+        FilterChip(
+            selected = isCreateMode,
+            onClick = { onSelectMode(true) },
+            label = { Text("Create Account") },
+            modifier = Modifier.heightIn(min = 48.dp),
+        )
+    }
+}
+
+@Composable
+private fun EmailAuthInputFields(
+    isCreateMode: Boolean,
+    displayName: String,
+    email: String,
+    password: String,
+    showPassword: Boolean,
+    onDisplayNameChange: (String) -> Unit,
+    onEmailChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onToggleShowPassword: () -> Unit,
+) {
+    if (isCreateMode) {
+        OutlinedTextField(
+            value = displayName,
+            onValueChange = onDisplayNameChange,
+            label = { Text("Display Name") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    OutlinedTextField(
+        value = email,
+        onValueChange = onEmailChange,
+        label = { Text("Email Address") },
+        singleLine = true,
+        keyboardOptions =
+        KeyboardOptions(
+            keyboardType = KeyboardType.Email,
+            imeAction = ImeAction.Next,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    OutlinedTextField(
+        value = password,
+        onValueChange = onPasswordChange,
+        label = { Text("Password") },
+        singleLine = true,
+        visualTransformation =
+        if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+        keyboardOptions =
+        KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = ImeAction.Done,
+        ),
+        trailingIcon = {
+            IconButton(onClick = onToggleShowPassword, modifier = Modifier.size(48.dp)) {
+                Icon(
+                    imageVector =
+                    if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                    contentDescription = if (showPassword) "Hide password" else "Show password",
+                )
+            }
+        },
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
