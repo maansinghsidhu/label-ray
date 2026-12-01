@@ -113,7 +113,7 @@ fun LabelCameraPreview(
         onDispose {
             runCatching { providerRef?.unbindAll() }
             boundCamera = null
-            analysisExecutor.shutdownNow()
+            analysisExecutor.shutdown()
         }
     }
 
@@ -207,6 +207,10 @@ private fun processAnalyzerFrame(
             kotlinx.coroutines.runBlocking {
                 config.onFrameBitmap(bitmap)
             }
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+        } catch (_: kotlinx.coroutines.CancellationException) {
+            // Skip cancelled frame cleanly on teardown
         } catch (_: RuntimeException) {
             // Skip failed frame rather than tearing down CameraX analyzer executor
         } finally {
@@ -218,4 +222,4 @@ private fun processAnalyzerFrame(
     }
 }
 
-private const val FRAME_THROTTLE_MS = 650L
+private const val FRAME_THROTTLE_MS = 850L

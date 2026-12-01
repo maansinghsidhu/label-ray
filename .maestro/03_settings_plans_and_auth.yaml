@@ -1,6 +1,9 @@
 appId: io.appfactory.labelray
 ---
-- launchApp
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
 - extendedWaitUntil:
     visible: "Settings"
     timeout: 20000
