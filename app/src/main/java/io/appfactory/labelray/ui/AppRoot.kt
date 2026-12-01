@@ -84,6 +84,10 @@ fun LabelRayApp(
         }
     }
 
+    LaunchedEffect(currentRoute) {
+        snackbarHostState.currentSnackbarData?.dismiss()
+    }
+
     HandleIncomingLaunchSignals(
         launchModeSignal = launchModeSignal,
         sharedImageUriSignal = sharedImageUriSignal,
@@ -137,6 +141,7 @@ fun LabelRayApp(
                         onShowSnackbar = { msg ->
                             coroutineScope.launch { snackbarHostState.showSnackbar(msg) }
                         },
+                        onDismissSnackbar = { snackbarHostState.currentSnackbarData?.dismiss() },
                     )
                 }
             }
@@ -153,6 +158,7 @@ private fun LabelRayNavHost(
     profilesViewModel: ProfilesViewModel,
     settingsViewModel: SettingsViewModel,
     onShowSnackbar: (String) -> Unit,
+    onDismissSnackbar: () -> Unit,
 ) {
     val openPlans: () -> Unit = { navController.navigate(LabelRayRoute.PLANS) { launchSingleTop = true } }
     val openAuth: () -> Unit = { navController.navigate(LabelRayRoute.AUTH) { launchSingleTop = true } }
@@ -196,7 +202,11 @@ private fun LabelRayNavHost(
         composable(LabelRayRoute.PLANS) {
             SubscriptionScreen(
                 viewModel = settingsViewModel,
-                onBack = { navController.popBackStack() },
+                onBack = {
+                    settingsViewModel.dispatch(SettingsAction.ClearLocalFeedback)
+                    onDismissSnackbar()
+                    navController.popBackStack()
+                },
                 onShowMessage = onShowSnackbar,
             )
         }

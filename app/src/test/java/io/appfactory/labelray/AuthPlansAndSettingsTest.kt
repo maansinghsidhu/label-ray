@@ -360,9 +360,7 @@ class AuthPlansAndSettingsTest {
         composeRule.onNodeWithText("Upgrade with Monthly ($2.49)").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithText("Restore Purchases").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            vm.uiState.value.localFeedbackMessage != null
-        }
+        awaitCondition { vm.uiState.value.localFeedbackMessage != null }
 
         composeRule.onNodeWithText("Terms of Service").performScrollTo().performClick()
         composeRule.onNodeWithText("Informational Use Only", substring = true).assertIsDisplayed()
