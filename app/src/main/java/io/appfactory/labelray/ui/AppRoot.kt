@@ -76,17 +76,12 @@ fun LabelRayApp(
     val settingsViewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(container))
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(settingsState.localFeedbackMessage) {
-        val msg = settingsState.localFeedbackMessage
-        if (msg != null) {
-            snackbarHostState.showSnackbar(msg)
-            settingsViewModel.dispatch(SettingsAction.ClearLocalFeedback)
-        }
-    }
-
-    LaunchedEffect(currentRoute) {
-        snackbarHostState.currentSnackbarData?.dismiss()
-    }
+    AppSnackbarEffect(
+        snackbarHostState = snackbarHostState,
+        feedbackMessage = settingsState.localFeedbackMessage,
+        currentRoute = currentRoute,
+        onClearFeedback = { settingsViewModel.dispatch(SettingsAction.ClearLocalFeedback) },
+    )
 
     HandleIncomingLaunchSignals(
         launchModeSignal = launchModeSignal,
@@ -146,6 +141,25 @@ fun LabelRayApp(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AppSnackbarEffect(
+    snackbarHostState: SnackbarHostState,
+    feedbackMessage: String?,
+    currentRoute: String,
+    onClearFeedback: () -> Unit,
+) {
+    LaunchedEffect(feedbackMessage) {
+        if (feedbackMessage != null) {
+            snackbarHostState.showSnackbar(feedbackMessage)
+            onClearFeedback()
+        }
+    }
+
+    LaunchedEffect(currentRoute) {
+        snackbarHostState.currentSnackbarData?.dismiss()
     }
 }
 
