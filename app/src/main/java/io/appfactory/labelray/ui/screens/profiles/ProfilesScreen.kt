@@ -20,14 +20,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,8 +54,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.labelray.domain.model.DietaryPreset
@@ -66,10 +71,12 @@ import kotlinx.coroutines.delay
 @Composable
 fun ProfilesScreen(
     viewModel: ProfilesViewModel,
+    onExploreProPlans: () -> Unit = { viewModel.dispatch(ProfilesAction.UnlockProPreview) },
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showAddMemberDialog by rememberSaveable { mutableStateOf(false) }
+    var pendingDeleteMemberId by rememberSaveable { mutableStateOf<Long?>(null) }
 
     LaunchedEffect(state.statusMessage) {
         if (state.statusMessage != null) {
@@ -85,7 +92,15 @@ fun ProfilesScreen(
         item { ProfilesHeaderSection(state, viewModel::dispatch) }
 
         if (state.subTab == ProfilesSubTab.PROFILES) {
-            item { FamilySweepHeaderCard(state, viewModel::dispatch) { showAddMemberDialog = true } }
+            item {
+                FamilySweepHeaderCard(
+                    state = state,
+                    onAction = viewModel::dispatch,
+                    onExploreProPlans = onExploreProPlans,
+                    onAddMemberClick = { showAddMemberDialog = true },
+                    onRequestDeleteMember = { pendingDeleteMemberId = it },
+                )
+            }
             val selectedProfile =
                 state.profiles.firstOrNull { it.id == state.selectedProfileId } ?: state.profiles.firstOrNull()
             if (selectedProfile != null) {
@@ -119,6 +134,39 @@ fun ProfilesScreen(
             onAdd = { name, presets, customTerms ->
                 showAddMemberDialog = false
                 viewModel.dispatch(ProfilesAction.AddFamilyMember(name, presets, customTerms))
+            },
+        )
+    }
+    val memberToDelete = state.profiles.firstOrNull { it.id == pendingDeleteMemberId }
+    if (memberToDelete != null) {
+        AlertDialog(
+            onDismissRequest = { pendingDeleteMemberId = null },
+            title = { Text("Remove Family Profile?") },
+            text = {
+                Text(
+                    "Remove \"${memberToDelete.name}\" and its dietary presets from this device?",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        pendingDeleteMemberId = null
+                        viewModel.dispatch(ProfilesAction.DeleteMember(memberToDelete.id))
+                    },
+                    colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text("Remove") }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { pendingDeleteMemberId = null },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text("Cancel") }
             },
         )
     }
@@ -169,7 +217,9 @@ private fun ProfilesHeaderSection(
 private fun FamilySweepHeaderCard(
     state: ProfilesUiState,
     onAction: (ProfilesAction) -> Unit,
+    onExploreProPlans: () -> Unit,
     onAddMemberClick: () -> Unit,
+    onRequestDeleteMember: (Long) -> Unit,
 ) {
     if (state.tier != AppTier.PRO) {
         ProPreviewCalloutCard(
@@ -178,7 +228,7 @@ private fun FamilySweepHeaderCard(
             "Add separate profiles (e.g., Kid Nut/Dairy + Parent Halal + Sensitive Skincare INCI) " +
                 "and highlight triggers per family member in one camera sweep.",
             isBillingLive = state.isBillingLive,
-            onUnlockPreview = { onAction(ProfilesAction.UnlockProPreview) },
+            onUnlockPreview = onExploreProPlans,
         )
         return
     }
@@ -222,7 +272,7 @@ private fun FamilySweepHeaderCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 for (member in state.profiles) {
-                    FamilyMemberChip(member, state, onAction)
+                    FamilyMemberChip(member, state, onAction, onRequestDeleteMember)
                 }
             }
             OutlinedButton(onClick = onAddMemberClick, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -234,11 +284,13 @@ private fun FamilySweepHeaderCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FamilyMemberChip(
     member: FamilyMemberProfile,
     state: ProfilesUiState,
     onAction: (ProfilesAction) -> Unit,
+    onRequestDeleteMember: (Long) -> Unit,
 ) {
     val selected = member.id == state.selectedProfileId
     Surface(
@@ -256,15 +308,21 @@ private fun FamilyMemberChip(
         ),
         modifier = Modifier.heightIn(min = 48.dp),
     ) {
-        Row(
+        FlowRow(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             FilterChip(
                 selected = selected,
                 onClick = { onAction(ProfilesAction.SelectProfile(member.id)) },
-                label = { Text("${member.name} (${member.presets.size})") },
+                label = {
+                    Text(
+                        text = "${member.name} (${member.presets.size})",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
             if (state.familySweepEnabled) {
@@ -272,12 +330,18 @@ private fun FamilyMemberChip(
                     selected = member.isActive,
                     onClick = { onAction(ProfilesAction.ToggleMemberActive(member.id)) },
                     label = { Text(if (member.isActive) "ON" else "OFF") },
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics {
+                            contentDescription =
+                                "${member.name} included in Family Sweep: ${if (member.isActive) "on" else "off"}"
+                        },
                 )
             }
             if (state.profiles.size > 1) {
                 IconButton(
-                    onClick = { onAction(ProfilesAction.DeleteMember(member.id)) },
+                    onClick = { onRequestDeleteMember(member.id) },
                     modifier = Modifier.size(48.dp),
                 ) {
                     Icon(
@@ -298,7 +362,7 @@ private fun ProfilePresetEditorCard(
     onAction: (ProfilesAction) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
-    var customInput by rememberSaveable { mutableStateOf("") }
+    var customInput by rememberSaveable(profile.id) { mutableStateOf("") }
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -381,9 +445,16 @@ private fun CustomAvoidWatchwordSection(
                     onClick = { onRemove(term) },
                     label = { Text(term) },
                     trailingIcon = {
-                        Icon(Icons.Outlined.Close, contentDescription = "Remove $term", modifier = Modifier.size(16.dp))
+                        Icon(
+                            imageVector = Icons.Outlined.Close,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp).clearAndSetSemantics {},
+                        )
                     },
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { contentDescription = "Remove watchword $term" },
                 )
             }
         }
@@ -437,7 +508,17 @@ private fun GlossaryEmptyStateCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("No Matching E-Numbers or INCI Terms", style = MaterialTheme.typography.titleSmall)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.SearchOff,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Text("No Matching E-Numbers or INCI Terms", style = MaterialTheme.typography.titleSmall)
+            }
             Text(
                 text =
                 if (query.isNotBlank()) {
@@ -481,6 +562,7 @@ private fun GlossaryEntryRow(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -505,7 +587,10 @@ private fun AddFamilyMemberDialog(
         onDismissRequest = onDismiss,
         title = { Text("New Family Member Profile") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -568,7 +653,10 @@ private fun GlossaryDetailDialog(
         onDismissRequest = onDismiss,
         title = { Text("${entry.canonicalName}${entry.code?.let { " ($it)" }.orEmpty()}") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text("Origin: ${entry.origin.displayLabel}", style = MonoCodeStyle)
                 Text(entry.plainEnglishSummary, style = MaterialTheme.typography.bodyMedium)
                 if (entry.ambiguityNote.isNotBlank()) {

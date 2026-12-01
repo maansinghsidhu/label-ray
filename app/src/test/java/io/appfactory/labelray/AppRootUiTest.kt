@@ -8,24 +8,37 @@ import androidx.test.core.app.ApplicationProvider
 import io.appfactory.labelray.ui.LabelRayApp
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class AppRootUiTest {
+    private val composeRule = createComposeRule()
+    private var container: AppContainer? = null
+
+    private val cleanupRule =
+        object : ExternalResource() {
+            override fun after() {
+                container?.database?.close()
+                container?.visionEngine?.close()
+                container = null
+            }
+        }
+
     @get:Rule
-    val composeRule = createComposeRule()
+    val ruleChain: RuleChain = RuleChain.outerRule(cleanupRule).around(composeRule)
 
     @Test
     fun appRoot_opensDirectlyIntoScannerWithZeroLoginWall() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val container = AppContainer(context)
+        val activeContainer = AppContainer(context).also { container = it }
         composeRule.setContent {
-            LabelRayApp(container = container)
+            LabelRayApp(container = activeContainer)
         }
         composeRule.onNodeWithText("Scan").assertIsDisplayed()
         composeRule.onNodeWithText("Food").assertIsDisplayed()
         composeRule.onNodeWithText("Cosmetic INCI").assertIsDisplayed()
-        container.database.close()
     }
 }

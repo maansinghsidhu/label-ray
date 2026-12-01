@@ -1,8 +1,14 @@
 
 local.properties
 .gradle/
+.kotlin/
+.idea/
+*.iml
 build/
 app/build/
+**/google-services.json
+graphify-out/
+maestro-artifacts/
 *.keystore
 *.jks
 keystore.properties

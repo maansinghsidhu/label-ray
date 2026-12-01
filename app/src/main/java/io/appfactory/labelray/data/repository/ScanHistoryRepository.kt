@@ -16,8 +16,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
 class ScanHistoryRepository(
-    private val scanDao: SavedScanDao,
-    private val barcodeDao: BarcodeMemoryDao,
+    internal val scanDao: SavedScanDao,
+    internal val barcodeDao: BarcodeMemoryDao,
 ) {
     fun observeSavedScans(): Flow<List<SavedScanRecord>> = scanDao.observeAll().map { entities ->
         entities.map { it.toDomain() }
@@ -128,6 +128,53 @@ class ScanHistoryRepository(
             barcodeDao.deleteByBarcode(barcode)
         }
     }
+}
+
+internal suspend fun ScanHistoryRepository.getSavedScansOnce(): List<SavedScanRecord> =
+    withContext(Dispatchers.IO) { scanDao.getAllOnce().map { it.toDomain() } }
+
+internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeMemoryRecord> =
+    withContext(Dispatchers.IO) { barcodeDao.getAllOnce().map { it.toDomain() } }
+
+internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long =
+    withContext(Dispatchers.IO) {
+        scanDao.insert(
+            SavedScanEntity(
+                productName = record.productName.trim().ifEmpty { "Saved Label" }.take(120),
+                barcode = record.barcode?.trim()?.takeIf { it.isNotEmpty() },
+                scanMode = record.scanMode.name,
+                overallVerdict = record.overallVerdict.name,
+                avoidCount = record.avoidCount.coerceAtLeast(0),
+                ambiguousCount = record.ambiguousCount.coerceAtLeast(0),
+                safeCount = record.safeCount.coerceAtLeast(0),
+                rawText = record.rawText.take(32_768),
+                summaryNotes = record.summaryNotes.take(1_000),
+                isInPantryAudit = record.isInPantryAudit,
+                createdAtEpochMs = record.createdAtEpochMs.coerceAtLeast(0L),
+            ),
+        )
+    }
+
+internal suspend fun ScanHistoryRepository.upsertBarcodeRecord(record: BarcodeMemoryRecord) {
+    withContext(Dispatchers.IO) {
+        val cleanCode = record.barcode.trim()
+        if (cleanCode.isEmpty()) return@withContext
+        barcodeDao.upsert(
+            BarcodeMemoryEntity(
+                barcode = cleanCode.take(64),
+                productName = record.productName.trim().ifEmpty { "Saved Item $cleanCode" }.take(120),
+                brand = record.brand.trim().take(80),
+                scanMode = record.scanMode.name,
+                lastRawIngredients = record.lastRawIngredients.take(32_768),
+                lastVerdict = record.lastVerdict.name,
+                updatedAtEpochMs = record.updatedAtEpochMs.coerceAtLeast(0L),
+            ),
+        )
+    }
+}
+
+internal suspend fun ScanHistoryRepository.clearAllCachedScans() {
+    withContext(Dispatchers.IO) { scanDao.deleteAll() }
 }
 
 private fun SavedScanEntity.toDomain(): SavedScanRecord = SavedScanRecord(

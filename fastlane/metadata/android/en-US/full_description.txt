@@ -17,11 +17,12 @@ PRO FEATURES (100% ON-DEVICE)
 - Plain-English E-Number Explainer: Instant origin, function, and dietary context for E-numbers and chemical synonyms right inside the inspector.
 - Shelf A/B Comparison: Compare two products side by side on ingredient triggers, cross-contact warnings, and nutrition macro deltas.
 - Pantry Audit Export: Export saved scans and pantry audits as Markdown, CSV spreadsheets, or printable PDFs via the Android system Share Sheet.
+- Flexible Plans: Choose Monthly, Yearly, or Lifetime access with zero ads and easy plan management in Settings.
 
-PRIVACY & OPEN SOURCE PROMISE
+PRIVACY & DATA CONTROL
 - Zero ads, zero trackers, zero analytics, and zero mandatory sign-up.
-- Open-source FOSS builds (F-Droid / IzzyOnDroid / GitHub Releases) declare zero internet permission, powered strictly on-device by Apache-2.0 Tesseract OCR and ZXing; scan history and family profiles stay 100% on your device.
-- Google Play builds default to offline local-only storage too; signing in with Google is strictly optional in Settings to sync family dietary profiles to your Firebase cloud account.
+- Open-source FOSS builds declare zero internet permission, powered strictly on-device by Apache-2.0 Tesseract OCR and ZXing; scan history and family profiles stay 100% on your device.
+- Google Play builds also default to offline local-only storage; optional Google or Email sign-in in Settings lets you back up and sync family dietary profiles across devices, with one-tap Log Out, two-step Delete Account, local JSON export/restore, and full Privacy Policy & Terms of Service built into Settings.
 
 INFORMATIONAL DISCLAIMER
 LabelRay is an informational and organizational tool only — NOT a medical device, clinical allergy test, or religious certification authority. OCR accuracy can vary with glare, curved packaging, or print quality, and manufacturers may change formulations without notice. Always verify the physical product packaging before consumption or use, especially for severe allergies or anaphylaxis.

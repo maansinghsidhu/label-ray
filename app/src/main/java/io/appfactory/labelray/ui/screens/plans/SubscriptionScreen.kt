@@ -1,0 +1,367 @@
+package io.appfactory.labelray.ui.screens.plans
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.platform.AppTier
+import io.appfactory.labelray.platform.BillingPlan
+import io.appfactory.labelray.platform.DistributionInfo
+import io.appfactory.labelray.ui.screens.auth.LabelRayAuthHeroVisual
+import io.appfactory.labelray.ui.screens.settings.PrivacyPolicyDialog
+import io.appfactory.labelray.ui.screens.settings.SettingsAction
+import io.appfactory.labelray.ui.screens.settings.SettingsExternalActions
+import io.appfactory.labelray.ui.screens.settings.SettingsViewModel
+import io.appfactory.labelray.ui.screens.settings.TermsOfServiceDialog
+import io.appfactory.labelray.ui.theme.MonoCodeStyle
+
+@Composable
+fun SubscriptionScreen(
+    viewModel: SettingsViewModel,
+    onBack: () -> Unit,
+    onShowMessage: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var showPrivacy by rememberSaveable { mutableStateOf(false) }
+    var showTerms by rememberSaveable { mutableStateOf(false) }
+
+    Column(
+        modifier =
+        modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        PlansTopBar(onBack = onBack)
+        CurrentPlanStatusCard(tier = state.tier)
+        PlanComparisonMatrixCard()
+
+        Text(
+            text = "Choose Your Pro Plan",
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
+        )
+        for (plan in BillingPlan.entries) {
+            PlanOptionCard(
+                plan = plan,
+                selected = state.selectedPlan == plan,
+                onClick = { viewModel.dispatch(SettingsAction.SelectPlan(plan)) },
+            )
+        }
+
+        Button(
+            onClick = { viewModel.dispatch(SettingsAction.ActivateSelectedPlan) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        ) {
+            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text =
+                if (state.tier == AppTier.PRO) {
+                    "Switch Active Preview (${state.selectedPlan.title})"
+                } else {
+                    "Upgrade with ${state.selectedPlan.title} (${state.selectedPlan.priceLabel})"
+                },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+
+        PlanActionsFooter(
+            isFoss = DistributionInfo.IS_FOSS,
+            onRestore = { viewModel.dispatch(SettingsAction.RestorePurchases) },
+            onManageSubscription = {
+                if (!SettingsExternalActions.openManageSubscriptions(context)) {
+                    onShowMessage("No browser or Play Store app available to manage subscriptions.")
+                }
+            },
+            onOpenPrivacy = { showPrivacy = true },
+            onOpenTerms = { showTerms = true },
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+
+    if (showPrivacy) PrivacyPolicyDialog { showPrivacy = false }
+    if (showTerms) TermsOfServiceDialog { showTerms = false }
+}
+
+@Composable
+private fun PlansTopBar(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+        }
+        Text(
+            text = "Subscription & Plans",
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+@Composable
+private fun CurrentPlanStatusCard(tier: AppTier) {
+    val isPro = tier == AppTier.PRO
+    Surface(
+        color =
+        if (isPro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.large,
+        border =
+        BorderStroke(
+            1.dp,
+            if (isPro) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            LabelRayAuthHeroVisual(modifier = Modifier.size(64.dp))
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = if (isPro) "LabelRay Pro Active" else "LabelRay Free Plan",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text =
+                    if (isPro) {
+                        "All family sweep profiles, Shelf A/B comparison, structured parser, " +
+                            "and pantry audit exports are unlocked."
+                    } else {
+                        "Unlimited live AR scanning and 4,550+ offline glossary terms are always free. " +
+                            "Upgrade anytime for family tools."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanComparisonMatrixCard() {
+    val freeFeatures =
+        listOf(
+            "Live camera AR highlighting (▲ AVOID, ◆ CHECK, ● SAFE)",
+            "4,550+ offline E100–E1521, allergen & INCI glossary",
+            "All 9 dietary & cosmetic presets + custom watchwords",
+            "Local barcode memory, Quick Settings Tile & Share Target",
+        )
+    val proFeatures =
+        listOf(
+            "Multi-field Structured Label Parser & May Contain alerts",
+            "Unlimited Multi-Member Family Sweep profiles in one scan",
+            "Plain-English E-number origin & synonym explainer",
+            "Side-by-side Shelf A/B comparison + macro deltas",
+            "Batch Pantry Audit export (Markdown, CSV & Printable PDF)",
+        )
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = "Free Forever",
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { heading() },
+            )
+            for (line in freeFeatures) {
+                FeatureCheckRow(text = line, isProHighlight = false)
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Included in LabelRay Pro",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
+            )
+            for (line in proFeatures) {
+                FeatureCheckRow(text = line, isProHighlight = true)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeatureCheckRow(
+    text: String,
+    isProHighlight: Boolean,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.CheckCircle,
+            contentDescription = null,
+            tint = if (isProHighlight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.padding(top = 2.dp).size(16.dp),
+        )
+        Text(text = text, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlanOptionCard(
+    plan: BillingPlan,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        color =
+        if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        border =
+        BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+        ),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                imageVector = if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                contentDescription = null,
+                tint =
+                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(plan.title, style = MaterialTheme.typography.titleSmall)
+                    plan.highlightBadge?.let { badge ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.tertiaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            shape = MaterialTheme.shapes.extraSmall,
+                        ) {
+                            Text(
+                                text = badge,
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = plan.summary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(plan.priceLabel, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = plan.cadenceLabel,
+                    style = MonoCodeStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlanActionsFooter(
+    isFoss: Boolean,
+    onRestore: () -> Unit,
+    onManageSubscription: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    onOpenTerms: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(onClick = onRestore, modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Restore Purchases")
+            }
+            if (!isFoss) {
+                OutlinedButton(onClick = onManageSubscription, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Manage Subscription")
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Terms of Service")
+            }
+            TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Privacy Policy")
+            }
+        }
+    }
+}

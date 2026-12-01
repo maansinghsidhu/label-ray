@@ -117,6 +117,9 @@ interface SavedScanDao {
     @Query("SELECT * FROM saved_scans WHERE isInPantryAudit = 1 ORDER BY createdAtEpochMs DESC")
     fun observePantryAudit(): Flow<List<SavedScanEntity>>
 
+    @Query("SELECT * FROM saved_scans ORDER BY createdAtEpochMs DESC")
+    suspend fun getAllOnce(): List<SavedScanEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(scan: SavedScanEntity): Long
 
@@ -128,12 +131,18 @@ interface SavedScanDao {
 
     @Query("DELETE FROM saved_scans WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM saved_scans")
+    suspend fun deleteAll()
 }
 
 @Dao
 interface BarcodeMemoryDao {
     @Query("SELECT * FROM barcode_memory ORDER BY updatedAtEpochMs DESC")
     fun observeAll(): Flow<List<BarcodeMemoryEntity>>
+
+    @Query("SELECT * FROM barcode_memory ORDER BY updatedAtEpochMs DESC")
+    suspend fun getAllOnce(): List<BarcodeMemoryEntity>
 
     @Query("SELECT * FROM barcode_memory WHERE barcode = :barcode LIMIT 1")
     suspend fun findByBarcode(barcode: String): BarcodeMemoryEntity?
@@ -143,4 +152,7 @@ interface BarcodeMemoryDao {
 
     @Query("DELETE FROM barcode_memory WHERE barcode = :barcode")
     suspend fun deleteByBarcode(barcode: String)
+
+    @Query("DELETE FROM barcode_memory")
+    suspend fun deleteAll()
 }

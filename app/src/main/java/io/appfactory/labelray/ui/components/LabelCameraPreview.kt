@@ -88,7 +88,10 @@ fun LabelCameraPreview(
     }
 
     DisposableEffect(lifecycleOwner) {
-        val analysisExecutor = Executors.newSingleThreadExecutor()
+        val analysisExecutor =
+            Executors.newSingleThreadExecutor { runnable ->
+                Thread(runnable, "labelray-camera-analysis").apply { isDaemon = true }
+            }
         val dispatchConfig =
             CameraFrameDispatchConfig(
                 isFrozenProvider = { latestFrozen },
@@ -110,7 +113,7 @@ fun LabelCameraPreview(
         onDispose {
             runCatching { providerRef?.unbindAll() }
             boundCamera = null
-            analysisExecutor.shutdown()
+            analysisExecutor.shutdownNow()
         }
     }
 

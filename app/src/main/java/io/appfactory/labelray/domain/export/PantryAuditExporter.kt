@@ -35,8 +35,8 @@ object PantryAuditExporter {
             appendLine("| Product | Mode | Verdict | Avoid | Check | Safe | Barcode |")
             appendLine("| :--- | :--- | :--- | :---: | :---: | :---: | :--- |")
             for (item in records) {
-                val safeName = item.productName.replace("|", "\\|")
-                val barcode = item.barcode?.takeIf { it.isNotBlank() } ?: "—"
+                val safeName = sanitizeMarkdownCell(item.productName)
+                val barcode = sanitizeMarkdownCell(item.barcode?.takeIf { it.isNotBlank() } ?: "—")
                 val verdictCol = "${item.overallVerdict.glyph} ${item.overallVerdict.name}"
                 appendLine(
                     "| $safeName | ${item.scanMode.name} | $verdictCol | " +
@@ -47,15 +47,15 @@ object PantryAuditExporter {
             appendLine("## Item Details")
             for (item in records) {
                 appendLine()
-                appendLine("### ${item.productName}")
+                appendLine("### ${sanitizeMarkdownLine(item.productName)}")
                 appendLine("- **Verdict**: ${item.overallVerdict.label}")
                 if (!item.barcode.isNullOrBlank()) {
-                    appendLine("- **Barcode**: `${item.barcode}`")
+                    appendLine("- **Barcode**: `${sanitizeMarkdownLine(item.barcode)}`")
                 }
                 if (item.summaryNotes.isNotBlank()) {
-                    appendLine("- **Flags**: ${item.summaryNotes}")
+                    appendLine("- **Flags**: ${sanitizeMarkdownLine(item.summaryNotes)}")
                 }
-                appendLine("- **Scanned Text**: ${item.rawText.replace("\n", " ").take(400)}")
+                appendLine("- **Scanned Text**: ${sanitizeMarkdownLine(item.rawText).take(400)}")
             }
         }
     }
@@ -93,6 +93,12 @@ object PantryAuditExporter {
             }
         return "\"${sanitized.replace("\"", "\"\"")}\""
     }
+
+    private fun sanitizeMarkdownLine(value: String): String =
+        value.replace("\r", " ").replace("\n", " ").trim()
+
+    private fun sanitizeMarkdownCell(value: String): String =
+        sanitizeMarkdownLine(value).replace("|", "\\|")
 
     private val FORMULA_PREFIX_CHARS = setOf('=', '+', '-', '@', '\t')
 }

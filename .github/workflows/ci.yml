@@ -108,7 +108,7 @@ jobs:
                 --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
             else
               echo "No .maestro/*.yaml flows found; capturing launch screenshot only."
-              adb shell monkey -p __PACKAGE_ID__ -c android.intent.category.LAUNCHER 1
+              adb shell monkey -p io.appfactory.labelray -c android.intent.category.LAUNCHER 1
               sleep 4
             fi
 

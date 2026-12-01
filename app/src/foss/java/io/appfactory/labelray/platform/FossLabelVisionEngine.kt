@@ -72,15 +72,9 @@ class FossLabelVisionEngine(
 
     override fun close() {
         isClosing = true
-        runBlocking {
-            initMutex.withLock {
-                synchronized(tessLock) {
-                    runCatching { tessApi?.recycle() }
-                    tessApi = null
-                    initAttempted = false
-                    isClosing = false
-                }
-            }
+        synchronized(tessLock) {
+            runCatching { tessApi?.recycle() }
+            tessApi = null
         }
         synchronized(barcodeLock) {
             barcodePixelBuffer = IntArray(0)
@@ -119,10 +113,16 @@ class FossLabelVisionEngine(
         val tessDataDir = File(tessDir, "tessdata").apply { mkdirs() }
         val trainedFile = File(tessDataDir, "eng.traineddata")
         if (!trainedFile.exists() || trainedFile.length() == 0L) {
+            val tempFile = File(tessDataDir, "eng.traineddata.tmp")
             context.assets.open("tessdata/eng.traineddata").use { input ->
-                FileOutputStream(trainedFile).use { output ->
+                FileOutputStream(tempFile).use { output ->
                     input.copyTo(output)
                 }
+            }
+            if (trainedFile.exists()) trainedFile.delete()
+            if (!tempFile.renameTo(trainedFile)) {
+                tempFile.copyTo(trainedFile, overwrite = true)
+                tempFile.delete()
             }
         }
         TessBaseAPI().apply {

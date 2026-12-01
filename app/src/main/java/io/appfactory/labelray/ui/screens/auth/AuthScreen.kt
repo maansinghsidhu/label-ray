@@ -1,0 +1,563 @@
+package io.appfactory.labelray.ui.screens.auth
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.ui.screens.settings.SettingsAction
+import io.appfactory.labelray.ui.screens.settings.SettingsUiState
+import io.appfactory.labelray.ui.screens.settings.SettingsViewModel
+import io.appfactory.labelray.ui.theme.LabelRayTheme
+import io.appfactory.labelray.ui.theme.MonoCodeStyle
+
+@Composable
+fun AuthScreen(
+    viewModel: SettingsViewModel,
+    onContinueOffline: () -> Unit,
+    onAuthCompleted: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    Column(
+        modifier =
+        modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        AuthTopHeader(onBack = onContinueOffline)
+        AuthBrandHeroCard(supportsCloud = state.authState.supportsGoogleSignIn)
+
+        state.authState.statusMessage?.let { status ->
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(status, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    TextButton(
+                        onClick = { viewModel.dispatch(SettingsAction.ClearAuthStatus) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { Text("OK") }
+                }
+            }
+        }
+
+        if (state.authState.supportsGoogleSignIn) {
+            PlayAuthFormsCard(
+                state = state,
+                onGoogleSignIn = {
+                    viewModel.dispatch(
+                        SettingsAction.SignInWithGoogle(activityContext = context, onSuccess = onAuthCompleted),
+                    )
+                },
+                onEmailSignIn = { email, password ->
+                    viewModel.dispatch(
+                        SettingsAction.SignInWithEmail(email, password, onSuccess = onAuthCompleted),
+                    )
+                },
+                onEmailSignUp = { name, email, password ->
+                    viewModel.dispatch(
+                        SettingsAction.CreateAccountWithEmail(name, email, password, onSuccess = onAuthCompleted),
+                    )
+                },
+                onSendReset = { email -> viewModel.dispatch(SettingsAction.SendPasswordReset(email)) },
+            )
+        } else {
+            FossOfflineVaultCard(
+                onSaveLocalProfile = { name, note ->
+                    viewModel.dispatch(
+                        SettingsAction.SignInLocalProfile(name, note.ifBlank { null }, onSuccess = onAuthCompleted),
+                    )
+                },
+            )
+        }
+
+        OutlinedButton(
+            onClick = onContinueOffline,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+        ) {
+            Text("Continue Without Account (Offline Mode)")
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun AuthTopHeader(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back to LabelRay")
+        }
+        Text(
+            text = "Account & Profile Sync",
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+@Composable
+private fun AuthBrandHeroCard(supportsCloud: Boolean) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            LabelRayAuthHeroVisual(modifier = Modifier.size(72.dp))
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = if (supportsCloud) "Back Up Family Profiles" else "On-Device Vault Profile",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text =
+                    if (supportsCloud) {
+                        "Optional cloud sync keeps dietary allergies & INCI presets safe across phones. " +
+                            "Live camera scanning always works offline."
+                    } else {
+                        "This open-source build runs 100% offline with zero trackers or cloud connections."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun LabelRayAuthHeroVisual(modifier: Modifier = Modifier) {
+    val semantic = LabelRayTheme.semantic
+    val surfaceColor = MaterialTheme.colorScheme.primaryContainer
+    val leafFill = MaterialTheme.colorScheme.surfaceContainerLowest
+    val leafVein = MaterialTheme.colorScheme.primary
+    val rayAmber = semantic.ambiguous
+
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawRoundRect(
+            color = surfaceColor,
+            topLeft = Offset(0f, 0f),
+            size = size,
+            cornerRadius = CornerRadius(w * 0.24f, w * 0.24f),
+        )
+        val stroke = Stroke(width = w * 0.055f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val pad = w * 0.16f
+        val arm = w * 0.16f
+        val bracketPath =
+            Path().apply {
+                moveTo(pad, pad + arm)
+                lineTo(pad, pad)
+                lineTo(pad + arm, pad)
+                moveTo(w - pad - arm, pad)
+                lineTo(w - pad, pad)
+                lineTo(w - pad, pad + arm)
+                moveTo(pad, h - pad - arm)
+                lineTo(pad, h - pad)
+                lineTo(pad + arm, h - pad)
+                moveTo(w - pad - arm, h - pad)
+                lineTo(w - pad, h - pad)
+                lineTo(w - pad, h - pad - arm)
+            }
+        drawPath(path = bracketPath, color = semantic.safe, style = stroke)
+
+        val leafPath =
+            Path().apply {
+                moveTo(w * 0.54f, h * 0.24f)
+                cubicTo(w * 0.72f, h * 0.28f, w * 0.78f, h * 0.48f, w * 0.68f, h * 0.68f)
+                cubicTo(w * 0.61f, h * 0.78f, w * 0.45f, h * 0.80f, w * 0.34f, h * 0.73f)
+                cubicTo(w * 0.28f, h * 0.56f, w * 0.36f, h * 0.35f, w * 0.54f, h * 0.24f)
+                close()
+            }
+        drawPath(path = leafPath, color = leafFill)
+        drawLine(
+            color = leafVein,
+            start = Offset(w * 0.37f, h * 0.71f),
+            end = Offset(w * 0.61f, h * 0.38f),
+            strokeWidth = w * 0.04f,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = rayAmber,
+            start = Offset(w * 0.13f, h * 0.51f),
+            end = Offset(w * 0.87f, h * 0.51f),
+            strokeWidth = w * 0.042f,
+            cap = StrokeCap.Round,
+        )
+        drawRect(
+            color = semantic.safe.copy(alpha = 0.25f),
+            topLeft = Offset(pad * 0.6f, h * 0.49f),
+            size = Size(w - pad * 1.2f, h * 0.04f),
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlayAuthFormsCard(
+    state: SettingsUiState,
+    onGoogleSignIn: () -> Unit,
+    onEmailSignIn: (String, String) -> Unit,
+    onEmailSignUp: (String, String, String) -> Unit,
+    onSendReset: (String) -> Unit,
+) {
+    var isCreateMode by rememberSaveable { mutableStateOf(false) }
+    var displayName by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
+    var password by rememberSaveable { mutableStateOf("") }
+    var showPassword by rememberSaveable { mutableStateOf(false) }
+    var showForgotDialog by rememberSaveable { mutableStateOf(false) }
+    var inlineError by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val isBusy = state.authState.isSigningIn
+
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(
+                onClick = onGoogleSignIn,
+                enabled = !isBusy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            ) {
+                Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(if (isBusy) "Signing In..." else "Continue with Google")
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                HorizontalDivider(modifier = Modifier.weight(1f))
+                Text(
+                    "or with email",
+                    style = MonoCodeStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                HorizontalDivider(modifier = Modifier.weight(1f))
+            }
+
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                FilterChip(
+                    selected = !isCreateMode,
+                    onClick = {
+                        isCreateMode = false
+                        inlineError = null
+                    },
+                    label = { Text("Sign In") },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+                FilterChip(
+                    selected = isCreateMode,
+                    onClick = {
+                        isCreateMode = true
+                        inlineError = null
+                    },
+                    label = { Text("Create Account") },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+
+            if (isCreateMode) {
+                OutlinedTextField(
+                    value = displayName,
+                    onValueChange = {
+                        displayName = it
+                        inlineError = null
+                    },
+                    label = { Text("Display Name") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            OutlinedTextField(
+                value = email,
+                onValueChange = {
+                    email = it
+                    inlineError = null
+                },
+                label = { Text("Email Address") },
+                singleLine = true,
+                keyboardOptions =
+                KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    imeAction = ImeAction.Next,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            OutlinedTextField(
+                value = password,
+                onValueChange = {
+                    password = it
+                    inlineError = null
+                },
+                label = { Text("Password") },
+                singleLine = true,
+                visualTransformation =
+                if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                keyboardOptions =
+                KeyboardOptions(
+                    keyboardType = KeyboardType.Password,
+                    imeAction = ImeAction.Done,
+                ),
+                trailingIcon = {
+                    IconButton(onClick = { showPassword = !showPassword }, modifier = Modifier.size(48.dp)) {
+                        Icon(
+                            imageVector =
+                            if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                            contentDescription = if (showPassword) "Hide password" else "Show password",
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            inlineError?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+
+            Button(
+                onClick = {
+                    val trimmedEmail = email.trim()
+                    val error = validateAuthInputs(isCreateMode, displayName, trimmedEmail, password)
+                    if (error != null) {
+                        inlineError = error
+                    } else if (isCreateMode) {
+                        onEmailSignUp(displayName.trim(), trimmedEmail, password)
+                    } else {
+                        onEmailSignIn(trimmedEmail, password)
+                    }
+                },
+                enabled = !isBusy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+            ) {
+                Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(if (isCreateMode) "Create Account" else "Sign In with Email")
+            }
+
+            if (!isCreateMode) {
+                TextButton(
+                    onClick = { showForgotDialog = true },
+                    modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp),
+                ) {
+                    Text("Forgot Password?")
+                }
+            }
+        }
+    }
+
+    if (showForgotDialog) {
+        ForgotPasswordDialog(
+            initialEmail = email,
+            onDismiss = { showForgotDialog = false },
+            onSubmit = { targetEmail ->
+                showForgotDialog = false
+                onSendReset(targetEmail)
+            },
+        )
+    }
+}
+
+@Composable
+private fun ForgotPasswordDialog(
+    initialEmail: String,
+    onDismiss: () -> Unit,
+    onSubmit: (String) -> Unit,
+) {
+    var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Reset Password") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Enter the email address for your LabelRay account to receive a password reset link.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                OutlinedTextField(
+                    value = resetEmail,
+                    onValueChange = { resetEmail = it },
+                    label = { Text("Email Address") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { onSubmit(resetEmail.trim()) },
+                enabled = resetEmail.trim().contains("@"),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text("Send Reset Link")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Cancel")
+            }
+        },
+    )
+}
+
+@Composable
+private fun FossOfflineVaultCard(
+    onSaveLocalProfile: (String, String) -> Unit,
+) {
+    var name by rememberSaveable { mutableStateOf("Household Vault") }
+    var note by rememberSaveable { mutableStateOf("") }
+
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Outlined.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Text("100% Offline Local Vault", style = MaterialTheme.typography.titleMedium)
+            }
+            Text(
+                "No email or cloud account is used in this build. Optionally personalize your local " +
+                    "profile label for PDF and Markdown Pantry Audits.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                label = { Text("Local Profile Name") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                label = { Text("Household Note (Optional)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Button(
+                onClick = { onSaveLocalProfile(name, note) },
+                enabled = name.isNotBlank(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+            ) {
+                Text("Save Local Vault Profile")
+            }
+        }
+    }
+}
+
+private fun validateAuthInputs(
+    isCreateMode: Boolean,
+    displayName: String,
+    email: String,
+    password: String,
+): String? = when {
+    isCreateMode && displayName.trim().length < 2 -> "Please enter your display name (at least 2 characters)."
+    !email.contains("@") || !email.contains(".") -> "Please enter a valid email address."
+    password.isBlank() -> "Please enter your password."
+    isCreateMode && password.length < 6 -> "Password must be at least 6 characters."
+    else -> null
+}

@@ -66,9 +66,17 @@ class SeededIngredientCatalogRepository(
                 dao.getTopFiltered(categoryFilter, limit)
             } else {
                 val ftsIds = database.queryFts5Ids(trimmed, limit, categoryFilter)
-                if (!ftsIds.isNullOrEmpty()) {
-                    val fetched = dao.getByIds(ftsIds).associateBy { it.id }
-                    ftsIds.mapNotNull { fetched[it] }
+                if (ftsIds != null) {
+                    if (ftsIds.isEmpty()) {
+                        emptyList()
+                    } else {
+                        val fetched =
+                            ftsIds
+                                .chunked(SQLITE_MAX_BIND_PARAMS)
+                                .flatMap { batch -> dao.getByIds(batch) }
+                                .associateBy { it.id }
+                        ftsIds.mapNotNull { fetched[it] }
+                    }
                 } else {
                     dao.searchFallbackLikeFiltered(escapeSqlLike(trimmed), categoryFilter, limit)
                 }
@@ -177,4 +185,8 @@ class SeededIngredientCatalogRepository(
         ambiguousPresets = ambiguousPresetsCsv.split(',').filter { it.isNotBlank() }.toSet(),
         synonyms = synonymsPipe.split('|').filter { it.isNotBlank() },
     )
+
+    companion object {
+        private const val SQLITE_MAX_BIND_PARAMS = 900
+    }
 }

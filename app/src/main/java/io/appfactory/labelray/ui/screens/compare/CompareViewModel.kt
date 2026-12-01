@@ -404,18 +404,22 @@ class CompareViewModel(
                         )
                     }
                 }
-            ShareExportHelper.launchFileShare(context, payload.file, payload.mime, payload.title)
-            payload.message
-        } catch (e: IOException) {
-            "Export failed: storage write error (${e.localizedMessage ?: "IO error"})."
-        } catch (e: IllegalArgumentException) {
-            "Export failed: file sharing error (${e.localizedMessage ?: "invalid URI"})."
+            val launched = ShareExportHelper.launchFileShare(context, payload.file, payload.mime, payload.title)
+            if (launched) {
+                payload.message
+            } else {
+                "No app installed to open or share this export format."
+            }
+        } catch (_: IOException) {
+            "Export failed: unable to write report to cache storage."
+        } catch (_: IllegalArgumentException) {
+            "Export failed: unable to share generated file URI."
         } catch (_: ActivityNotFoundException) {
             "No app installed to open or share this export format."
         } catch (_: SecurityException) {
             "Export blocked by system permission settings."
-        } catch (e: IllegalStateException) {
-            "Export unavailable right now (${e.localizedMessage ?: "state error"})."
+        } catch (_: IllegalStateException) {
+            "Export is temporarily unavailable right now."
         } catch (_: RuntimeException) {
             "Export could not be launched on this device."
         }

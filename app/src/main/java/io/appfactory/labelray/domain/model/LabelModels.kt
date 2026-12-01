@@ -200,7 +200,7 @@ data class StructuredLabelFields(
     val servingSize: String? = null,
     val servingsPerContainer: String? = null,
     val macros: List<MacroField> = emptyList(),
-    val parserEngineName: String = "Local Layout NER",
+    val parserEngineName: String = "On-Device Layout Parser",
 )
 
 enum class OverallVerdict(val label: String, val glyph: String) {

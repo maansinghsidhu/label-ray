@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -23,6 +25,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.appfactory.labelray.domain.model.LabelScanAnalysis
 import io.appfactory.labelray.domain.model.MatchedIngredientHighlight
@@ -46,6 +50,8 @@ fun IngredientDetailSheet(
             modifier =
             Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -86,6 +92,11 @@ fun IngredientDetailSheet(
                     onUnlockPreview = onUnlockProPreview,
                 )
             }
+            Text(
+                text = "Informational label aid only — not medical advice. Always verify physical packaging.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Spacer(modifier = Modifier.height(8.dp))
         }
     }
@@ -99,7 +110,11 @@ private fun IngredientHeaderRow(highlight: MatchedIngredientHighlight) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(highlight.canonicalName, style = MaterialTheme.typography.headlineSmall)
+            Text(
+                text = highlight.canonicalName,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() },
+            )
             if (!highlight.code.isNullOrBlank()) {
                 Text(
                     text = "${highlight.code}  •  ${highlight.category.displayLabel}",
@@ -200,6 +215,8 @@ fun StructuredLabelSheet(
             modifier =
             Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -207,6 +224,7 @@ fun StructuredLabelSheet(
             Text(
                 text = structured.productTitleGuess ?: analysis.knownBarcodeProductName ?: "Label Breakdown",
                 style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() },
             )
             VerdictSummaryBanner(
                 verdict = analysis.overallVerdict,

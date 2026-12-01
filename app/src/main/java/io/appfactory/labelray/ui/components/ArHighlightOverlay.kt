@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -154,7 +155,7 @@ private fun ArBoxTapTargetAndTag(
 ) {
     val density = LocalDensity.current
     val minTapPx = with(density) { 48.dp.toPx() }
-    val pillGapPx = with(density) { (22f * density.fontScale.coerceAtLeast(1f)).dp.roundToPx() }
+    val pillGapPx = with(density) { (22f * density.fontScale.coerceIn(1f, 1.5f)).dp.roundToPx() }
     val pillScale by animateFloatAsState(
         targetValue = if (isSelected) 1.06f else 1f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
@@ -207,6 +208,7 @@ private fun ArBoxTapTargetAndTag(
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

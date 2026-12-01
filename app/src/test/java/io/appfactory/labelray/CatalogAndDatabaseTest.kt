@@ -24,59 +24,79 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class CatalogAndDatabaseTest {
+    private val composeRule = createComposeRule()
+    private var composeContainer: AppContainer? = null
+
+    private val cleanupRule =
+        object : ExternalResource() {
+            override fun after() {
+                composeContainer?.let { active ->
+                    active.database.close()
+                    active.visionEngine.close()
+                }
+                composeContainer = null
+            }
+        }
+
     @get:Rule
-    val composeRule = createComposeRule()
+    val ruleChain: RuleChain = RuleChain.outerRule(cleanupRule).around(composeRule)
 
     @Test
     fun catalog_seedsFullENumberAllergenAndInciDatabaseWithFtsSearch() {
         runBlocking {
             val context = ApplicationProvider.getApplicationContext<Context>()
             val container = AppContainer(context)
-            val matcher = container.catalogRepository.ensureSeededAndGetMatcher()
-            val totalTerms = container.catalogRepository.totalSearchableTermsCount()
+            try {
+                val matcher = container.catalogRepository.ensureSeededAndGetMatcher()
+                val totalTerms = container.catalogRepository.totalSearchableTermsCount()
 
-            assertTrue("Expected >= 4500 searchable terms, got $totalTerms", totalTerms >= 4500)
+                assertTrue("Expected >= 4500 searchable terms, got $totalTerms", totalTerms >= 4500)
 
-            val e471Hits = container.catalogRepository.searchGlossary("E471")
-            assertTrue(e471Hits.any { it.code == "E471" })
+                val e471Hits = container.catalogRepository.searchGlossary("E471")
+                assertTrue(e471Hits.any { it.code == "E471" })
 
-            val caseinHits = container.catalogRepository.searchGlossary("casein")
-            assertTrue(caseinHits.isNotEmpty())
+                val caseinHits = container.catalogRepository.searchGlossary("casein")
+                assertTrue(caseinHits.isNotEmpty())
 
-            val parfumHits = container.catalogRepository.searchGlossary("parfum", categoryFilter = "COSMETIC")
-            assertTrue(parfumHits.isNotEmpty())
+                val parfumHits = container.catalogRepository.searchGlossary("parfum", categoryFilter = "COSMETIC")
+                assertTrue(parfumHits.isNotEmpty())
 
-            val cookie = DemoLabelBenchSamples.samples[0]
-            val analysis =
-                matcher.analyze(
-                    rawText = cookie.rawText,
-                    scanMode = ScanMode.FOOD,
-                    profiles =
-                    listOf(
-                        FamilyMemberProfile(
-                            id = 1L,
-                            name = "Shopper",
-                            presets = setOf(DietaryPreset.VEGAN, DietaryPreset.DAIRY_FREE),
+                val cookie = DemoLabelBenchSamples.samples[0]
+                val analysis =
+                    matcher.analyze(
+                        rawText = cookie.rawText,
+                        scanMode = ScanMode.FOOD,
+                        profiles =
+                        listOf(
+                            FamilyMemberProfile(
+                                id = 1L,
+                                name = "Shopper",
+                                presets = setOf(DietaryPreset.VEGAN, DietaryPreset.DAIRY_FREE),
+                            ),
                         ),
-                    ),
-                    ocrTokens = cookie.simulatedTokens,
-                )
-            assertEquals(OverallVerdict.AVOID, analysis.overallVerdict)
-            assertTrue(analysis.avoidCount >= 1)
-            assertTrue(analysis.ambiguousCount >= 1)
-            container.database.close()
+                        ocrTokens = cookie.simulatedTokens,
+                    )
+                assertEquals(OverallVerdict.AVOID, analysis.overallVerdict)
+                assertTrue(analysis.avoidCount >= 1)
+                assertTrue(analysis.ambiguousCount >= 1)
+            } finally {
+                container.database.close()
+                container.visionEngine.close()
+            }
         }
     }
 
     @Test
     fun profiles_displaysGlossarySearchAndProFamilySweep() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val container = AppContainer(context)
+        val container = AppContainer(context).also { composeContainer = it }
         runBlocking {
             container.entitlementRepository.setPreviewTier(AppTier.PRO)
         }
@@ -97,34 +117,29 @@ class CatalogAndDatabaseTest {
         }
         composeRule.onNodeWithText("E-Numbers").performClick()
         composeRule.waitForIdle()
-        container.database.close()
     }
 
     @Test
     fun appRoot_rendersCleanlyUnderDarkThemeAnd150PercentFontScale() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val container = AppContainer(context)
+        val container = AppContainer(context).also { composeContainer = it }
         runBlocking {
             container.preferencesRepository.setThemePreference(ThemePreference.DARK)
         }
 
-        try {
-            composeRule.setContent {
-                val baseDensity = LocalDensity.current
-                CompositionLocalProvider(
-                    LocalDensity provides Density(baseDensity.density, fontScale = 1.5f),
-                ) {
-                    LabelRayApp(container = container)
-                }
+        composeRule.setContent {
+            val baseDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(baseDensity.density, fontScale = 1.5f),
+            ) {
+                LabelRayApp(container = container)
             }
-            composeRule.waitForIdle()
-            composeRule.onNodeWithText("Scan").assertIsDisplayed()
-            composeRule.waitUntil(timeoutMillis = 8_000) {
-                composeRule.onAllNodesWithText("Inspect Card").fetchSemanticsNodes().isNotEmpty()
-            }
-            composeRule.onNodeWithText("Inspect Card").performScrollTo().assertIsDisplayed()
-        } finally {
-            container.database.close()
         }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Scan").assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 8_000) {
+            composeRule.onAllNodesWithText("Inspect Card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Inspect Card").performScrollTo().assertIsDisplayed()
     }
 }

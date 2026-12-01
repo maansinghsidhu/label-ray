@@ -24,21 +24,22 @@ object DemoLabelBenchSamples {
                 scanMode = ScanMode.FOOD,
                 barcode = "5012345678900",
                 rawText =
-                """
-                    Artisan Oat & Choco Cookie
-                    Ingredients: Rolled oats, cane sugar, sunflower oil, dark chocolate chips (sugar, cocoa mass, soy lecithin, natural vanilla), whey powder, E471, sea salt.
-                    May contain: peanuts, tree nuts, sesame.
-                    Serving Size: 2 cookies (38g)
-                    Servings Per Container: 6
-                    Calories: 190 kcal
-                    Total Fat: 9g
-                    Saturated Fat: 3g
-                    Total Carbohydrate: 25g
-                    Dietary Fiber: 3g
-                    Total Sugars: 11g
-                    Protein: 3g
-                    Sodium: 115mg
-                """.trimIndent(),
+                listOf(
+                    "Artisan Oat & Choco Cookie",
+                    "Ingredients: Rolled oats, cane sugar, sunflower oil, dark chocolate chips " +
+                        "(sugar, cocoa mass, soy lecithin, natural vanilla), whey powder, E471, sea salt.",
+                    "May contain: peanuts, tree nuts, sesame.",
+                        "Serving Size: 2 cookies (38g)",
+                        "Servings Per Container: 6",
+                        "Calories: 190 kcal",
+                        "Total Fat: 9g",
+                        "Saturated Fat: 3g",
+                        "Total Carbohydrate: 25g",
+                        "Dietary Fiber: 3g",
+                        "Total Sugars: 11g",
+                        "Protein: 3g",
+                        "Sodium: 115mg",
+                    ).joinToString("\n"),
                 simulatedTokens =
                 listOf(
                     OcrTokenBox("Rolled oats,", NormalizedBoundingBox(0.08f, 0.22f, 0.36f, 0.30f), 0),
@@ -61,16 +62,17 @@ object DemoLabelBenchSamples {
                 scanMode = ScanMode.FOOD,
                 barcode = "4009876543211",
                 rawText =
-                """
-                    Savory Pantry Broth Cube
-                    Ingredients: Sea salt, maltodextrin, yeast extract, E621, disodium inosinate (E631), beef gelatin, canola oil, onion powder, E120, natural flavors.
-                    Serving Size: 1 cube (10g)
-                    Calories: 25 kcal
-                    Total Fat: 1g
-                    Total Carbohydrate: 3g
-                    Protein: 1g
-                    Sodium: 880mg
-                """.trimIndent(),
+                listOf(
+                    "Savory Pantry Broth Cube",
+                    "Ingredients: Sea salt, maltodextrin, yeast extract, E621, disodium inosinate " +
+                        "(E631), beef gelatin, canola oil, onion powder, E120, natural flavors.",
+                    "Serving Size: 1 cube (10g)",
+                        "Calories: 25 kcal",
+                        "Total Fat: 1g",
+                        "Total Carbohydrate: 3g",
+                        "Protein: 1g",
+                        "Sodium: 880mg",
+                    ).joinToString("\n"),
                 simulatedTokens =
                 listOf(
                     OcrTokenBox("Sea salt,", NormalizedBoundingBox(0.08f, 0.22f, 0.28f, 0.30f), 0),
@@ -120,10 +122,12 @@ object DemoLabelBenchSamples {
                 scanMode = ScanMode.COSMETIC_INCI,
                 barcode = "3600550998877",
                 rawText =
-                """
-                    Botanical Barrier Cream
-                    INCI: Aqua, Glycerin, Niacinamide, Butyrospermum Parkii Butter, Squalane, Dimethicone, Ceteareth-20, Lanolin, Phenoxyethanol, Parfum, Linalool, Limonene, Methylparaben.
-                """.trimIndent(),
+                listOf(
+                    "Botanical Barrier Cream",
+                    "INCI: Aqua, Glycerin, Niacinamide, Butyrospermum Parkii Butter, Squalane, " +
+                        "Dimethicone, Ceteareth-20, Lanolin, Phenoxyethanol, Parfum, Linalool, " +
+                        "Limonene, Methylparaben.",
+                ).joinToString("\n"),
                 simulatedTokens =
                 listOf(
                     OcrTokenBox("Aqua,", NormalizedBoundingBox(0.07f, 0.22f, 0.24f, 0.30f), 0),
