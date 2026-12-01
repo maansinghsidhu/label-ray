@@ -179,8 +179,8 @@ class FamilyProfileRepository(
     }
 }
 
-internal suspend fun FamilyProfileRepository.upsertImportedProfiles(profiles: List<FamilyMemberProfile>): Int =
-    withContext(Dispatchers.IO) {
+internal suspend fun FamilyProfileRepository.upsertImportedProfiles(profiles: List<FamilyMemberProfile>): Int {
+    return withContext(Dispatchers.IO) {
         writeMutex.withLock {
             val existingNames = profileDao.getAll().mapTo(HashSet()) { it.name.trim().lowercase() }
             var added = 0
@@ -203,6 +203,7 @@ internal suspend fun FamilyProfileRepository.upsertImportedProfiles(profiles: Li
             added
         }
     }
+}
 
 fun resolveEffectiveProfilesForScan(
     tier: AppTier,

@@ -13,7 +13,6 @@ import com.googlecode.tesseract.android.TessBaseAPI
 import io.appfactory.labelray.domain.model.NormalizedBoundingBox
 import io.appfactory.labelray.domain.model.OcrTokenBox
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext

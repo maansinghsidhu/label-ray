@@ -150,8 +150,7 @@ class ProfilesViewModel(
             is ProfilesAction.SelectGlossaryFilter,
             is ProfilesAction.SelectGlossaryEntry,
             is ProfilesAction.SelectSubTab,
-            ProfilesAction.ClearStatusMessage,
-            -> handleUiAndGlossaryAction(action)
+            ProfilesAction.ClearStatusMessage -> handleUiAndGlossaryAction(action)
             else -> handleProfileMemberAction(action)
         }
     }

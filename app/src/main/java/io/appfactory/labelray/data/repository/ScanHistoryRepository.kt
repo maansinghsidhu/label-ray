@@ -130,14 +130,16 @@ class ScanHistoryRepository(
     }
 }
 
-internal suspend fun ScanHistoryRepository.getSavedScansOnce(): List<SavedScanRecord> =
-    withContext(Dispatchers.IO) { scanDao.getAllOnce().map { it.toDomain() } }
+internal suspend fun ScanHistoryRepository.getSavedScansOnce(): List<SavedScanRecord> {
+    return withContext(Dispatchers.IO) { scanDao.getAllOnce().map { it.toDomain() } }
+}
 
-internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeMemoryRecord> =
-    withContext(Dispatchers.IO) { barcodeDao.getAllOnce().map { it.toDomain() } }
+internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeMemoryRecord> {
+    return withContext(Dispatchers.IO) { barcodeDao.getAllOnce().map { it.toDomain() } }
+}
 
-internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long =
-    withContext(Dispatchers.IO) {
+internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long {
+    return withContext(Dispatchers.IO) {
         scanDao.insert(
             SavedScanEntity(
                 productName = record.productName.trim().ifEmpty { "Saved Label" }.take(120),
@@ -154,6 +156,7 @@ internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRec
             ),
         )
     }
+}
 
 internal suspend fun ScanHistoryRepository.upsertBarcodeRecord(record: BarcodeMemoryRecord) {
     withContext(Dispatchers.IO) {

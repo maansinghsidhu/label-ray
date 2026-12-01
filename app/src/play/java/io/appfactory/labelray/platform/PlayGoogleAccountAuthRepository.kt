@@ -179,8 +179,9 @@ class PlayGoogleAccountAuthRepository(
         return AuthResult.Success(profile)
     }
 
-    override suspend fun reauthenticate(method: ReauthMethod): Result<Unit> =
-        reauthenticatePlayAccount(method, initConfigDeferred.await(), store)
+    override suspend fun reauthenticate(method: ReauthMethod): Result<Unit> {
+        return reauthenticatePlayAccount(method, initConfigDeferred.await(), store)
+    }
 
     override suspend fun syncProfiles(profiles: List<FamilyMemberProfile>): Result<Int> {
         val current =
