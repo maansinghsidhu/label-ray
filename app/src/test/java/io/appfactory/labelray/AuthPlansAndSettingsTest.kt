@@ -19,6 +19,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.labelray.data.repository.getSavedScansOnce
+import io.appfactory.labelray.data.repository.insertScanRecord
+import io.appfactory.labelray.data.repository.upsertBarcodeRecord
 import io.appfactory.labelray.domain.model.BarcodeMemoryRecord
 import io.appfactory.labelray.domain.model.DietaryPreset
 import io.appfactory.labelray.domain.model.FamilyMemberProfile

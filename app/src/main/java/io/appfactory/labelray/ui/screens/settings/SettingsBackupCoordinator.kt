@@ -4,6 +4,11 @@ import android.content.Context
 import android.net.Uri
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
 import io.appfactory.labelray.data.repository.ScanHistoryRepository
+import io.appfactory.labelray.data.repository.getBarcodeMemoryOnce
+import io.appfactory.labelray.data.repository.getSavedScansOnce
+import io.appfactory.labelray.data.repository.insertScanRecord
+import io.appfactory.labelray.data.repository.upsertBarcodeRecord
+import io.appfactory.labelray.data.repository.upsertImportedProfiles
 import io.appfactory.labelray.domain.export.LabelRayBackupExporter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers

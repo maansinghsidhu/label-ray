@@ -8,6 +8,7 @@ import io.appfactory.labelray.domain.model.LabelScanAnalysis
 import io.appfactory.labelray.domain.model.MatchedIngredientHighlight
 import io.appfactory.labelray.domain.model.OcrTokenBox
 import io.appfactory.labelray.domain.model.ScanMode
+import io.appfactory.labelray.domain.session.ActiveLabelSession
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 

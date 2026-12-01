@@ -10,6 +10,7 @@ import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
 import io.appfactory.labelray.data.repository.ScanHistoryRepository
+import io.appfactory.labelray.data.repository.clearAllCachedScans
 import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.platform.AccountAuthRepository
 import io.appfactory.labelray.platform.AccountAuthState
