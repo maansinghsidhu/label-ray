@@ -321,9 +321,10 @@ internal object SettingsExternalActions {
         return launchSafely(context, Intent.createChooser(intent, "Send Feedback"))
     }
 
-    fun openManageSubscriptions(context: Context): Boolean {
-        return openUrl(context, "https://play.google.com/store/account/subscriptions")
-    }
+    fun openManageSubscriptions(context: Context): Boolean = openUrl(
+        context = context,
+        url = "https://play.google.com/store/account/subscriptions",
+    )
 
     fun openUrl(
         context: Context,

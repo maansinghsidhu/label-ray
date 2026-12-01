@@ -4,7 +4,8 @@ import android.content.Context
 
 object FlavorPlatformFactory {
     fun createAccountAuthRepository(context: Context): AccountAuthRepository {
-        return PlayGoogleAccountAuthRepository(context.applicationContext)
+        val appContext = context.applicationContext
+        return PlayGoogleAccountAuthRepository(appContext)
     }
 
     fun createLabelVisionEngine(

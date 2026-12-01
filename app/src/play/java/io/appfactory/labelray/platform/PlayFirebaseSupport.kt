@@ -59,9 +59,8 @@ internal object PlayFirebaseEnv {
     }
 
     fun isLiveFirebaseReady(context: Context): Boolean {
-        return configuredTenantId().isNotEmpty() &&
-            configuredFirestoreDatabaseId().isNotEmpty() &&
-            ensureFirebaseInitialized(context)
+        val configured = configuredTenantId().isNotEmpty() && configuredFirestoreDatabaseId().isNotEmpty()
+        return configured && ensureFirebaseInitialized(context)
     }
 
     fun tenantAuth(): FirebaseAuth {

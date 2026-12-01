@@ -131,31 +131,31 @@ class ScanHistoryRepository(
 }
 
 internal suspend fun ScanHistoryRepository.getSavedScansOnce(): List<SavedScanRecord> {
-    return withContext(Dispatchers.IO) { scanDao.getAllOnce().map { it.toDomain() } }
+    val rows = withContext(Dispatchers.IO) { scanDao.getAllOnce() }
+    return rows.map { it.toDomain() }
 }
 
 internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeMemoryRecord> {
-    return withContext(Dispatchers.IO) { barcodeDao.getAllOnce().map { it.toDomain() } }
+    val rows = withContext(Dispatchers.IO) { barcodeDao.getAllOnce() }
+    return rows.map { it.toDomain() }
 }
 
 internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long {
-    return withContext(Dispatchers.IO) {
-        scanDao.insert(
-            SavedScanEntity(
-                productName = record.productName.trim().ifEmpty { "Saved Label" }.take(120),
-                barcode = record.barcode?.trim()?.takeIf { it.isNotEmpty() },
-                scanMode = record.scanMode.name,
-                overallVerdict = record.overallVerdict.name,
-                avoidCount = record.avoidCount.coerceAtLeast(0),
-                ambiguousCount = record.ambiguousCount.coerceAtLeast(0),
-                safeCount = record.safeCount.coerceAtLeast(0),
-                rawText = record.rawText.take(32_768),
-                summaryNotes = record.summaryNotes.take(1_000),
-                isInPantryAudit = record.isInPantryAudit,
-                createdAtEpochMs = record.createdAtEpochMs.coerceAtLeast(0L),
-            ),
+    val entity =
+        SavedScanEntity(
+            productName = record.productName.trim().ifEmpty { "Saved Label" }.take(120),
+            barcode = record.barcode?.trim()?.takeIf { it.isNotEmpty() },
+            scanMode = record.scanMode.name,
+            overallVerdict = record.overallVerdict.name,
+            avoidCount = record.avoidCount.coerceAtLeast(0),
+            ambiguousCount = record.ambiguousCount.coerceAtLeast(0),
+            safeCount = record.safeCount.coerceAtLeast(0),
+            rawText = record.rawText.take(32_768),
+            summaryNotes = record.summaryNotes.take(1_000),
+            isInPantryAudit = record.isInPantryAudit,
+            createdAtEpochMs = record.createdAtEpochMs.coerceAtLeast(0L),
         )
-    }
+    return withContext(Dispatchers.IO) { scanDao.insert(entity) }
 }
 
 internal suspend fun ScanHistoryRepository.upsertBarcodeRecord(record: BarcodeMemoryRecord) {

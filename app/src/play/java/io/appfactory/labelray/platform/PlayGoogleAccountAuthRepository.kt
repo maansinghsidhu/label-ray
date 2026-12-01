@@ -180,7 +180,8 @@ class PlayGoogleAccountAuthRepository(
     }
 
     override suspend fun reauthenticate(method: ReauthMethod): Result<Unit> {
-        return reauthenticatePlayAccount(method, initConfigDeferred.await(), store)
+        val config = initConfigDeferred.await()
+        return reauthenticatePlayAccount(method, config, store)
     }
 
     override suspend fun syncProfiles(profiles: List<FamilyMemberProfile>): Result<Int> {

@@ -180,11 +180,12 @@ class FamilyProfileRepository(
 }
 
 internal suspend fun FamilyProfileRepository.upsertImportedProfiles(profiles: List<FamilyMemberProfile>): Int {
+    val cappedProfiles = profiles.take(FamilyProfileRepository.MAX_IMPORTED_PROFILES)
     return withContext(Dispatchers.IO) {
         writeMutex.withLock {
             val existingNames = profileDao.getAll().mapTo(HashSet()) { it.name.trim().lowercase() }
             var added = 0
-            for (item in profiles.take(FamilyProfileRepository.MAX_IMPORTED_PROFILES)) {
+            for (item in cappedProfiles) {
                 val cleanName = FamilyProfileRepository.sanitizeProfileName(item.name, fallback = "Imported Profile")
                 if (existingNames.add(cleanName.lowercase())) {
                     profileDao.insert(

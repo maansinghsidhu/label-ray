@@ -84,11 +84,9 @@ class FossLocalAccountRepository(
         "This open-source build runs 100% offline with no cloud accounts.",
     )
 
-    override suspend fun sendPasswordReset(email: String): Result<Unit> {
-        return Result.failure(
-            UnsupportedOperationException("Cloud password reset is unavailable in the offline FOSS build."),
-        )
-    }
+    override suspend fun sendPasswordReset(email: String): Result<Unit> = Result.failure(
+        UnsupportedOperationException("Cloud password reset is unavailable in the offline FOSS build."),
+    )
 
     override suspend fun signInLocalProfile(
         displayName: String,

@@ -94,9 +94,7 @@ object PantryAuditExporter {
         return "\"${sanitized.replace("\"", "\"\"")}\""
     }
 
-    private fun sanitizeMarkdownLine(value: String): String {
-        return value.replace("\r", " ").replace("\n", " ").trim()
-    }
+    private fun sanitizeMarkdownLine(value: String): String = value.replace("\r", " ").replace("\n", " ").trim()
 
     private fun sanitizeMarkdownCell(value: String): String = sanitizeMarkdownLine(value).replace("|", "\\|")
 

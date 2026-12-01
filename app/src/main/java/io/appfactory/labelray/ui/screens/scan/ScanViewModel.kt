@@ -425,57 +425,63 @@ class ScanViewModel(
             viewModelScope.launch {
                 savedStateHandle[ScanSavedKeys.KEY_USE_DEMO] = true
                 savedStateHandle[ScanSavedKeys.KEY_ACTIVE_SAMPLE] = null
-            localControls.value =
-                localControls.value.copy(
-                    isAnalyzingPhoto = true,
-                    useDemoBench = true,
-                    activeSampleId = null,
-                    statusBanner = "Scanning shared photo offline...",
-                )
-            var bitmap: Bitmap? = null
-            var thumbBitmap: Bitmap? = null
-            val banner =
-                try {
-                    bitmap = ImageBitmapUtils.decodeUprightBitmapFromUri(appContext, uri)
-                    if (bitmap == null) {
-                        "Could not decode image URI."
-                    } else {
-                        thumbBitmap = ImageBitmapUtils.createPreviewThumbnail(bitmap)
-                        val thumb = thumbBitmap?.asImageBitmap()
-                        val vision = visionEngine.analyzeBitmap(bitmap)
-                        val known = vision.barcode?.let { scanHistoryRepository.lookupBarcode(it) }
-                        val text = vision.rawText.ifBlank { known?.lastRawIngredients.orEmpty() }
-                        if (text.isBlank() && vision.barcode.isNullOrBlank()) {
-                            activeSession.setPreviewImage(thumb)
-                            "No readable text found. Try sharper light or Paste Label."
+                localControls.value =
+                    localControls.value.copy(
+                        isAnalyzingPhoto = true,
+                        useDemoBench = true,
+                        activeSampleId = null,
+                        statusBanner = "Scanning shared photo offline...",
+                    )
+                var bitmap: Bitmap? = null
+                var thumbBitmap: Bitmap? = null
+                val banner =
+                    try {
+                        bitmap = ImageBitmapUtils.decodeUprightBitmapFromUri(appContext, uri)
+                        if (bitmap == null) {
+                            "Could not decode image URI."
                         } else {
-                            val meta =
-                                ScanMetadata(
-                                    detectedBarcode = vision.barcode,
-                                    knownBarcodeProductName = known?.productName,
-                                    ocrEngineLabel = vision.ocrEngineName,
-                                )
-                            reAnalyzeText(
-                                AnalysisRequest(text, vision.tokens, meta, previewImage = thumb, allowAutoSave = true),
-                            )?.let { persistRestorableAnalysis(savedStateHandle, it) }
-                            "Scanned photo via ${vision.ocrEngineName}."
+                            thumbBitmap = ImageBitmapUtils.createPreviewThumbnail(bitmap)
+                            val thumb = thumbBitmap?.asImageBitmap()
+                            val vision = visionEngine.analyzeBitmap(bitmap)
+                            val known = vision.barcode?.let { scanHistoryRepository.lookupBarcode(it) }
+                            val text = vision.rawText.ifBlank { known?.lastRawIngredients.orEmpty() }
+                            if (text.isBlank() && vision.barcode.isNullOrBlank()) {
+                                activeSession.setPreviewImage(thumb)
+                                "No readable text found. Try sharper light or Paste Label."
+                            } else {
+                                val meta =
+                                    ScanMetadata(
+                                        detectedBarcode = vision.barcode,
+                                        knownBarcodeProductName = known?.productName,
+                                        ocrEngineLabel = vision.ocrEngineName,
+                                    )
+                                reAnalyzeText(
+                                    AnalysisRequest(
+                                        text,
+                                        vision.tokens,
+                                        meta,
+                                        previewImage = thumb,
+                                        allowAutoSave = true,
+                                    ),
+                                )?.let { persistRestorableAnalysis(savedStateHandle, it) }
+                                "Scanned photo via ${vision.ocrEngineName}."
+                            }
                         }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: IOException) {
+                        "Could not read selected image file."
+                    } catch (_: OutOfMemoryError) {
+                        "Image too large to process on available memory."
+                    } catch (_: SecurityException) {
+                        "Image access permission expired. Re-select or paste label."
+                    } catch (_: RuntimeException) {
+                        "Could not analyze image. Try sharper light or Paste Label."
+                    } finally {
+                        if (bitmap != null && bitmap !== thumbBitmap) bitmap.recycle()
                     }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: IOException) {
-                    "Could not read selected image file."
-                } catch (_: OutOfMemoryError) {
-                    "Image too large to process on available memory."
-                } catch (_: SecurityException) {
-                    "Image access permission expired. Re-select or paste label."
-                } catch (_: RuntimeException) {
-                    "Could not analyze image. Try sharper light or Paste Label."
-                } finally {
-                    if (bitmap != null && bitmap !== thumbBitmap) bitmap.recycle()
-                }
-            localControls.value = localControls.value.copy(isAnalyzingPhoto = false, statusBanner = banner)
-        }
+                localControls.value = localControls.value.copy(isAnalyzingPhoto = false, statusBanner = banner)
+            }
     }
 
     private fun handleSetMode(mode: ScanMode) {
