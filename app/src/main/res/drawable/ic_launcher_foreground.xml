@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top-left AR scan bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,40 L28,28 L40,28"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+    <!-- Top-right AR scan bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68,28 L80,28 L80,40"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+    <!-- Bottom-left AR scan bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,68 L28,80 L40,80"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+    <!-- Bottom-right AR scan bracket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68,80 L80,80 L80,68"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+    <!-- Botanical leaf inside reticle -->
+    <path
+        android:fillColor="#FAF8F3"
+        android:pathData="M54,34 C65,37 70,48 64,61 C60,68 52,72 44,70 C40,60 44,44 54,34 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45,69 L60,44"
+        android:strokeColor="#15803D"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Horizontal AR laser scan ray -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,54 L84,54"
+        android:strokeColor="#FBBF24"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+</vector>

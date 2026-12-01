@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LabelRay</string>
+    <string name="tile_quick_label_check">Quick Label Check</string>
+    <string name="shortcut_food_short">Scan Food</string>
+    <string name="shortcut_food_long">Scan Food Ingredient Label</string>
+    <string name="shortcut_cosmetic_short">Scan INCI</string>
+    <string name="shortcut_cosmetic_long">Scan Cosmetic INCI Label</string>
+    <string name="shortcut_profile_short">Switch Profile</string>
+    <string name="shortcut_profile_long">Switch Dietary or Family Profile</string>
+    <string name="disclaimer_non_medical">Informational label aid only — not medical advice. Always verify physical packaging for severe allergies.</string>
+</resources>

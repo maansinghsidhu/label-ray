@@ -1,0 +1,3043 @@
+[
+  {
+    "id": "dairy_milk",
+    "canonicalName": "Milk",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Whole or fluid cow, goat, or sheep milk; a major top-9 food allergen containing lactose, casein, and whey.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cow's milk",
+      "whole milk",
+      "skim milk",
+      "lowfat milk",
+      "2% milk",
+      "fluid milk",
+      "pasteurized milk",
+      "goat milk",
+      "sheep milk"
+    ]
+  },
+  {
+    "id": "dairy_casein",
+    "canonicalName": "Casein",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Slow-digesting milk protein (~80% of cow's milk protein) often used as a binder in 'non-dairy' creamers and processed meats.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "milk casein",
+      "micellar casein",
+      "acid casein",
+      "rennet casein",
+      "hydrolyzed casein",
+      "caseinates"
+    ]
+  },
+  {
+    "id": "dairy_sodium_caseinate",
+    "canonicalName": "Sodium Caseinate",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Water-soluble dairy milk protein salt frequently hidden in 'non-dairy' coffee creamers, whipped toppings, and vegan-style cheeses.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "caseinate",
+      "sodium caseinate",
+      "Na caseinate"
+    ]
+  },
+  {
+    "id": "dairy_calcium_caseinate",
+    "canonicalName": "Calcium Caseinate",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Milk-derived casein protein bound with calcium, common in protein bars and shakes.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "potassium caseinate",
+      "magnesium caseinate",
+      "ammonium caseinate"
+    ]
+  },
+  {
+    "id": "dairy_whey",
+    "canonicalName": "Whey",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Liquid dairy protein separated from cheese curds; widely added to protein powders, chips, and baked goods.",
+    "ambiguityNote": "Cheese-making whey may use animal rennet unless specified microbial.",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "sweet whey",
+      "acid whey",
+      "whey powder",
+      "demineralized whey",
+      "delactosed whey",
+      "reduced lactose whey",
+      "whey solids"
+    ]
+  },
+  {
+    "id": "dairy_whey_protein",
+    "canonicalName": "Whey Protein Isolate / Concentrate",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Concentrated milk protein fractions used in athletic supplements, meal replacements, and protein bars.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "whey protein",
+      "whey protein isolate",
+      "whey protein concentrate",
+      "WPI",
+      "WPC",
+      "hydrolyzed whey protein"
+    ]
+  },
+  {
+    "id": "dairy_lactalbumin",
+    "canonicalName": "Lactalbumin",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Milk whey albumin protein; a hidden dairy allergen even when 'milk' is not in the name.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "alpha-lactalbumin",
+      "lactalbumin phosphate",
+      "milk albumin"
+    ]
+  },
+  {
+    "id": "dairy_lactoglobulin",
+    "canonicalName": "Lactoglobulin",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Major allergenic whey protein in ruminant milk.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "beta-lactoglobulin",
+      "BLG"
+    ]
+  },
+  {
+    "id": "dairy_lactose",
+    "canonicalName": "Lactose",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Natural milk sugar used as a carrier in seasonings, cured meats, and pharmaceutical tablets.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "milk sugar",
+      "lactose monohydrate",
+      "anhydrous lactose",
+      "D-lactose"
+    ]
+  },
+  {
+    "id": "dairy_ghee",
+    "canonicalName": "Ghee",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Clarified butterfat simmered to remove water and most milk solids; still derived from cow or buffalo milk.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "clarified butter",
+      "desi ghee",
+      "drawn butter"
+    ]
+  },
+  {
+    "id": "dairy_butterfat",
+    "canonicalName": "Butterfat / Milkfat",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Pure fat portion of cow's milk used in chocolates, pastries, and caramel.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "butterfat",
+      "milkfat",
+      "milk fat",
+      "anhydrous milkfat",
+      "AMF",
+      "butter oil"
+    ]
+  },
+  {
+    "id": "dairy_butter",
+    "canonicalName": "Butter",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Churned cream dairy fat containing milk proteins and lactose.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sweet cream butter",
+      "unsalted butter",
+      "salted butter",
+      "cultured butter",
+      "butter solids",
+      "natural butter flavor"
+    ]
+  },
+  {
+    "id": "dairy_cream",
+    "canonicalName": "Cream",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "High-fat dairy layer skimmed from milk.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "heavy cream",
+      "whipping cream",
+      "light cream",
+      "half and half",
+      "clotted cream",
+      "sweet cream"
+    ]
+  },
+  {
+    "id": "dairy_curds",
+    "canonicalName": "Curds",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Coagulated casein solids formed when milk is soured or curdled for cheese.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "milk curds",
+      "cheese curds",
+      "milk curd"
+    ]
+  },
+  {
+    "id": "dairy_milk_solids",
+    "canonicalName": "Milk Solids",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Dehydrated milk proteins, lactose, and minerals concentrated into powder.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "milk powder",
+      "nonfat dry milk",
+      "NFDM",
+      "skim milk powder",
+      "whole milk powder",
+      "dry whole milk",
+      "milk protein concentrate",
+      "milk protein isolate"
+    ]
+  },
+  {
+    "id": "dairy_buttermilk",
+    "canonicalName": "Buttermilk",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Tangy fermented dairy liquid left after churning butter or cultured from skim milk.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cultured buttermilk",
+      "buttermilk powder",
+      "sweet cream buttermilk"
+    ]
+  },
+  {
+    "id": "dairy_condensed_milk",
+    "canonicalName": "Condensed / Evaporated Milk",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Concentrated cow's milk with water removed (sweetened condensed milk also includes sugar).",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sweetened condensed milk",
+      "condensed milk",
+      "evaporated milk",
+      "condensed skim milk"
+    ]
+  },
+  {
+    "id": "dairy_yogurt",
+    "canonicalName": "Yogurt",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Cultured dairy milk fermented with Lactobacillus and Streptococcus bacteria.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "yoghurt",
+      "Greek yogurt",
+      "yogurt powder",
+      "cultured milk",
+      "kefir",
+      "sour cream",
+      "creme fraiche"
+    ]
+  },
+  {
+    "id": "dairy_cheese",
+    "canonicalName": "Cheese",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Aged or fresh coagulated dairy milk product.",
+    "ambiguityNote": "Hard aged cheeses frequently use animal calf rennet unless labeled vegetarian/microbial rennet.",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "cheddar cheese",
+      "parmesan cheese",
+      "mozzarella",
+      "cream cheese",
+      "ricotta",
+      "cottage cheese",
+      "mascarpone",
+      "feta",
+      "gouda",
+      "cheese powder",
+      "enzyme modified cheese"
+    ]
+  },
+  {
+    "id": "dairy_lactoferrin",
+    "canonicalName": "Lactoferrin",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Iron-binding globular glycoprotein isolated from cow's milk.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "DAIRY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "bovine lactoferrin",
+      "milk lactoferrin"
+    ]
+  },
+  {
+    "id": "gluten_wheat",
+    "canonicalName": "Wheat",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Primary gluten-containing cereal grain; top-9 allergen and unsafe for celiac disease.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "wheat flour",
+      "enriched wheat flour",
+      "whole wheat flour",
+      "unbleached wheat flour",
+      "bleach wheat flour",
+      "bread flour",
+      "all-purpose flour",
+      "cake flour",
+      "pastry flour",
+      "graham flour",
+      "white flour"
+    ]
+  },
+  {
+    "id": "gluten_vital_wheat_gluten",
+    "canonicalName": "Vital Wheat Gluten",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Pure concentrated gluten protein washed from wheat flour; used to make seitan and chewy breads.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "wheat gluten",
+      "gluten",
+      "seitan",
+      "fu",
+      "wheat meat"
+    ]
+  },
+  {
+    "id": "gluten_spelt",
+    "canonicalName": "Spelt",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Ancient subspecies of wheat; contains gluten and is unsafe for celiac disease.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "spelt flour",
+      "dinkel wheat",
+      "hulled wheat"
+    ]
+  },
+  {
+    "id": "gluten_kamut",
+    "canonicalName": "Kamut / Khorasan Wheat",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Ancient durum-type wheat grain; contains gluten despite ancient-grain marketing.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "kamut",
+      "khorasan wheat",
+      "kamut flour"
+    ]
+  },
+  {
+    "id": "gluten_semolina",
+    "canonicalName": "Semolina",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Coarse pale-yellow middlings of durum wheat used to make pasta and couscous.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "durum semolina",
+      "wheat semolina",
+      "semolina flour"
+    ]
+  },
+  {
+    "id": "gluten_durum",
+    "canonicalName": "Durum Wheat",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Hard, high-protein wheat variety milled for pasta and flatbreads; contains gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "durum",
+      "durum flour",
+      "macaroni wheat"
+    ]
+  },
+  {
+    "id": "gluten_triticale",
+    "canonicalName": "Triticale",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Hybrid cereal cross between wheat and rye; contains gluten from both parent grains.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "triticale flour",
+      "triticosecale"
+    ]
+  },
+  {
+    "id": "gluten_farro",
+    "canonicalName": "Farro / Einkorn / Emmer",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Ancient hulled wheat grains (einkorn, emmer, spelt); all contain wheat gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "farro",
+      "einkorn",
+      "emmer",
+      "einkorn flour"
+    ]
+  },
+  {
+    "id": "gluten_couscous_bulgur",
+    "canonicalName": "Couscous / Bulgur",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Granular pasta (couscous) and parboiled cracked wheat (bulgur); both are wheat-based and contain gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "couscous",
+      "bulgur",
+      "bulgur wheat",
+      "cracked wheat",
+      "tabbouleh wheat"
+    ]
+  },
+  {
+    "id": "gluten_barley",
+    "canonicalName": "Barley",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Cereal grain containing hordein (a gluten protein); unsafe for gluten-free diets.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pearl barley",
+      "barley flour",
+      "barley flakes",
+      "hulled barley",
+      "pot barley"
+    ]
+  },
+  {
+    "id": "gluten_barley_malt",
+    "canonicalName": "Barley Malt / Malt Extract",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Sprouted barley sweetener and flavoring hidden in breakfast cereals, chocolates, and soy sauces.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "barley malt",
+      "malt extract",
+      "barley malt extract",
+      "malt syrup",
+      "malted barley",
+      "malted barley flour",
+      "malt flavoring",
+      "diastatic malt",
+      "malt vinegar"
+    ]
+  },
+  {
+    "id": "gluten_rye",
+    "canonicalName": "Rye",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Cereal grain containing secalin gluten protein; used in dark breads, crackers, and whisky.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "rye flour",
+      "dark rye",
+      "pumpernickel",
+      "rye berries",
+      "rye meal"
+    ]
+  },
+  {
+    "id": "gluten_brewers_yeast",
+    "canonicalName": "Brewer's Yeast",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Yeast recovered from beer brewing on malted barley; typically contaminated with barley gluten.",
+    "ambiguityNote": "Unlike gluten-free nutritional yeast, brewer's yeast is usually grown on malted barley.",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "brewers yeast",
+      "spent brewer's yeast",
+      "barley yeast"
+    ]
+  },
+  {
+    "id": "gluten_wheat_derivatives",
+    "canonicalName": "Wheat Starch / Hydrolyzed Wheat Protein",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Processed wheat derivatives used as thickeners, binders, and savory seasonings.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "wheat starch",
+      "hydrolyzed wheat protein",
+      "modified wheat starch",
+      "wheat germ",
+      "wheat bran",
+      "wheat protein isolate",
+      "wheat dextrin"
+    ]
+  },
+  {
+    "id": "gluten_pasta_crumbs",
+    "canonicalName": "Breadcrumbs / Panko / Udon",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Wheat-flour breading and noodle ingredients containing gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "GLUTEN_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "breadcrumbs",
+      "bread crumbs",
+      "panko",
+      "udon",
+      "orzo",
+      "matzo",
+      "croutons"
+    ]
+  },
+  {
+    "id": "nut_peanut",
+    "canonicalName": "Peanut",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Groundnut legume capable of triggering severe anaphylaxis; top-9 major food allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "peanuts",
+      "roasted peanuts",
+      "peanut butter",
+      "peanut flour",
+      "peanut protein",
+      "groundnut",
+      "monkey nuts",
+      "goober peas"
+    ]
+  },
+  {
+    "id": "nut_arachis_oil",
+    "canonicalName": "Arachis Oil / Peanut Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Oil pressed from peanuts; unrefined/cold-pressed peanut oil contains allergenic peanut proteins.",
+    "ambiguityNote": "Also an industrial seed/legume oil when used in frying.",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "synonyms": [
+      "arachis oil",
+      "peanut oil",
+      "roasted peanut oil",
+      "gourmet peanut oil",
+      "arachis hypogaea oil"
+    ]
+  },
+  {
+    "id": "nut_mandelonas",
+    "canonicalName": "Mandelonas",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Peanuts soaked in almond flavoring and shaped to resemble almonds — a hidden peanut trigger.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "peanut-based almond substitute",
+      "mandelona"
+    ]
+  },
+  {
+    "id": "nut_almond",
+    "canonicalName": "Almond",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Tree nut widely used in baking, milks, marzipan, and gluten-free flours.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "almonds",
+      "almond flour",
+      "almond meal",
+      "almond butter",
+      "almond milk",
+      "almond extract",
+      "blanched almonds",
+      "prunus amygdalus"
+    ]
+  },
+  {
+    "id": "nut_marzipan",
+    "canonicalName": "Marzipan / Frangipane",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Sweet almond paste confection and pastry filling made from ground almonds and sugar.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "marzipan",
+      "almond paste",
+      "frangipane",
+      "persipan"
+    ]
+  },
+  {
+    "id": "nut_hazelnut",
+    "canonicalName": "Hazelnut / Filbert",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Tree nut commonly paired with chocolate in spreads and European pastries.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "hazelnuts",
+      "filbert",
+      "filberts",
+      "roasted hazelnuts",
+      "hazelnut paste",
+      "cobnut",
+      "nutella-style hazelnut spread"
+    ]
+  },
+  {
+    "id": "nut_gianduja_praline",
+    "canonicalName": "Gianduja / Praline",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Classic chocolate-hazelnut paste (gianduja) and caramelized nut confection (praline); hidden tree nut trigger.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "gianduja",
+      "praline",
+      "praline paste",
+      "noisette"
+    ]
+  },
+  {
+    "id": "nut_cashew",
+    "canonicalName": "Cashew",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Creamy tree nut heavily used in vegan cheeses, curries, and dairy-free ice creams.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cashews",
+      "cashew butter",
+      "cashew milk",
+      "cashew cream",
+      "cashew flour",
+      "anacardium occidentale"
+    ]
+  },
+  {
+    "id": "nut_walnut",
+    "canonicalName": "Walnut",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Tree nut rich in omega-3 fats; includes English and black walnuts.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "walnuts",
+      "English walnut",
+      "black walnut",
+      "walnut oil",
+      "juglans regia"
+    ]
+  },
+  {
+    "id": "nut_pecan",
+    "canonicalName": "Pecan",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "North American tree nut closely related to walnuts and hickory nuts.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pecans",
+      "pecan halves",
+      "pecan oil",
+      "carya illinoinensis"
+    ]
+  },
+  {
+    "id": "nut_pistachio",
+    "canonicalName": "Pistachio",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Green tree nut cross-reactive with cashews; common in gelato, baklava, and mortadella.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pistachios",
+      "pistachio paste",
+      "pistacia vera"
+    ]
+  },
+  {
+    "id": "nut_macadamia",
+    "canonicalName": "Macadamia Nut",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Rich buttery tree nut used in cookies and plant-based milks.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "macadamia",
+      "macadamias",
+      "macadamia oil",
+      "Queensland nut",
+      "bush nut"
+    ]
+  },
+  {
+    "id": "nut_brazil",
+    "canonicalName": "Brazil Nut",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Large Amazonian tree nut high in selenium; potent tree nut allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "brazil nuts",
+      "bertholletia excelsa",
+      "cream nut"
+    ]
+  },
+  {
+    "id": "nut_pine",
+    "canonicalName": "Pine Nut",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Edible pine cone seed classified as a tree nut allergen; classic base of basil pesto.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pine nuts",
+      "pignoli",
+      "pinon",
+      "pinyon",
+      "cedar nut"
+    ]
+  },
+  {
+    "id": "nut_chestnut_hickory",
+    "canonicalName": "Chestnut / Hickory Nut / Shea Nut",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Lesser-known tree nuts (including shea nut, chestnut, beechnut, and hickory nut) regulated under tree nut labeling.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "NUT_ALLERGY"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "chestnut",
+      "chestnut flour",
+      "hickory nut",
+      "beechnut",
+      "butternut",
+      "shea nut",
+      "sheanut oil",
+      "chinquapin"
+    ]
+  },
+  {
+    "id": "soy_soybeans",
+    "canonicalName": "Soybeans",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Whole soy legume; one of the top-9 major food allergens.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "soy",
+      "soya",
+      "soya beans",
+      "soybean",
+      "soy flour",
+      "defatted soy flour",
+      "soy grits",
+      "soy fiber"
+    ]
+  },
+  {
+    "id": "soy_protein_tvp",
+    "canonicalName": "Soy Protein Isolate / Textured Vegetable Protein",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Concentrated soy proteins and extruded meat extenders common in plant-based meats and protein bars.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "soy protein isolate",
+      "soy protein concentrate",
+      "textured vegetable protein",
+      "TVP",
+      "textured soy protein",
+      "TSP",
+      "hydrolyzed soy protein",
+      "soy protein"
+    ]
+  },
+  {
+    "id": "soy_edamame_tofu",
+    "canonicalName": "Edamame / Tofu / Tempeh",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Whole or fermented soy foods: immature green soybeans (edamame), soy curd (tofu), and fermented cake (tempeh).",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "edamame",
+      "tofu",
+      "tempeh",
+      "natto",
+      "okara",
+      "soy milk",
+      "soymilk",
+      "bean curd"
+    ]
+  },
+  {
+    "id": "soy_sauces_miso",
+    "canonicalName": "Soy Sauce / Tamari / Miso",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Fermented savory soybean condiments; standard soy sauce also contains fermented wheat.",
+    "ambiguityNote": "Standard shoyu/soy sauce is brewed with wheat (unlike wheat-free tamari).",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [
+      "GLUTEN_FREE"
+    ],
+    "synonyms": [
+      "tamari",
+      "miso",
+      "miso paste",
+      "soy sauce",
+      "shoyu",
+      "teriyaki sauce"
+    ]
+  },
+  {
+    "id": "soy_lecithin",
+    "canonicalName": "Soy Lecithin",
+    "code": null,
+    "category": "EMULSIFIER",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Emulsifier extracted from soybeans used in chocolate, margarine, and cooking sprays.",
+    "ambiguityNote": "Most soy lecithin has minimal residual protein, though strict soy-free profiles flag it.",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "soya lecithin",
+      "soybean lecithin",
+      "lecithin (soy)"
+    ]
+  },
+  {
+    "id": "sesame_seed",
+    "canonicalName": "Sesame Seeds",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Top-9 major food allergen (US FASTER Act & EU Annex II); includes white and black sesame seeds.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SESAME_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sesame",
+      "sesame seed",
+      "white sesame",
+      "black sesame",
+      "benne",
+      "benne seeds",
+      "til",
+      "simsim",
+      "gomashio",
+      "sesamum indicum"
+    ]
+  },
+  {
+    "id": "sesame_tahini",
+    "canonicalName": "Tahini",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Ground sesame seed paste; the primary allergen in traditional hummus, baba ganoush, and halvah.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SESAME_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sesame paste",
+      "tehina",
+      "tahina",
+      "halvah",
+      "halva"
+    ]
+  },
+  {
+    "id": "sesame_oil",
+    "canonicalName": "Sesame Oil / Gingelly Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Aromatic oil pressed from raw or toasted sesame seeds; retains potent sesame allergenicity.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SESAME_FREE",
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sesame oil",
+      "toasted sesame oil",
+      "gingelly oil",
+      "gingelly",
+      "sesamol",
+      "sesamolin"
+    ]
+  },
+  {
+    "id": "egg_whole",
+    "canonicalName": "Egg",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Chicken or avian egg; major allergen used for binding, leavening, and richness.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "eggs",
+      "whole egg",
+      "egg white",
+      "egg yolk",
+      "dried egg",
+      "egg powder",
+      "liquid egg",
+      "albumen"
+    ]
+  },
+  {
+    "id": "egg_proteins",
+    "canonicalName": "Ovalbumin / Ovomucoid",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Specific allergenic proteins from egg whites and yolks; hidden egg derivatives.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ovalbumin",
+      "ovomucoid",
+      "ovovitellin",
+      "livetin",
+      "egg lecithin",
+      "meringue",
+      "mayonnaise",
+      "aioli",
+      "eggnog"
+    ]
+  },
+  {
+    "id": "fish_anchovy",
+    "canonicalName": "Anchovy",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Small oily saltwater fish hidden in Caesar dressing, puttanesca, and Worcestershire sauce.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "anchovies",
+      "anchovy paste",
+      "worcestershire sauce",
+      "fish sauce",
+      "nam pla",
+      "nuoc mam"
+    ]
+  },
+  {
+    "id": "fish_isinglass_surimi",
+    "canonicalName": "Isinglass / Surimi",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Fish swim-bladder collagen fining agent (isinglass) used in beer/wine, and minced fish paste (surimi).",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "isinglass",
+      "surimi",
+      "imitation crab",
+      "pollock",
+      "cod",
+      "salmon",
+      "tuna",
+      "fish gelatin",
+      "marine collagen"
+    ]
+  },
+  {
+    "id": "shellfish_crustacean",
+    "canonicalName": "Crustacean Shellfish / Chitosan",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "BOTH",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Shrimp, crab, lobster, and shellfish-shell derivatives like chitosan and glucosamine.",
+    "ambiguityNote": "Crustacean shellfish are major allergens; under some Halal schools (Hanafi), shellfish are restricted.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "shrimp",
+      "prawn",
+      "crab",
+      "lobster",
+      "crayfish",
+      "crawfish",
+      "chitosan",
+      "glucosamine",
+      "krill oil"
+    ]
+  },
+  {
+    "id": "animal_pork_lard",
+    "canonicalName": "Lard / Pork Fat",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Rendered pig fat used in traditional pie crusts, refried beans, and tortillas.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "HALAL_CHECK"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "lard",
+      "pork fat",
+      "pork",
+      "bacon",
+      "ham",
+      "prosciutto",
+      "pancetta",
+      "porcine"
+    ]
+  },
+  {
+    "id": "animal_tallow",
+    "canonicalName": "Tallow / Suet",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Rendered beef or mutton fat used in deep frying, mincemeat, and soapmaking.",
+    "ambiguityNote": "Animal fat; non-vegan and requires Halal-slaughtered verification.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "tallow",
+      "beef tallow",
+      "suet",
+      "beef fat",
+      "mutton tallow",
+      "sodium tallowate"
+    ]
+  },
+  {
+    "id": "animal_rennet_pepsin",
+    "canonicalName": "Rennet / Pepsin",
+    "code": null,
+    "category": "ADDITIVE",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Stomach digestive enzymes traditionally extracted from calves or pigs to curdle cheese.",
+    "ambiguityNote": "Animal rennet and porcine pepsin are non-vegan and often haram/non-halal unless microbial/plant rennet is specified.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "rennet",
+      "animal rennet",
+      "calf rennet",
+      "pepsin",
+      "chymosin animal"
+    ]
+  },
+  {
+    "id": "animal_bone_char",
+    "canonicalName": "Bone Char",
+    "code": null,
+    "category": "ADDITIVE",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Charred cattle bone filter used by some refineries to decolorize white cane sugar.",
+    "ambiguityNote": "Not listed directly on retail sugar labels; organic, beet, and unrefined cane sugars avoid bone char.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "bone black",
+      "natural charcoal filter",
+      "animal charcoal"
+    ]
+  },
+  {
+    "id": "animal_castoreum",
+    "canonicalName": "Castoreum",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Rare animal scent-gland secretion historically used in vanilla/raspberry flavorings (rare in modern foods).",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "HALAL_CHECK"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "castor sac extract",
+      "beaver castoreum"
+    ]
+  },
+  {
+    "id": "animal_broth_collagen",
+    "canonicalName": "Meat Broth / Collagen Peptides",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Animal-derived savory stocks, bone broths, and hydrolyzed bovine/chicken collagen.",
+    "ambiguityNote": "Non-vegan; Halal status depends on animal species and Islamic slaughter.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "bone broth",
+      "chicken broth",
+      "beef broth",
+      "beef stock",
+      "chicken stock",
+      "meat extract",
+      "collagen peptides",
+      "bovine collagen"
+    ]
+  },
+  {
+    "id": "animal_honey",
+    "canonicalName": "Honey / Royal Jelly / Propolis",
+    "code": null,
+    "category": "SWEETENER",
+    "domain": "BOTH",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Natural flower-nectar sweetener and bee hive products produced by honeybees.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "honey",
+      "raw honey",
+      "manuka honey",
+      "royal jelly",
+      "propolis",
+      "bee pollen"
+    ]
+  },
+  {
+    "id": "halal_alcohol",
+    "canonicalName": "Ethanol / Wine / Beer / Rum",
+    "code": null,
+    "category": "ADDITIVE",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Intoxicating fermented ethyl alcohol used in beverages, glazes, and cooking sauces.",
+    "ambiguityNote": "Alcoholic beverages and added ethanol are avoided under Halal dietary rules.",
+    "avoidPresets": [
+      "HALAL_CHECK"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ethanol",
+      "ethyl alcohol",
+      "red wine",
+      "white wine",
+      "cooking wine",
+      "beer",
+      "rum",
+      "bourbon",
+      "sherry",
+      "mirin",
+      "sake"
+    ]
+  },
+  {
+    "id": "halal_wine_vinegar_vanilla",
+    "canonicalName": "Wine Vinegar / Vanilla Extract",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Flavorings that either undergo complete acetic fermentation (wine vinegar) or use an alcohol solvent (vanilla extract).",
+    "ambiguityNote": "Vanilla extract typically uses 35%+ ethanol carrier; wine vinegar is fermented from wine (scholars differ on trace alcohol).",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "wine vinegar",
+      "red wine vinegar",
+      "white wine vinegar",
+      "vanilla extract",
+      "pure vanilla extract"
+    ]
+  },
+  {
+    "id": "ambiguous_natural_flavors",
+    "canonicalName": "Natural Flavors",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Umbrella term for flavor compounds derived from plants, spices, dairy, meat extracts, or fermented carriers.",
+    "ambiguityNote": "May use ethanol/propylene glycol carriers or hidden dairy/animal/soy/gluten flavor precursors unless certified.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN",
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "natural flavor",
+      "natural flavoring",
+      "natural flavourings",
+      "natural flavour"
+    ]
+  },
+  {
+    "id": "seed_canola",
+    "canonicalName": "Canola Oil / Rapeseed Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Refined industrial oil pressed from low-erucic-acid rapeseed; ubiquitous in packaged snacks and dressings.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "canola oil",
+      "rapeseed oil",
+      "expeller pressed canola oil",
+      "organic canola oil",
+      "colza oil"
+    ]
+  },
+  {
+    "id": "seed_soybean_oil",
+    "canonicalName": "Soybean Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "The most widely used industrial seed/vegetable oil in US processed foods, mayo, and restaurant fryers.",
+    "ambiguityNote": "Highly refined soybean oil generally removes soy protein, though strict soy-free and seed-oil-free diets avoid it.",
+    "avoidPresets": [
+      "SEED_OIL_FREE",
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "soya oil",
+      "soy oil",
+      "partially hydrogenated soybean oil",
+      "fully refined soybean oil"
+    ]
+  },
+  {
+    "id": "seed_corn_oil",
+    "canonicalName": "Corn Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Refined oil extracted from corn germ, high in omega-6 linoleic acid.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "maize oil",
+      "corn germ oil"
+    ]
+  },
+  {
+    "id": "seed_sunflower_oil",
+    "canonicalName": "Sunflower Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Seed oil pressed from sunflower seeds; common in kettle chips, crackers, and plant milks.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sunflower seed oil",
+      "high-oleic sunflower oil",
+      "mid-oleic sunflower oil",
+      "helianthus annuus seed oil"
+    ]
+  },
+  {
+    "id": "seed_safflower_oil",
+    "canonicalName": "Safflower Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Refined seed oil pressed from safflower seeds.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "high-oleic safflower oil",
+      "carthamus tinctorius seed oil"
+    ]
+  },
+  {
+    "id": "seed_cottonseed_oil",
+    "canonicalName": "Cottonseed Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Seed oil extracted from cotton plant seeds; often used in shortening, potato chips, and commercial baking.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "partially hydrogenated cottonseed oil",
+      "refined cottonseed oil"
+    ]
+  },
+  {
+    "id": "seed_grapeseed_oil",
+    "canonicalName": "Grapeseed Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Oil extracted from leftover winemaking grape seeds; very high in polyunsaturated omega-6 fats.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "grape seed oil",
+      "vitis vinifera seed oil"
+    ]
+  },
+  {
+    "id": "seed_rice_bran_oil",
+    "canonicalName": "Rice Bran Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "High-smoke-point oil extracted from the outer bran layer of rice kernels.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SEED_OIL_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "oryza sativa bran oil",
+      "rice oil"
+    ]
+  },
+  {
+    "id": "seed_vegetable_oil",
+    "canonicalName": "Vegetable Oil (Unspecified)",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Generic blend of refined plant oils—usually soybean, canola, corn, or sunflower.",
+    "ambiguityNote": "Because the exact source oil isn't named, it typically contains seed oils and frequently soybean oil.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "SEED_OIL_FREE",
+      "SOY_FREE"
+    ],
+    "synonyms": [
+      "vegetable oil",
+      "vegetable shortening",
+      "hydrogenated vegetable oil",
+      "blended vegetable oil"
+    ]
+  },
+  {
+    "id": "staple_water",
+    "canonicalName": "Water",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Pure H2O; clean hydration and solvent base free of allergens and additives.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "filtered water",
+      "purified water",
+      "spring water",
+      "carbonated water",
+      "sparkling water",
+      "mineral water"
+    ]
+  },
+  {
+    "id": "staple_sea_salt",
+    "canonicalName": "Sea Salt",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Evaporated ocean sodium chloride seasoning without anti-caking ferrocyanides.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "salt",
+      "kosher salt",
+      "himalayan pink salt",
+      "pink salt",
+      "table salt",
+      "fine sea salt"
+    ]
+  },
+  {
+    "id": "staple_cane_sugar",
+    "canonicalName": "Cane Sugar",
+    "code": null,
+    "category": "SWEETENER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Natural sucrose crystallized from pressed sugar cane juice.",
+    "ambiguityNote": "Conventional white refined US cane sugar may occasionally be filtered with bone char; organic/raw cane sugar is bone-char free.",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sugar",
+      "organic cane sugar",
+      "evaporated cane juice",
+      "turbinado sugar",
+      "brown sugar",
+      "coconut sugar",
+      "raw cane sugar"
+    ]
+  },
+  {
+    "id": "staple_maple_date_syrup",
+    "canonicalName": "Maple Syrup / Date Syrup",
+    "code": null,
+    "category": "SWEETENER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Unrefined whole-plant liquid sweeteners from maple tree sap or pressed dates.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "maple syrup",
+      "pure maple syrup",
+      "date syrup",
+      "agave nectar",
+      "molasses",
+      "blackstrap molasses"
+    ]
+  },
+  {
+    "id": "staple_olive_oil",
+    "canonicalName": "Olive Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Monounsaturated fruit oil pressed from whole olives; not a seed oil.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "extra virgin olive oil",
+      "EVOO",
+      "cold-pressed olive oil",
+      "virgin olive oil",
+      "olea europaea fruit oil"
+    ]
+  },
+  {
+    "id": "staple_avocado_oil",
+    "canonicalName": "Avocado Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "High-smoke-point monounsaturated fruit oil pressed from avocado pulp; seed-oil free.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cold-pressed avocado oil",
+      "persea gratissima oil"
+    ]
+  },
+  {
+    "id": "staple_coconut_oil",
+    "canonicalName": "Coconut Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Saturated fruit oil pressed from coconut meat; naturally seed-oil free and vegan.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "virgin coconut oil",
+      "fractionated coconut oil",
+      "MCT oil",
+      "coconut",
+      "coconut milk",
+      "coconut cream",
+      "coconut flour"
+    ]
+  },
+  {
+    "id": "staple_cocoa_butter",
+    "canonicalName": "Cocoa Butter",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "BOTH",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Natural plant fat pressed from roasted cacao beans; gives chocolate its melt-in-mouth snap.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cacao butter",
+      "theobroma cacao seed butter"
+    ]
+  },
+  {
+    "id": "staple_oats",
+    "canonicalName": "Oats / Rolled Oats",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Naturally gluten-free whole grain rich in soluble beta-glucan fiber.",
+    "ambiguityNote": "Pure oats are safe for most diets, though conventional oats risk cross-contact with wheat unless labeled certified gluten-free.",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "oats",
+      "rolled oats",
+      "whole grain oats",
+      "steel-cut oats",
+      "oat flour",
+      "oat milk",
+      "oat bran",
+      "quick oats"
+    ]
+  },
+  {
+    "id": "staple_rice",
+    "canonicalName": "Brown Rice / White Rice",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Naturally gluten-free, hypoallergenic cereal grain and flour base.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "brown rice",
+      "white rice",
+      "rice flour",
+      "brown rice flour",
+      "basmati rice",
+      "jasmine rice",
+      "wild rice",
+      "puffed rice"
+    ]
+  },
+  {
+    "id": "staple_quinoa_buckwheat",
+    "canonicalName": "Quinoa / Buckwheat / Millet",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Naturally gluten-free pseudocereals and ancient grains (buckwheat is unrelated to wheat).",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "quinoa",
+      "buckwheat",
+      "buckwheat flour",
+      "millet",
+      "amaranth",
+      "sorghum",
+      "teff"
+    ]
+  },
+  {
+    "id": "staple_chia_flax_hemp",
+    "canonicalName": "Chia Seeds / Flax Seeds / Hemp Seeds",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Whole nutrient-dense plant seeds rich in fiber and plant omega-3 ALA.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "chia seeds",
+      "flax seeds",
+      "flaxseed",
+      "ground flaxseed",
+      "hemp seeds",
+      "hemp hearts",
+      "pumpkin seeds",
+      "pepitas"
+    ]
+  },
+  {
+    "id": "staple_fruits",
+    "canonicalName": "Apple / Banana / Dates / Berries",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Whole or dried fruits used for natural sweetness, fiber, and flavor.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "apple",
+      "apples",
+      "banana",
+      "dates",
+      "medjool dates",
+      "raisins",
+      "blueberries",
+      "strawberries",
+      "cranberries",
+      "mango",
+      "pineapple"
+    ]
+  },
+  {
+    "id": "staple_citrus_vinegar",
+    "canonicalName": "Lemon Juice / Apple Cider Vinegar",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Natural food acids that brighten flavor and preserve freshness cleanly.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "lemon juice",
+      "lime juice",
+      "apple cider vinegar",
+      "distilled white vinegar",
+      "white vinegar",
+      "balsamic vinegar",
+      "vinegar"
+    ]
+  },
+  {
+    "id": "staple_starches",
+    "canonicalName": "Tapioca Starch / Potato Starch",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Clean gluten-free root and tuber starches used as thickeners and crisp coatings.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tapioca starch",
+      "tapioca flour",
+      "potato starch",
+      "cornstarch",
+      "corn starch",
+      "arrowroot powder",
+      "cassava flour"
+    ]
+  },
+  {
+    "id": "staple_cocoa",
+    "canonicalName": "Cocoa Powder / Cacao Nibs",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Pure roasted cacao solids rich in polyphenols; naturally dairy-free and vegan.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cocoa powder",
+      "cacao powder",
+      "cacao nibs",
+      "unsweetened chocolate",
+      "chocolate liquor",
+      "cocoa mass"
+    ]
+  },
+  {
+    "id": "staple_spices",
+    "canonicalName": "Cinnamon / Turmeric / Ginger / Garlic",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Whole culinary herbs, roots, and spices free of synthetic additives or common allergens.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cinnamon",
+      "turmeric",
+      "ginger",
+      "garlic",
+      "garlic powder",
+      "onion",
+      "onion powder",
+      "black pepper",
+      "paprika",
+      "cumin",
+      "oregano",
+      "basil",
+      "rosemary",
+      "thyme"
+    ]
+  },
+  {
+    "id": "staple_legumes_protein",
+    "canonicalName": "Pea Protein / Chickpeas / Lentils",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Hypoallergenic plant legumes and proteins free of dairy, soy, and gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pea protein",
+      "yellow pea protein",
+      "chickpea flour",
+      "garbanzo beans",
+      "chickpeas",
+      "lentils",
+      "black beans",
+      "nutritional yeast",
+      "baking powder",
+      "tomatoes",
+      "tomato paste"
+    ]
+  },
+  {
+    "id": "food_rolled_oats",
+    "canonicalName": "Rolled Oats",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Steamed and flattened whole oat groats rich in beta-glucan fiber.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "old fashioned oats",
+      "quick oats",
+      "instant oats",
+      "oat flakes",
+      "certified gluten-free oats"
+    ]
+  },
+  {
+    "id": "food_evoo",
+    "canonicalName": "Extra Virgin Olive Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Unrefined first-press olive fruit oil rich in polyphenols and oleic acid; seed-oil free.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "EVOO",
+      "first cold pressed olive oil",
+      "organic extra virgin olive oil",
+      "unrefined olive oil"
+    ]
+  },
+  {
+    "id": "food_quinoa",
+    "canonicalName": "Quinoa",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Complete-protein gluten-free Andean pseudocereal seed.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "white quinoa",
+      "red quinoa",
+      "tri-color quinoa",
+      "quinoa flour",
+      "puffed quinoa"
+    ]
+  },
+  {
+    "id": "food_buckwheat",
+    "canonicalName": "Buckwheat",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Nutty gluten-free seed (unrelated to wheat) used in soba noodles and kasha.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "buckwheat groats",
+      "kasha",
+      "buckwheat flour",
+      "toasted buckwheat",
+      "soba buckwheat"
+    ]
+  },
+  {
+    "id": "food_chia_seeds",
+    "canonicalName": "Chia Seeds",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Soluble-fiber-rich Salvia hispanica seeds high in plant omega-3 ALA.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "salvia hispanica",
+      "black chia seeds",
+      "white chia seeds",
+      "ground chia"
+    ]
+  },
+  {
+    "id": "food_flax_seeds",
+    "canonicalName": "Flax Seeds",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Lignan- and fiber-rich linseed used in breads, crackers, and vegan egg replacers.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "flaxseed",
+      "ground flaxseed",
+      "golden flax",
+      "linseed",
+      "flax meal"
+    ]
+  },
+  {
+    "id": "food_hemp_seeds",
+    "canonicalName": "Hemp Seeds",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Shelled hemp hearts providing complete plant protein and balanced fats.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "hemp hearts",
+      "hulled hemp seed",
+      "hemp protein"
+    ]
+  },
+  {
+    "id": "food_pumpkin_seeds",
+    "canonicalName": "Pumpkin Seeds",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Zinc- and magnesium-rich pepitas; safe nut-free crunch for snacks and granola.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pepitas",
+      "roasted pumpkin seeds",
+      "pumpkin seed protein",
+      "cucurbita pepo seed"
+    ]
+  },
+  {
+    "id": "food_apple",
+    "canonicalName": "Apple",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Whole orchard fruit used for natural sweetness, fiber, and texture.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "apples",
+      "dried apples",
+      "apple puree",
+      "applesauce",
+      "apple juice concentrate"
+    ]
+  },
+  {
+    "id": "food_banana",
+    "canonicalName": "Banana",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Potassium-rich whole fruit used as a clean binder and sweetener.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "bananas",
+      "banana puree",
+      "dried banana",
+      "plantain",
+      "green banana flour"
+    ]
+  },
+  {
+    "id": "food_dates",
+    "canonicalName": "Dates",
+    "code": null,
+    "category": "SWEETENER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Caramel-sweet whole fruit used to bind energy bars cleanly without refined sugar.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "medjool dates",
+      "deglet noor dates",
+      "date paste",
+      "chopped dates",
+      "date sugar"
+    ]
+  },
+  {
+    "id": "food_blueberries",
+    "canonicalName": "Blueberries",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Anthocyanin-rich whole berries free of top allergens.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "wild blueberries",
+      "dried blueberries",
+      "freeze-dried blueberries",
+      "blueberry puree"
+    ]
+  },
+  {
+    "id": "food_strawberries",
+    "canonicalName": "Strawberries",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Vitamin-C-rich whole berries used in jams, yogurts, and bars.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "freeze-dried strawberries",
+      "strawberry puree",
+      "dried strawberries"
+    ]
+  },
+  {
+    "id": "food_tapioca_starch",
+    "canonicalName": "Tapioca Starch",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Grain-free, gluten-free cassava root starch used for crisp coatings and chewy textures.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tapioca flour",
+      "manioc starch",
+      "yuca starch",
+      "cassava starch"
+    ]
+  },
+  {
+    "id": "food_potato_starch",
+    "canonicalName": "Potato Starch",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Clean gluten-free tuber starch used as a thickener and crisp frying coating.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "potato flour",
+      "dehydrated potato",
+      "sweet potato starch"
+    ]
+  },
+  {
+    "id": "food_cornstarch",
+    "canonicalName": "Cornstarch",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Pure endosperm starch from maize used to thicken sauces and puddings; naturally gluten-free.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "corn starch",
+      "maize starch",
+      "maize flour",
+      "corn flour"
+    ]
+  },
+  {
+    "id": "food_arrowroot",
+    "canonicalName": "Arrowroot Powder",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Easily digested grain-free root starch used in paleo and allergy-friendly baking.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "arrowroot starch",
+      "arrowroot flour",
+      "maranta arundinacea"
+    ]
+  },
+  {
+    "id": "food_apple_cider_vinegar",
+    "canonicalName": "Apple Cider Vinegar",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Fermented apple juice vinegar adding bright acidity without sulfites.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ACV",
+      "organic apple cider vinegar",
+      "cider vinegar",
+      "raw apple cider vinegar"
+    ]
+  },
+  {
+    "id": "food_lemon_juice",
+    "canonicalName": "Lemon Juice",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Natural citrus acid used as a clean preservative and bright flavor enhancer.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "fresh lemon juice",
+      "lemon juice concentrate",
+      "organic lemon juice",
+      "lime juice concentrate"
+    ]
+  },
+  {
+    "id": "food_cinnamon",
+    "canonicalName": "Cinnamon",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Warm aromatic inner tree bark spice rich in antioxidants.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ceylon cinnamon",
+      "cassia cinnamon",
+      "ground cinnamon",
+      "cinnamomum"
+    ]
+  },
+  {
+    "id": "food_turmeric",
+    "canonicalName": "Turmeric",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Earthy golden rhizome spice providing natural color and curcuminoids.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "turmeric root",
+      "ground turmeric",
+      "curcuma longa",
+      "turmeric powder"
+    ]
+  },
+  {
+    "id": "food_ginger",
+    "canonicalName": "Ginger",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Zesty aromatic rhizome used fresh, dried, or crystallized.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ginger root",
+      "ground ginger",
+      "ginger powder",
+      "zingiber officinale"
+    ]
+  },
+  {
+    "id": "food_garlic",
+    "canonicalName": "Garlic",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Savory allium bulb used fresh, roasted, or dehydrated in seasonings.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "garlic powder",
+      "granulated garlic",
+      "roasted garlic",
+      "dehydrated garlic",
+      "minced garlic"
+    ]
+  },
+  {
+    "id": "food_onion",
+    "canonicalName": "Onion",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Savory allium vegetable used in stocks, spice blends, and sauces.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "onion powder",
+      "dehydrated onion",
+      "granulated onion",
+      "shallots",
+      "scallions"
+    ]
+  },
+  {
+    "id": "food_black_pepper",
+    "canonicalName": "Black Pepper",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Pungent dried Piper nigrum berries used as a universal seasoning.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cracked black pepper",
+      "ground black pepper",
+      "white pepper",
+      "peppercorns",
+      "piperine"
+    ]
+  },
+  {
+    "id": "food_nutritional_yeast",
+    "canonicalName": "Nutritional Yeast",
+    "code": null,
+    "category": "FLAVOR_ENHANCER",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Deactivated Saccharomyces cerevisiae yeast grown on molasses; adds cheesy umami without dairy or gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "nooch",
+      "inactive yeast",
+      "fortified nutritional yeast",
+      "savory yeast flakes"
+    ]
+  },
+  {
+    "id": "food_pea_protein",
+    "canonicalName": "Pea Protein",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Hypoallergenic protein isolated from yellow split peas; free of dairy, soy, and gluten.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "yellow pea protein",
+      "pea protein isolate",
+      "hydrolyzed pea protein",
+      "pisum sativum protein"
+    ]
+  },
+  {
+    "id": "food_chickpea",
+    "canonicalName": "Chickpea / Chickpea Flour",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Versatile high-fiber legume and gluten-free flour (garbanzo / besan).",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "chickpeas",
+      "garbanzo beans",
+      "chickpea flour",
+      "besan",
+      "gram flour"
+    ]
+  },
+  {
+    "id": "food_lentils",
+    "canonicalName": "Lentils",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Protein- and iron-rich legume used in soups, pastas, and snacks.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "red lentils",
+      "green lentils",
+      "brown lentils",
+      "lentil flour"
+    ]
+  },
+  {
+    "id": "food_black_beans",
+    "canonicalName": "Black Beans",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Fiber-rich Phaseolus vulgaris legume common in Latin cooking and veggie burgers.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "black turtle beans",
+      "pinto beans",
+      "kidney beans",
+      "navy beans",
+      "cannellini beans"
+    ]
+  },
+  {
+    "id": "food_tomato",
+    "canonicalName": "Tomato / Tomato Paste",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Umami-rich nightshade fruit forming the base of pasta sauces and salsas.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tomatoes",
+      "tomato paste",
+      "tomato puree",
+      "crushed tomatoes",
+      "diced tomatoes",
+      "sun-dried tomatoes"
+    ]
+  },
+  {
+    "id": "food_tofu",
+    "canonicalName": "Tofu",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Coagulated soy milk curd; major soy allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "silken tofu",
+      "firm tofu",
+      "extra firm tofu",
+      "soybean curd",
+      "dried tofu"
+    ]
+  },
+  {
+    "id": "food_tempeh",
+    "canonicalName": "Tempeh",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Traditional Indonesian fermented whole-soybean cake; major soy allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "fermented soybeans",
+      "soy tempeh",
+      "organic tempeh"
+    ]
+  },
+  {
+    "id": "food_miso",
+    "canonicalName": "Miso",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Savory fermented soybean paste; some varieties also include barley malt.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [
+      "GLUTEN_FREE"
+    ],
+    "synonyms": [
+      "white miso",
+      "red miso",
+      "miso paste",
+      "fermented soybean paste"
+    ]
+  },
+  {
+    "id": "food_tamari",
+    "canonicalName": "Tamari",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Rich Japanese soy sauce traditionally brewed with little to no wheat.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tamari soy sauce",
+      "gluten-free tamari",
+      "aged tamari"
+    ]
+  },
+  {
+    "id": "food_edamame",
+    "canonicalName": "Edamame",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Immature green soybeans; whole-food soy allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "SOY_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "shelled edamame",
+      "green soybeans",
+      "roasted edamame"
+    ]
+  },
+  {
+    "id": "food_shrimp",
+    "canonicalName": "Shrimp / Prawns",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Crustacean shellfish allergen common in Asian sauces, dim sum, and seafood stocks.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "prawns",
+      "shrimp paste",
+      "dried shrimp",
+      "shrimp extract"
+    ]
+  },
+  {
+    "id": "food_crab_lobster",
+    "canonicalName": "Crab / Lobster",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Crustacean shellfish allergens used in bisques, cakes, and seafood seasonings.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "crabmeat",
+      "snow crab",
+      "king crab",
+      "lobster meat",
+      "lobster extract"
+    ]
+  },
+  {
+    "id": "food_molluscs",
+    "canonicalName": "Clams / Oysters / Mussels / Scallops",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Molluscan shellfish allergens; oyster sauce is a common hidden trigger in stir-fries.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "oyster sauce",
+      "oyster extract",
+      "clam juice",
+      "mussels",
+      "scallops",
+      "squid",
+      "calamari",
+      "octopus"
+    ]
+  },
+  {
+    "id": "food_salmon_tuna",
+    "canonicalName": "Salmon / Tuna / Cod",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Finfish allergens and omega-3 fish oils.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "salmon",
+      "tuna",
+      "skipjack tuna",
+      "cod",
+      "pollock",
+      "halibut",
+      "sardines",
+      "fish oil",
+      "bonito flakes",
+      "katsuobushi"
+    ]
+  },
+  {
+    "id": "food_pork_gelatin",
+    "canonicalName": "Pork / Bacon / Ham",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Porcine meat and cured pork products; strictly avoided in Vegan and Halal diets.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN",
+      "HALAL_CHECK"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pork meat",
+      "smoked bacon",
+      "cured ham",
+      "pork rind",
+      "pork broth",
+      "pork enzymes"
+    ]
+  },
+  {
+    "id": "food_chicken_beef",
+    "canonicalName": "Chicken / Beef / Turkey",
+    "code": null,
+    "category": "OTHER",
+    "domain": "FOOD",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Land animal meats and poultry.",
+    "ambiguityNote": "Non-vegan; Halal status depends on Islamic ritual slaughter (Zabiha/Halal certification).",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [
+      "HALAL_CHECK"
+    ],
+    "synonyms": [
+      "beef",
+      "chicken",
+      "turkey",
+      "duck",
+      "lamb",
+      "mutton",
+      "poultry"
+    ]
+  },
+  {
+    "id": "food_cane_molasses",
+    "canonicalName": "Molasses",
+    "code": null,
+    "category": "SWEETENER",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Mineral-rich dark syrup left after sugar cane crystallization.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "blackstrap molasses",
+      "cane molasses",
+      "unsulphured molasses",
+      "treacle"
+    ]
+  },
+  {
+    "id": "food_honey_mustard",
+    "canonicalName": "Mustard Seed",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "EU-declarable top-14 allergen (mustard seed, flour, and prepared mustard).",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "mustard",
+      "mustard flour",
+      "yellow mustard",
+      "dijon mustard",
+      "mustard oil"
+    ]
+  },
+  {
+    "id": "food_celery_lupin",
+    "canonicalName": "Celery / Lupin",
+    "code": null,
+    "category": "ALLERGEN",
+    "domain": "FOOD",
+    "origin": "PLANT",
+    "plainEnglishSummary": "EU-declarable top-14 allergens (celery/celeriac and lupin flour used in European baked goods).",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "celery",
+      "celery salt",
+      "celeriac",
+      "celery seed",
+      "lupin",
+      "lupin flour",
+      "lupine"
+    ]
+  }
+]

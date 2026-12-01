@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_food"
+        android:shortcutId="scan_food"
+        android:shortcutLongLabel="@string/shortcut_food_long"
+        android:shortcutShortLabel="@string/shortcut_food_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.labelray.MainActivity"
+            android:targetPackage="io.appfactory.labelray.debug">
+            <extra
+                android:name="extra_launch_mode"
+                android:value="scan_food" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_cosmetic"
+        android:shortcutId="scan_cosmetic"
+        android:shortcutLongLabel="@string/shortcut_cosmetic_long"
+        android:shortcutShortLabel="@string/shortcut_cosmetic_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.labelray.MainActivity"
+            android:targetPackage="io.appfactory.labelray.debug">
+            <extra
+                android:name="extra_launch_mode"
+                android:value="scan_cosmetic" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_profile"
+        android:shortcutId="switch_profile"
+        android:shortcutLongLabel="@string/shortcut_profile_long"
+        android:shortcutShortLabel="@string/shortcut_profile_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.labelray.MainActivity"
+            android:targetPackage="io.appfactory.labelray.debug">
+            <extra
+                android:name="extra_launch_mode"
+                android:value="switch_profile" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,89 @@
+# LabelRay
+
+> **Offline live-camera AR highlighter for food & cosmetic ingredient labels — zero ads, zero trackers, zero mandatory sign-up.**
+
+[![Google Play](https://img.shields.io/badge/Google_Play-LabelRay_(Play_Flavor)-15803D?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.appfactory.labelray)
+[![F-Droid](https://img.shields.io/badge/F--Droid-FOSS_Flavor-1976D2?logo=fdroid&logoColor=white)](https://f-droid.org/packages/io.appfactory.labelray/)
+[![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-FOSS_APK-2F4F44?logo=android&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/io.appfactory.labelray)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Signed_FOSS_APK-111A16?logo=github&logoColor=white)](../../releases)
+[![License](https://img.shields.io/badge/License-Apache_2.0-2F4F44)](LICENSE)
+
+**Package ID:** `io.appfactory.labelray` · **Version:** `1.0.0` (`10000`) · **SDK:** `minSdk 26` / `targetSdk 35` · **Stack:** Kotlin, Jetpack Compose, Material 3, CameraX, Room FTS5, DataStore, Tesseract4Android / ML Kit
+
+---
+
+## Visual Identity & Surfaces
+
+LabelRay pairs a **Botanical Apothecary & High-Legibility Grocery HUD** aesthetic ([`docs/DESIGN_IDENTITY.md`](docs/DESIGN_IDENTITY.md)) with split-second readability under harsh supermarket fluorescents or dim cosmetic aisles:
+
+| Light Mode — Warm Botanical Parchment | Dark Mode — Deep Slate-Forest | Live AR & Photo Bench HUD |
+| :--- | :--- | :--- |
+| Unbleached parchment canvas (`#FAF8F3`) and apothecary linen (`#F3EFE4`) with deep pine ink (`#111A16`) for crisp daytime label reading. | Rich slate-forest canvas (`#0F1714`) and moss-slate specimen cards (`#1A2822`) with luminous Signal Emerald (`#34D399`) and Amber Ochre (`#FBBF24`) AR boxes. | Shape + hue bounding boxes (`▲ AVOID`, `◆ CHECK`, `● SAFE`, `⚠ MAY CONTAIN`), tabular `JetBrains Mono` (`tnum`) E-number/macro readouts, and an instant interactive bench when camera access is unavailable. |
+
+### Native Android Superpowers
+- **Quick Settings Tile (`QuickLabelCheckTileService`)**: Launch straight into live offline AR label scanning from anywhere on Android.
+- **Static App Shortcuts (`shortcuts.xml`)**: Jump directly to *Scan Food*, *Scan Cosmetic INCI*, or *Switch Profile*.
+- **Android Share Target (`ACTION_SEND`)**: Share product photos (`image/*`) or pasted ingredient lists (`text/plain`) from any app directly into LabelRay's AR highlighter and structured parser.
+
+---
+
+## Privacy Guarantee
+
+| Guarantee | LabelRay Behavior |
+| :--- | :--- |
+| **Network Access (`foss`)** | **Zero `INTERNET` permission** in the open-source `foss` flavor — offline by enforcement |
+| **Offline Execution** | **100% on-device** OCR, barcode decoding, and **4,550+ searchable terms (703 canonical entries)** FTS5 glossary lookup |
+| **Ads & Trackers** | **Zero ads, zero ad SDKs, zero analytics, zero telemetry** |
+| **Account & Login Wall** | **Zero mandatory sign-up** — opens directly into the live scanner & photo bench |
+| **Data Ownership** | Scan history, custom avoid lists, family profiles, and barcode memory stay strictly in local Room / DataStore in `foss` (and default local in `play`, with opt-in Google Auth + Firestore family profile sync in Settings) |
+
+---
+
+## Free vs. Pro Features
+
+LabelRay ships with a zero-billing two-tier architecture (`AppTier.FREE` / `AppTier.PRO` via `EntitlementRepository`, with `BuildConfig.BILLING_ENABLED = false`). Switch between **Free** and **Pro Preview** anytime in **Settings** to test every workflow locally.
+
+| Capability | Free | Pro (100% On-Device) |
+| :--- | :---: | :---: |
+| Live CameraX AR Red / Amber / Green bounding boxes (`▲ AVOID`, `◆ CHECK`, `● SAFE`, `⚠ MAY CONTAIN`) | Yes | Yes |
+| 4,550+ searchable offline E100–E1521, allergen & INCI terms (703 canonical entries, Room FTS5) | Yes | Yes |
+| Dietary & INCI presets (`Vegan`, `Halal-Check`, `Gluten-Free`, `Nut Allergy`, `Dairy-Free`, `Soy-Free`, `Sesame-Free`, `Seed-Oil Free`, `Fragrance & Sulfate-Free INCI`) + custom avoid list | Yes | Yes |
+| Local barcode memory, scan history & interactive photo/sample label bench | Yes | Yes |
+| Quick Settings Tile, Static App Shortcuts & Android Share Target (`image/*`, `text/plain`) | Yes | Yes |
+| Structured multi-field parser (ingredients, cross-contact clauses, allergens & nutrition lines) | — | Yes |
+| Multi-member family profiles with single-sweep per-member trigger breakdowns | — | Yes |
+| Plain-English E-number & chemical synonym explainer | — | Yes |
+| Side-by-side Shelf A/B comparison (triggers, `May Contain` clauses & macro deltas) | — | Yes |
+| Batch pantry audit export (Markdown, CSV, printable PDF via Android Share Sheet) | — | Yes |
+
+---
+
+## Dual-Flavor Architecture (`foss` vs `play`)
+
+LabelRay isolates distribution dependencies cleanly across two Gradle product flavors on the `distribution` dimension in [`app/build.gradle.kts`](app/build.gradle.kts):
+
+- **`foss` (`app/src/foss/`)**: 100% open-source build for **F-Droid**, **IzzyOnDroid**, and **GitHub Releases**. Uses Apache-2.0 **Tesseract4Android** (`4.9.0`, JitPack scoped strictly to `cz.adaptech.tesseract4android` in `settings.gradle.kts`) with bundled `tesseract-ocr/tessdata_fast` English traineddata (`app/src/foss/assets/tessdata/eng.traineddata`, Apache-2.0, `4,113,088` bytes) + **ZXing Core** (`3.5.3`, Apache-2.0) and `FossLocalAccountRepository` with zero Google Play Services, zero trackers, `android:allowBackup="false"`, and `dependenciesInfo { includeInApk = false; includeInBundle = false }`.
+- **`play` (`app/src/play/`)**: Google Play build using bundled **ML Kit Text Recognition v2**, **ML Kit Barcode Scanning**, and optional **Android Credential Manager + Firebase Auth / Firestore** profile sync (resolving `default_web_client_id` from `src/play/google-services.json` or `GOOGLE_WEB_CLIENT_ID`, and falling back to a seamless Local Google Sign-In Preview when unconfigured or running under test) strictly isolated under `app/src/play/`.
+
+---
+
+## Build From Source & License
+
+Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)). Bundled fonts (`Plus Jakarta Sans`, `JetBrains Mono`) are licensed under SIL OFL 1.1. Requires **JDK 17** and **Android SDK 35** (`compileSdk = 35`, `minSdk = 26`).
+
+```bash
+./gradlew assembleFossDebug
+./gradlew testFossDebugUnitTest
+```
+
+To build the reproducible open-source release APK:
+
+```bash
+./gradlew assembleFossRelease
+```
+
+---
+
+## Non-Medical Informational Disclaimer
+
+> **Important:** LabelRay is an informational and organizational grocery/cosmetic aid — **not** a medical device, clinical allergy test, or religious certification authority. On-device OCR accuracy can be affected by glare, curved packaging, damaged print, or lighting, and manufacturers can change product formulations without notice. **Always verify the physical product packaging before consumption or use**, especially for severe allergies or anaphylaxis.

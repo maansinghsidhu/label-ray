@@ -1,0 +1,27 @@
+Scan food and cosmetic ingredient labels in real time with offline live-camera AR highlighting — no mandatory account, no cloud lookups required, and zero ads.
+Point your camera at any grocery package or skincare INCI list to spot allergens, E-numbers, and dietary conflicts in split seconds under harsh store lighting.
+Works 100% offline with a built-in 4,550+ searchable ingredient-term catalog (703 canonical entries) so store-brand, imported, and barcode-less items work immediately.
+
+FREE FEATURES
+- Live AR Red / Amber / Green Highlighting: Real-time bounding boxes pair unmistakable colors with accessible shape badges (AVOID, CHECK, SAFE, and dashed MAY CONTAIN cross-contact warnings).
+- 4,550+ Searchable Terms & Room FTS5 Glossary: Instant offline full-text search across 703 curated E100–E1521 additives, hidden allergen synonyms, and cosmetic INCI compounds.
+- Dietary & INCI Presets: One-tap filters for Vegan, Halal-Check, Gluten-Free, Nut Allergy, Dairy-Free, Soy-Free, Sesame-Free, Seed-Oil Free, Fragrance & Sulfate-Free INCI, plus your own custom avoid list.
+- Food & Cosmetic INCI Modes: Switch seamlessly between grocery ingredient labels and skincare/personal-care INCI lists.
+- Local Barcode Memory & Photo Bench: Save product barcodes locally on-device, inspect picked photos, paste label text, or test interactive sample labels anytime.
+- Android Superpowers: Launch instantly from the "Quick Label Check" Quick Settings Tile, use App Shortcuts ("Scan Food", "Scan Cosmetic INCI", "Switch Profile"), or share product photos and ingredient text directly via the Android Share Target.
+- Crisp Tactile Feedback & Material 3 Design: Warm Botanical Parchment (light) and Deep Slate-Forest (dark) themes with optional Material You chrome and debounced allergen-lock haptics.
+
+PRO FEATURES (100% ON-DEVICE)
+- Structured Multi-Field Parser: Automatically separates ingredients, "May Contain" cross-contact clauses, allergen declarations, and nutrition macro lines.
+- Multi-Member Family Profiles: Run a single camera sweep across unlimited named profiles (e.g., Nut/Dairy Allergy, Halal-Check, Sensitive Skin INCI) with per-member trigger breakdowns.
+- Plain-English E-Number Explainer: Instant origin, function, and dietary context for E-numbers and chemical synonyms right inside the inspector.
+- Shelf A/B Comparison: Compare two products side by side on ingredient triggers, cross-contact warnings, and nutrition macro deltas.
+- Pantry Audit Export: Export saved scans and pantry audits as Markdown, CSV spreadsheets, or printable PDFs via the Android system Share Sheet.
+
+PRIVACY & OPEN SOURCE PROMISE
+- Zero ads, zero trackers, zero analytics, and zero mandatory sign-up.
+- Open-source FOSS builds (F-Droid / IzzyOnDroid / GitHub Releases) declare zero internet permission, powered strictly on-device by Apache-2.0 Tesseract OCR and ZXing; scan history and family profiles stay 100% on your device.
+- Google Play builds default to offline local-only storage too; signing in with Google is strictly optional in Settings to sync family dietary profiles to your Firebase cloud account.
+
+INFORMATIONAL DISCLAIMER
+LabelRay is an informational and organizational tool only — NOT a medical device, clinical allergy test, or religious certification authority. OCR accuracy can vary with glare, curved packaging, or print quality, and manufacturers may change formulations without notice. Always verify the physical product packaging before consumption or use, especially for severe allergies or anaphylaxis.

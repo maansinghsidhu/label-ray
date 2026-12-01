@@ -1,0 +1,2109 @@
+[
+  {
+    "id": "inci_parfum",
+    "canonicalName": "Parfum / Fragrance",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Proprietary blend of undisclosed aromatic chemicals and/or essential oils; top cause of cosmetic contact dermatitis.",
+    "ambiguityNote": "May contain phthalates, synthetic musks, or animal-derived fixatives (musk/ambergris rarely); unlisted allergen blend.",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "parfum",
+      "fragrance",
+      "aroma",
+      "perfume",
+      "synthetic fragrance",
+      "fragrance/parfum"
+    ]
+  },
+  {
+    "id": "inci_linalool",
+    "canonicalName": "Linalool",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Floral terpene alcohol naturally found in lavender and coriander; EU-declarable fragrance allergen when oxidized.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "beta-linalool",
+      "linalyl alcohol",
+      "3,7-dimethylocta-1,6-dien-3-ol"
+    ]
+  },
+  {
+    "id": "inci_limonene",
+    "canonicalName": "Limonene",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Citrus-scented terpene from orange and lemon peels; regulated EU fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "d-limonene",
+      "dipentene",
+      "citrus terpene",
+      "(R)-p-mentha-1,8-diene"
+    ]
+  },
+  {
+    "id": "inci_citronellol",
+    "canonicalName": "Citronellol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Rose-like aromatic alcohol found in geranium and rose oils; declarable fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "dl-citronellol",
+      "dihydrogeraniol",
+      "cephaelis"
+    ]
+  },
+  {
+    "id": "inci_geraniol",
+    "canonicalName": "Geraniol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Sweet rose-scented monoterpenoid alcohol; EU-listed skin sensitizer and fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "trans-3,7-dimethyl-2,6-octadien-1-ol",
+      "lemonol",
+      "rhodinol"
+    ]
+  },
+  {
+    "id": "inci_eugenol",
+    "canonicalName": "Eugenol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Spicy clove-scented aromatic compound; known contact allergen in perfumes and toothpaste.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "4-allyl-2-methoxyphenol",
+      "clove oil compound",
+      "isoeugenol"
+    ]
+  },
+  {
+    "id": "inci_cinnamal",
+    "canonicalName": "Cinnamal",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Cinnamon aldehyde providing warm spice scent; strong EU-regulated fragrance sensitizer.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cinnamaldehyde",
+      "cinnamyl alcohol",
+      "amyl cinnamal",
+      "hexyl cinnamal"
+    ]
+  },
+  {
+    "id": "inci_hydroxycitronellal",
+    "canonicalName": "Hydroxycitronellal",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Synthetic lily-of-the-valley fragrance ingredient and common contact allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "7-hydroxycitronellal",
+      "laurine",
+      "muguet aldehyde"
+    ]
+  },
+  {
+    "id": "inci_benzyl_benzoate",
+    "canonicalName": "Benzyl Benzoate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Balsamic fragrance fixative and solvent; EU-declarable fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "benzoic acid benzyl ester",
+      "ascabiol"
+    ]
+  },
+  {
+    "id": "inci_benzyl_salicylate",
+    "canonicalName": "Benzyl Salicylate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Sweet floral fragrance fixative and UV absorber; regulated fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "salicylic acid benzyl ester",
+      "benzyl 2-hydroxybenzoate"
+    ]
+  },
+  {
+    "id": "inci_benzyl_cinnamate",
+    "canonicalName": "Benzyl Cinnamate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Balsamic sweet fragrance compound; EU-declarable allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cinnamein",
+      "benzyl 3-phenylpropenoate"
+    ]
+  },
+  {
+    "id": "inci_coumarin",
+    "canonicalName": "Coumarin",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Sweet vanilla-hay scented fragrance chemical from tonka beans or synthesis; EU fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "1,2-benzopyrone",
+      "tonka bean camphor"
+    ]
+  },
+  {
+    "id": "inci_citral",
+    "canonicalName": "Citral",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Lemony aroma compound from lemongrass and citrus oils; EU-listed contact sensitizer.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "geranial",
+      "neral",
+      "lemral"
+    ]
+  },
+  {
+    "id": "inci_farnesol",
+    "canonicalName": "Farnesol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Floral fragrance component and mild deodorant bacteriostat; EU fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "3,7,11-trimethyl-2,6,10-dodecatrien-1-ol"
+    ]
+  },
+  {
+    "id": "inci_alpha_isomethyl_ionone",
+    "canonicalName": "Alpha-Isomethyl Ionone",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Synthetic violet-iris powdery scent compound; EU-declarable fragrance allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "methyl ionone",
+      "cetone alpha",
+      "isomethyl alpha-ionone"
+    ]
+  },
+  {
+    "id": "inci_oakmoss_treemoss",
+    "canonicalName": "Evernia Prunastri / Furfuracea Extract",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Oakmoss and treemoss lichen extracts used for earthy chypre fragrance notes; high-potency allergens.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "evernia prunastri extract",
+      "oakmoss extract",
+      "evernia furfuracea extract",
+      "treemoss extract"
+    ]
+  },
+  {
+    "id": "inci_anise_alcohol",
+    "canonicalName": "Anise Alcohol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Sweet anise-hawthorn fragrance ingredient and EU-listed allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "anisyl alcohol",
+      "4-methoxybenzyl alcohol"
+    ]
+  },
+  {
+    "id": "inci_essential_oils_lavender",
+    "canonicalName": "Lavandula Angustifolia Oil",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Lavender essential oil; aromatic botanical containing natural linalool and limonene allergens.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "lavender oil",
+      "lavandula angustifolia (lavender) oil",
+      "lavender essential oil"
+    ]
+  },
+  {
+    "id": "inci_essential_oils_peppermint",
+    "canonicalName": "Mentha Piperita Oil",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Peppermint essential oil delivering cooling menthol; can irritate sensitive facial or lip skin.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "peppermint oil",
+      "mentha piperita (peppermint) oil",
+      "menthol"
+    ]
+  },
+  {
+    "id": "inci_essential_oils_citrus",
+    "canonicalName": "Citrus Aurantium Dulcis Peel Oil",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Sweet orange peel essential oil rich in limonene; aromatic citrus fragrance ingredient.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "orange peel oil",
+      "sweet orange oil",
+      "citrus limon peel oil",
+      "lemon peel oil",
+      "bergamot oil",
+      "citrus bergamia oil"
+    ]
+  },
+  {
+    "id": "inci_essential_oils_tea_tree",
+    "canonicalName": "Melaleuca Alternifolia Leaf Oil",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Tea tree essential oil with antimicrobial terpenes; potent aromatic extract that can sensitize skin.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tea tree oil",
+      "melaleuca alternifolia (tea tree) leaf oil",
+      "essential oil"
+    ]
+  },
+  {
+    "id": "inci_sls",
+    "canonicalName": "Sodium Lauryl Sulfate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Harsh foaming anionic surfactant (SLS) that strips skin barrier lipids and commonly triggers irritation.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "SLS",
+      "sodium dodecyl sulfate",
+      "SDS",
+      "sodium n-dodecyl sulfate"
+    ]
+  },
+  {
+    "id": "inci_sles",
+    "canonicalName": "Sodium Laureth Sulfate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Ethoxylated foaming sulfate detergent (SLES) used in shampoos and body washes; milder than SLS but still a sulfate.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "SLES",
+      "sodium lauryl ether sulfate",
+      "PEG lauryl ether sulfate"
+    ]
+  },
+  {
+    "id": "inci_als",
+    "canonicalName": "Ammonium Lauryl Sulfate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Strong high-lather sulfate cleanser (ALS) that can dry scalp and skin.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ALS",
+      "ammonium dodecyl sulfate",
+      "ammonium laureth sulfate",
+      "ALES"
+    ]
+  },
+  {
+    "id": "inci_sodium_coco_sulfate",
+    "canonicalName": "Sodium Coco-Sulfate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Coconut-derived sulfate surfactant blend containing sodium lauryl sulfate alongside other chain lengths.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "SCS",
+      "sodium coco sulfate",
+      "sodium myreth sulfate",
+      "TEA-lauryl sulfate"
+    ]
+  },
+  {
+    "id": "inci_olefin_sulfonate",
+    "canonicalName": "Sodium C14-16 Olefin Sulfonate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Strong clarifying cleanser often used in 'sulfate-free' shampoos, though comparably stripping to SLES.",
+    "ambiguityNote": "Chemically a sulfonate rather than a sulfate, but behaves similarly on sensitive skin/hair.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "synonyms": [
+      "alpha olefin sulfonate",
+      "AOS",
+      "sodium olefin sulfonate"
+    ]
+  },
+  {
+    "id": "inci_cocamide_dea",
+    "canonicalName": "Cocamide DEA / MEA",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Coconut fatty acid diethanolamide foam booster (Cocamide DEA is flagged under Prop 65 for nitrosamine risk).",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cocamide DEA",
+      "cocamide MEA",
+      "coconut diethanolamide"
+    ]
+  },
+  {
+    "id": "inci_methylparaben",
+    "canonicalName": "Methylparaben",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Widely used cosmetic paraben preservative preventing mold and bacterial growth.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "methyl paraben",
+      "methyl 4-hydroxybenzoate",
+      "nipagin"
+    ]
+  },
+  {
+    "id": "inci_ethylparaben",
+    "canonicalName": "Ethylparaben",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Short-chain paraben preservative used in creams and lotions.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ethyl paraben",
+      "ethyl 4-hydroxybenzoate"
+    ]
+  },
+  {
+    "id": "inci_propylparaben",
+    "canonicalName": "Propylparaben",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Longer-chain paraben preservative scrutinized for weak endocrine activity.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "propyl paraben",
+      "propyl 4-hydroxybenzoate",
+      "nipasol"
+    ]
+  },
+  {
+    "id": "inci_butylparaben",
+    "canonicalName": "Butylparaben",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Long-chain paraben preservative restricted in EU leave-on baby products.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "butyl paraben",
+      "isobutylparaben",
+      "isopropylparaben",
+      "benzylparaben"
+    ]
+  },
+  {
+    "id": "inci_dmdm_hydantoin",
+    "canonicalName": "DMDM Hydantoin",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Formaldehyde-releasing antimicrobial preservative common in shampoos and conditioners.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "1,3-bis(hydroxymethyl)-5,5-dimethylimidazolidine-2,4-dione",
+      "dimethylol dimethyl hydantoin"
+    ]
+  },
+  {
+    "id": "inci_imidazolidinyl_urea",
+    "canonicalName": "Imidazolidinyl Urea",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Formaldehyde-donor preservative used in lotions, mascaras, and hair care.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "Germall 115",
+      "imidurea"
+    ]
+  },
+  {
+    "id": "inci_diazolidinyl_urea",
+    "canonicalName": "Diazolidinyl Urea",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Formaldehyde-releasing cosmetic preservative active against bacteria.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "Germall II",
+      "N-(hydroxymethyl)-N-(1,3-dihydroxymethyl-2,5-dioxo-4-imidazolidinyl)-N'-(hydroxymethyl)urea"
+    ]
+  },
+  {
+    "id": "inci_quaternium_15",
+    "canonicalName": "Quaternium-15",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Formaldehyde-releasing ammonium preservative (banned in EU cosmetics due to sensitization).",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "Dowicil 200",
+      "methenamine 3-chloroallylochloride"
+    ]
+  },
+  {
+    "id": "inci_bronopol",
+    "canonicalName": "Bronopol",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Formaldehyde-releasing preservative that can also form nitrosamines with amines.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "2-bromo-2-nitropropane-1,3-diol",
+      "BNPD"
+    ]
+  },
+  {
+    "id": "inci_isothiazolinones",
+    "canonicalName": "Methylisothiazolinone / Methylchloroisothiazolinone",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "High-potency preservatives (MIT/CMIT) notorious for severe allergic contact dermatitis; banned in EU leave-on products.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "methylisothiazolinone",
+      "MIT",
+      "methylchloroisothiazolinone",
+      "CMIT",
+      "Kathon CG"
+    ]
+  },
+  {
+    "id": "inci_triclosan",
+    "canonicalName": "Triclosan / Triclocarban",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Synthetic antibacterial agents phased out of consumer hand soaps due to endocrine and resistance concerns.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "triclosan",
+      "triclocarban",
+      "5-chloro-2-(2,4-dichlorophenoxy)phenol"
+    ]
+  },
+  {
+    "id": "inci_phenoxyethanol",
+    "canonicalName": "Phenoxyethanol",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Widely used paraben-free, formaldehyde-free cosmetic preservative (safe up to 1% globally).",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "2-phenoxyethanol",
+      "ethylene glycol monophenyl ether",
+      "Optiphen component"
+    ]
+  },
+  {
+    "id": "inci_peg_40_castor",
+    "canonicalName": "PEG-40 Hydrogenated Castor Oil",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Ethoxylated castor oil solubilizer used to mix fragrances and oils into water-based toners and serums.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "PEG 40 hydrogenated castor oil",
+      "Cremophor RH 40",
+      "PEG-60 hydrogenated castor oil"
+    ]
+  },
+  {
+    "id": "inci_ceteareth_20",
+    "canonicalName": "Ceteareth-20",
+    "code": null,
+    "category": "EMULSIFIER",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Ethoxylated fatty alcohol emulsifier pairing cetyl/stearyl alcohol with 20 units of ethylene oxide.",
+    "ambiguityNote": "Ethoxylated PEG-type emulsifier; fatty alcohol source may be plant or animal unless verified.",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "PEG-20 cetearyl ether",
+      "ceteareth-12",
+      "ceteareth-25"
+    ]
+  },
+  {
+    "id": "inci_peg_emulsifiers",
+    "canonicalName": "PEG-100 Stearate / Laureth-4 / Steareth-2",
+    "code": null,
+    "category": "EMULSIFIER",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Ethoxylated PEG emulsifiers used to create smooth cream and lotion textures.",
+    "ambiguityNote": "PEGylated surfactants; stearic components may originate from plant or animal fats.",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "PEG-100 stearate",
+      "PEG-7 glyceryl cocoate",
+      "PEG-8",
+      "PEG-12 dimethicone",
+      "laureth-4",
+      "laureth-23",
+      "steareth-2",
+      "steareth-21"
+    ]
+  },
+  {
+    "id": "inci_cocamidopropyl_betaine",
+    "canonicalName": "Cocamidopropyl Betaine",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Gentle coconut-derived amphoteric surfactant used to soften sulfate-free cleansers and boost foam.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "CAPB",
+      "coco-betaine",
+      "cocamidopropylbetaine"
+    ]
+  },
+  {
+    "id": "inci_dimethicone",
+    "canonicalName": "Dimethicone",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Silicone polymer providing silky slip, moisture-barrier protection, and frizz control.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "polydimethylsiloxane",
+      "dimethiconol",
+      "phenyl trimethicone",
+      "trimethylsiloxysilicate"
+    ]
+  },
+  {
+    "id": "inci_cyclopentasiloxane",
+    "canonicalName": "Cyclopentasiloxane",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Volatile lightweight cyclic silicone that evaporates quickly for a dry-touch finish (restricted in EU wash-offs).",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "D5 silicone",
+      "cyclomethicone",
+      "cyclohexasiloxane"
+    ]
+  },
+  {
+    "id": "inci_amodimethicone",
+    "canonicalName": "Amodimethicone",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Amine-modified silicone conditioner that selectively bonds to damaged hair shafts without heavy buildup.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "amino-functional silicone",
+      "bis-aminopropyl dimethicone"
+    ]
+  },
+  {
+    "id": "inci_lanolin",
+    "canonicalName": "Lanolin",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Rich wool grease wax extracted from sheep fleece; deeply occlusive moisturizer for lips and skin.",
+    "ambiguityNote": "Derived from sheep wool sebum (animal byproduct); not vegan.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "wool wax",
+      "wool fat",
+      "lanolin alcohol",
+      "lanolin oil",
+      "adeps lanae",
+      "acetylated lanolin"
+    ]
+  },
+  {
+    "id": "inci_cera_alba",
+    "canonicalName": "Cera Alba (Beeswax)",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "INCI name for bleached honeybee wax used in lip balms, salves, and barrier creams.",
+    "ambiguityNote": "Secreted by honeybees; avoided in strict vegan formulations.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cera alba",
+      "beeswax",
+      "cera flava",
+      "apifil",
+      "synthetic beeswax"
+    ]
+  },
+  {
+    "id": "inci_mel",
+    "canonicalName": "Mel (Honey)",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "INCI designation for honeybee honey used as a humectant and soothing mask active.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "mel",
+      "mel extract",
+      "honey extract",
+      "royal jelly extract",
+      "propolis extract"
+    ]
+  },
+  {
+    "id": "inci_hydrolyzed_collagen",
+    "canonicalName": "Hydrolyzed Collagen",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Broken-down animal or marine collagen peptides acting as film-forming humectants.",
+    "ambiguityNote": "Almost always sourced from bovine, porcine, or fish connective tissue.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "soluble collagen",
+      "marine collagen",
+      "atelocollagen",
+      "desamido collagen"
+    ]
+  },
+  {
+    "id": "inci_keratin",
+    "canonicalName": "Hydrolyzed Keratin",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Structural fibrous protein typically extracted from sheep wool, feathers, or horns to strengthen hair.",
+    "ambiguityNote": "Typically sourced from sheep wool or poultry feathers unless labeled plant-based 'phytokeratin'.",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "keratin",
+      "keratin amino acids",
+      "oxidized keratin"
+    ]
+  },
+  {
+    "id": "inci_silk_amino_acids",
+    "canonicalName": "Silk Amino Acids / Hydrolyzed Silk",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Silky moisture-binding proteins harvested from boiled silkworm (Bombyx mori) cocoons.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "silk amino acids",
+      "hydrolyzed silk",
+      "sericin",
+      "fibroin",
+      "silk powder"
+    ]
+  },
+  {
+    "id": "inci_carmine_ci75470",
+    "canonicalName": "Carmine (CI 75470)",
+    "code": "CI 75470",
+    "category": "COLORANT",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Crimson pigment extracted from crushed cochineal beetles; common in lipsticks and blushes.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "carmine CI 75470",
+      "cochineal CI 75470",
+      "carminic acid cosmetic"
+    ]
+  },
+  {
+    "id": "inci_guanine_tallowate_snail",
+    "canonicalName": "Guanine / Snail Secretion Filtrate / Emu Oil",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Animal-derived cosmetic actives: fish-scale shimmer (guanine CI 75170), snail mucin, and emu fat.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "guanine",
+      "CI 75170",
+      "snail secretion filtrate",
+      "emu oil",
+      "sodium tallowate",
+      "tallowate",
+      "placental protein"
+    ]
+  },
+  {
+    "id": "inci_squalane",
+    "canonicalName": "Squalane",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Weightless biomimetic skin-barrier oil; modern skincare mostly uses sugarcane or olive squalane, though shark-liver squalane still exists.",
+    "ambiguityNote": "Usually plant-derived (sugarcane/olive) in modern clean beauty, but historically harvested from shark liver if origin is unspecified.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "squalene",
+      "olive squalane",
+      "sugarcane squalane",
+      "phytosqualane"
+    ]
+  },
+  {
+    "id": "inci_stearic_acid",
+    "canonicalName": "Stearic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Saturated fatty acid thickener giving creams and bar soaps their rich body.",
+    "ambiguityNote": "Can be derived from palm/coconut oil or animal tallow unless certified vegetable-sourced.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "octadecanoic acid",
+      "vegetable stearic acid"
+    ]
+  },
+  {
+    "id": "inci_glycerin",
+    "canonicalName": "Glycerin",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Gold-standard humectant drawing water into the outer stratum corneum to hydrate skin.",
+    "ambiguityNote": "Most cosmetic glycerin today is plant-derived, though animal-tallow or synthetic origins remain possible if unverified.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "glycerol INCI",
+      "vegetable glycerin INCI",
+      "1,2,3-propanetriol"
+    ]
+  },
+  {
+    "id": "inci_cetyl_cetearyl_alcohol",
+    "canonicalName": "Cetyl Alcohol / Cetearyl Alcohol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Non-drying creamy fatty alcohols used as emollients and emulsion thickeners (unrelated to drying rubbing alcohol).",
+    "ambiguityNote": "Usually coconut/palm-derived today, though historically/rarely sourced from animal tallow.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "cetyl alcohol",
+      "cetearyl alcohol",
+      "stearyl alcohol",
+      "cetostearyl alcohol",
+      "glyceryl stearate",
+      "caprylic/capric triglyceride",
+      "cholesterol"
+    ]
+  },
+  {
+    "id": "inci_aqua",
+    "canonicalName": "Aqua / Water",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Standard INCI term for purified, deionized water serving as the primary solvent in skincare.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "aqua",
+      "water (aqua)",
+      "aqua/water/eau",
+      "purified water INCI",
+      "deionized water"
+    ]
+  },
+  {
+    "id": "inci_niacinamide",
+    "canonicalName": "Niacinamide",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Vitamin B3 barrier-strengthening active that calms redness, refines pores, and evens skin tone.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "vitamin B3 INCI",
+      "nicotinamide"
+    ]
+  },
+  {
+    "id": "inci_panthenol",
+    "canonicalName": "Panthenol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Provitamin B5 humectant that soothes irritated skin and improves moisture retention.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "d-panthenol",
+      "dl-panthenol",
+      "provitamin B5",
+      "dexpanthenol"
+    ]
+  },
+  {
+    "id": "inci_sodium_hyaluronate",
+    "canonicalName": "Sodium Hyaluronate / Hyaluronic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Biofermented water-binding glycosaminoglycan holding up to 1,000x its weight in water for plumping hydration.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sodium hyaluronate",
+      "hyaluronic acid",
+      "hydrolyzed hyaluronic acid",
+      "sodium acetylated hyaluronate"
+    ]
+  },
+  {
+    "id": "inci_ceramides",
+    "canonicalName": "Ceramide NP / AP / EOP",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Skin-identical biofermented lipids that repair and seal the skin moisture barrier.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ceramide NP",
+      "ceramide AP",
+      "ceramide EOP",
+      "ceramide 3",
+      "phytosphingosine",
+      "ceramides"
+    ]
+  },
+  {
+    "id": "inci_allantoin",
+    "canonicalName": "Allantoin",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Gentle skin-soothing and keratolytic compound (synthetically produced for vegan skincare) that calms chafing.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "5-ureidohydantoin",
+      "glyoxyldiureide"
+    ]
+  },
+  {
+    "id": "inci_centella",
+    "canonicalName": "Centella Asiatica Extract",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Cica / gotu kola botanical extract rich in madecassoside to calm redness and support wound healing.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cica extract",
+      "gotu kola extract",
+      "madecassoside",
+      "asiaticoside",
+      "asiatic acid"
+    ]
+  },
+  {
+    "id": "inci_tocopherol",
+    "canonicalName": "Tocopherol / Tocopheryl Acetate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Vitamin E lipid-soluble antioxidant protecting skin oils and formulas from free-radical oxidation.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tocopherol",
+      "tocopheryl acetate",
+      "vitamin E acetate"
+    ]
+  },
+  {
+    "id": "inci_zinc_oxide",
+    "canonicalName": "Zinc Oxide",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Gentle broad-spectrum mineral UV filter and soothing skin protectant for diaper and barrier creams.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "CI 77947",
+      "non-nano zinc oxide",
+      "mineral sunscreen zinc"
+    ]
+  },
+  {
+    "id": "inci_aloe",
+    "canonicalName": "Aloe Barbadensis Leaf Juice",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Cooling, hydrating aloe vera gel rich in soothing polysaccharides.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "aloe vera",
+      "aloe barbadensis leaf extract",
+      "aloe vera gel"
+    ]
+  },
+  {
+    "id": "inci_shea_butter",
+    "canonicalName": "Butyrospermum Parkii Butter",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "INCI name for shea butter; rich in stearic/oleic fatty acids and unsaponifiables to nourish dry skin.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "shea butter",
+      "butyrospermum parkii (shea) butter",
+      "karite butter"
+    ]
+  },
+  {
+    "id": "inci_jojoba_oil",
+    "canonicalName": "Simmondsia Chinensis Seed Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "INCI name for jojoba oil; a liquid plant wax ester closely mimicking human skin sebum.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "jojoba oil",
+      "simmondsia chinensis (jojoba) seed oil",
+      "argania spinosa kernel oil",
+      "argan oil",
+      "rosa canina fruit oil",
+      "rosehip oil"
+    ]
+  },
+  {
+    "id": "inci_bakuchiol",
+    "canonicalName": "Bakuchiol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Gentle plant-derived babchi seed active offering retinol-like smoothing without retinoid irritation.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "babchi extract",
+      "psoralea corylifolia extract"
+    ]
+  },
+  {
+    "id": "inci_salicylic_azelaic",
+    "canonicalName": "Salicylic Acid / Azelaic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Targeted exfoliating and calming dermatological acids: oil-soluble BHA (salicylic) and redness-calming azelaic acid.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "salicylic acid",
+      "BHA",
+      "azelaic acid",
+      "glycolic acid",
+      "mandelic acid",
+      "gluconolactone",
+      "PHA"
+    ]
+  },
+  {
+    "id": "inci_gentle_humectants",
+    "canonicalName": "Propanediol / Butylene Glycol / Betaine",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Clean, low-irritation cosmetic humectants and penetration enhancers replacing harsh alcohols.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "propanediol",
+      "butylene glycol",
+      "pentylene glycol",
+      "betaine",
+      "sodium PCA",
+      "trehalose",
+      "ectoin",
+      "bisabolol",
+      "colloidal oatmeal",
+      "avena sativa kernel flour"
+    ]
+  },
+  {
+    "id": "inci_gentle_surfactants",
+    "canonicalName": "Sodium Cocoyl Isethionate / Coco-Glucoside",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Ultra-mild sulfate-free plant-derived cleansers gentle enough for sensitive skin and baby wash.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "sodium cocoyl isethionate",
+      "SCI",
+      "coco-glucoside",
+      "decyl glucoside",
+      "lauryl glucoside",
+      "camellia sinensis leaf extract",
+      "carbomer"
+    ]
+  },
+  {
+    "id": "inci_glycolic_acid",
+    "canonicalName": "Glycolic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Smallest alpha-hydroxy acid (AHA) exfoliating dead surface skin cells for brighter texture.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "AHA",
+      "hydroxyacetic acid",
+      "sugar cane AHA"
+    ]
+  },
+  {
+    "id": "inci_lactic_acid_cosmetic",
+    "canonicalName": "Lactic Acid (Cosmetic)",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Gentle hydrating alpha-hydroxy acid that exfoliates while supporting skin moisture.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "lactic acid AHA",
+      "lactate exfoliant"
+    ]
+  },
+  {
+    "id": "inci_mandelic_acid",
+    "canonicalName": "Mandelic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Large-molecule gentle AHA suited for sensitive and acne-prone skin.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "2-phenyl-2-hydroxyacetic acid",
+      "almond acid AHA"
+    ]
+  },
+  {
+    "id": "inci_gluconolactone_pha",
+    "canonicalName": "Gluconolactone (PHA)",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Ultra-gentle polyhydroxy acid humectant and antioxidant exfoliant.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "PHA",
+      "polyhydroxy acid",
+      "lactobionic acid"
+    ]
+  },
+  {
+    "id": "inci_azelaic_acid",
+    "canonicalName": "Azelaic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Multi-tasking dicarboxylic acid calming rosacea redness, hyperpigmentation, and blemishes.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "nonanedioic acid",
+      "azeloyl diglycinate"
+    ]
+  },
+  {
+    "id": "inci_salicylic_acid",
+    "canonicalName": "Salicylic Acid",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Oil-soluble beta-hydroxy acid (BHA) penetrating pores to decongest blackheads and breakouts.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "BHA",
+      "2-hydroxybenzoic acid",
+      "willow bark BHA"
+    ]
+  },
+  {
+    "id": "inci_retinol",
+    "canonicalName": "Retinol / Retinaldehyde",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Gold-standard Vitamin A cell-turnover active targeting fine lines, texture, and acne.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "retinol",
+      "vitamin A",
+      "retinal",
+      "retinaldehyde",
+      "retinyl palmitate",
+      "hydroxypinacolone retinoate"
+    ]
+  },
+  {
+    "id": "inci_ascorbic_cosmetic",
+    "canonicalName": "Ascorbic Acid / Sodium Ascorbyl Phosphate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Brightening Vitamin C antioxidants protecting against UV photoaging and supporting collagen.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "L-ascorbic acid INCI",
+      "sodium ascorbyl phosphate",
+      "SAP",
+      "magnesium ascorbyl phosphate",
+      "MAP",
+      "3-O-ethyl ascorbic acid"
+    ]
+  },
+  {
+    "id": "inci_urea_cosmetic",
+    "canonicalName": "Urea",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Synthetic biomimetic skin-identical humectant softening rough, dry, or flaky patches.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "carbamide INCI",
+      "hydroxyurea"
+    ]
+  },
+  {
+    "id": "inci_betaine",
+    "canonicalName": "Betaine",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Sugar-beet-derived osmolyte humectant balancing skin hydration without stickiness.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "trimethylglycine",
+      "beet betaine"
+    ]
+  },
+  {
+    "id": "inci_propanediol",
+    "canonicalName": "Propanediol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Corn-fermented plant glycol replacing petroleum propylene glycol for smooth hydration.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "1,3-propanediol",
+      "Zemea",
+      "corn propanediol"
+    ]
+  },
+  {
+    "id": "inci_butylene_glycol",
+    "canonicalName": "Butylene Glycol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Lightweight, non-comedogenic humectant and active-delivery solvent.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "1,3-butanediol",
+      "pentylene glycol",
+      "caprylyl glycol"
+    ]
+  },
+  {
+    "id": "inci_sodium_pca",
+    "canonicalName": "Sodium PCA",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Component of skin's Natural Moisturizing Factor (NMF) binding water cleanly.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "pyrrolidone carboxylic acid sodium salt",
+      "PCA"
+    ]
+  },
+  {
+    "id": "inci_trehalose",
+    "canonicalName": "Trehalose",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Resurrection-plant disaccharide protecting skin cells from dehydration stress.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "mycose",
+      "alpha-D-glucopyranosyl alpha-D-glucopyranoside"
+    ]
+  },
+  {
+    "id": "inci_ectoin",
+    "canonicalName": "Ectoin",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MICROBIAL_FERMENTATION",
+    "plainEnglishSummary": "Extremolyte amino acid derivative shielding skin barriers from dryness, heat, and pollution.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "ectoine",
+      "1,4,5,6-tetrahydro-2-methyl-4-pyrimidinecarboxylic acid"
+    ]
+  },
+  {
+    "id": "inci_bisabolol",
+    "canonicalName": "Bisabolol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Soothing sesquiterpene active from chamomile/candeia bark that calms redness.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "alpha-bisabolol",
+      "levomenol"
+    ]
+  },
+  {
+    "id": "inci_green_tea",
+    "canonicalName": "Camellia Sinensis Leaf Extract",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Green tea polyphenol extract rich in EGCG antioxidants to calm inflammation and oiliness.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "green tea extract",
+      "EGCG",
+      "camellia sinensis extract"
+    ]
+  },
+  {
+    "id": "inci_colloidal_oatmeal",
+    "canonicalName": "Colloidal Oatmeal",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Finely milled whole oats (FDA-recognized skin protectant) soothing eczema and itch.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "avena sativa kernel flour",
+      "oat kernel extract",
+      "oat beta glucan"
+    ]
+  },
+  {
+    "id": "inci_argan_oil",
+    "canonicalName": "Argania Spinosa Kernel Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Moroccan argan oil rich in oleic/linoleic fatty acids and Vitamin E.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "argan oil",
+      "argania spinosa (argan) kernel oil"
+    ]
+  },
+  {
+    "id": "inci_rosehip_oil",
+    "canonicalName": "Rosa Canina Fruit Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Rosehip seed/fruit oil naturally rich in trans-retinoic acid precursors and omega-3/6.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "rosehip oil",
+      "rosa rubiginosa seed oil",
+      "rosehip seed oil"
+    ]
+  },
+  {
+    "id": "inci_sodium_cocoyl_isethionate",
+    "canonicalName": "Sodium Cocoyl Isethionate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Ultra-gentle coconut-derived 'baby foam' syndet cleanser free of harsh sulfates.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "SCI",
+      "coconut fatty acid isethionate"
+    ]
+  },
+  {
+    "id": "inci_coco_glucoside",
+    "canonicalName": "Coco-Glucoside / Decyl Glucoside",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Mild biodegradable sugar-and-coconut non-ionic surfactants gentle on sensitive barriers.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "coco-glucoside",
+      "decyl glucoside",
+      "lauryl glucoside",
+      "caprylyl/capryl glucoside"
+    ]
+  },
+  {
+    "id": "inci_carbomer",
+    "canonicalName": "Carbomer",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Inert acrylic gelling polymer giving serums and gels a clean, non-sticky viscosity.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "polyacrylic acid",
+      "acrylates/C10-30 alkyl acrylate crosspolymer"
+    ]
+  },
+  {
+    "id": "inci_cetearyl_alcohol",
+    "canonicalName": "Cetearyl Alcohol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Creamy fatty alcohol blend (cetyl + stearyl) that stabilizes lotions and softens skin.",
+    "ambiguityNote": "Usually vegetable-sourced, though rarely animal-derived if unspecified.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "cetostearyl alcohol"
+    ]
+  },
+  {
+    "id": "inci_glyceryl_stearate",
+    "canonicalName": "Glyceryl Stearate",
+    "code": null,
+    "category": "EMULSIFIER",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Skin-conditioning monoglyceride emulsifier giving creams a smooth finish.",
+    "ambiguityNote": "Stearic acid and glycerin may be plant- or animal-sourced.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "glyceryl monostearate INCI",
+      "glyceryl stearate SE"
+    ]
+  },
+  {
+    "id": "inci_caprylic_triglyceride",
+    "canonicalName": "Caprylic/Capric Triglyceride",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "PLANT",
+    "plainEnglishSummary": "Silky lightweight emollient ester usually fractionated from coconut and palm oils.",
+    "ambiguityNote": "Nearly always coconut/palm derived, though glycerol fraction can rarely be unspecified.",
+    "avoidPresets": [],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "MCT emollient",
+      "fractionated coconut oil INCI"
+    ]
+  },
+  {
+    "id": "inci_cholesterol",
+    "canonicalName": "Cholesterol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Skin-barrier lipid added to ceramide creams; commercially extracted from sheep wool lanolin.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "lanolin cholesterol"
+    ]
+  },
+  {
+    "id": "inci_snail_mucin",
+    "canonicalName": "Snail Secretion Filtrate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Mucopolysaccharide filtrate collected from snails for hydrating K-beauty essences.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "snail mucin",
+      "helix aspersa filtrate"
+    ]
+  },
+  {
+    "id": "inci_emu_oil",
+    "canonicalName": "Emu Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Oil rendered from the fat of the emu bird.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "dromiceius oil"
+    ]
+  },
+  {
+    "id": "inci_sodium_tallowate",
+    "canonicalName": "Sodium Tallowate",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "ANIMAL",
+    "plainEnglishSummary": "Traditional bar-soap base made by saponifying rendered beef or mutton tallow.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "VEGAN"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "tallowate",
+      "potassium tallowate",
+      "tallow glycerides"
+    ]
+  },
+  {
+    "id": "inci_hexyl_cinnamal",
+    "canonicalName": "Hexyl Cinnamal",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Jasmine-like synthetic fragrance compound; EU-declarable contact allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "hexyl cinnamaldehyde",
+      "alpha-hexylcinnamaldehyde"
+    ]
+  },
+  {
+    "id": "inci_amyl_cinnamal",
+    "canonicalName": "Amyl Cinnamal",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Floral jasmine-scented fragrance compound; EU-listed allergen.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "amyl cinnamaldehyde",
+      "amylcinnamyl alcohol"
+    ]
+  },
+  {
+    "id": "inci_cinnamyl_alcohol",
+    "canonicalName": "Cinnamyl Alcohol",
+    "code": null,
+    "category": "COSMETIC_INCI",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Hyacinth-cinnamon fragrance alcohol; EU-declarable sensitizer.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "cinnamic alcohol",
+      "3-phenyl-2-propen-1-ol"
+    ]
+  },
+  {
+    "id": "inci_isobutylparaben",
+    "canonicalName": "Isobutylparaben / Isopropylparaben",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Branched-chain paraben preservatives banned in EU cosmetics.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "isobutylparaben",
+      "isopropylparaben",
+      "benzylparaben"
+    ]
+  },
+  {
+    "id": "inci_sodium_hydroxymethylglycinate",
+    "canonicalName": "Sodium Hydroxymethylglycinate",
+    "code": null,
+    "category": "PRESERVATIVE",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Formaldehyde-releasing preservative derived from glycine.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "Suttocide A"
+    ]
+  },
+  {
+    "id": "inci_laureth_4",
+    "canonicalName": "Laureth-4 / Laureth-23",
+    "code": null,
+    "category": "EMULSIFIER",
+    "domain": "COSMETIC",
+    "origin": "SYNTHETIC",
+    "plainEnglishSummary": "Ethoxylated lauryl alcohol emulsifiers that may carry trace 1,4-dioxane.",
+    "ambiguityNote": "",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "laureth-4",
+      "laureth-23",
+      "PEG-4 lauryl ether"
+    ]
+  },
+  {
+    "id": "inci_peg_100_stearate",
+    "canonicalName": "PEG-100 Stearate",
+    "code": null,
+    "category": "EMULSIFIER",
+    "domain": "COSMETIC",
+    "origin": "MIXED_SOURCE",
+    "plainEnglishSummary": "Common PEGylated cream emulsifier paired with glyceryl stearate.",
+    "ambiguityNote": "Ethoxylated PEG emulsifier; stearic acid may be plant or animal derived.",
+    "avoidPresets": [
+      "FRAGRANCE_SULFATE_FREE"
+    ],
+    "ambiguousPresets": [
+      "VEGAN"
+    ],
+    "synonyms": [
+      "polyoxyl 100 stearate"
+    ]
+  },
+  {
+    "id": "inci_titanium_dioxide_inci",
+    "canonicalName": "Titanium Dioxide (CI 77891)",
+    "code": null,
+    "category": "COLORANT",
+    "domain": "COSMETIC",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Broad-spectrum mineral UV filter and opaque white pigment in sunscreens and foundations.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "micronized titanium dioxide",
+      "non-nano titanium dioxide"
+    ]
+  },
+  {
+    "id": "inci_mica",
+    "canonicalName": "Mica (CI 77019)",
+    "code": null,
+    "category": "COLORANT",
+    "domain": "COSMETIC",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Natural or synthetic silicate mineral flakes providing shimmer in makeup.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "CI 77019",
+      "synthetic fluorphlogopite"
+    ]
+  },
+  {
+    "id": "inci_petrolatum",
+    "canonicalName": "Petrolatum / Mineral Oil",
+    "code": null,
+    "category": "OIL_FAT",
+    "domain": "COSMETIC",
+    "origin": "MINERAL",
+    "plainEnglishSummary": "Highly purified occlusive hydrocarbons locking in moisture over compromised skin barriers.",
+    "ambiguityNote": "",
+    "avoidPresets": [],
+    "ambiguousPresets": [],
+    "synonyms": [
+      "petrolatum",
+      "mineral oil",
+      "paraffinum liquidum",
+      "white petrolatum"
+    ]
+  }
+]
