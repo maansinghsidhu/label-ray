@@ -94,9 +94,13 @@ object PantryAuditExporter {
         return "\"${sanitized.replace("\"", "\"\"")}\""
     }
 
-    private fun sanitizeMarkdownLine(value: String): String = value.replace("\r", " ").replace("\n", " ").trim()
+    private fun sanitizeMarkdownLine(value: String): String {
+        val flattened = value.replace(NEWLINE_RUN_REGEX, " ")
+        return flattened.trim()
+    }
 
     private fun sanitizeMarkdownCell(value: String): String = sanitizeMarkdownLine(value).replace("|", "\\|")
 
     private val FORMULA_PREFIX_CHARS = setOf('=', '+', '-', '@', '\t')
+    private val NEWLINE_RUN_REGEX = Regex("""[\r\n]+""")
 }

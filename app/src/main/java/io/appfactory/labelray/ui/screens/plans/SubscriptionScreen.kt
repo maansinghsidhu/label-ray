@@ -53,6 +53,7 @@ import io.appfactory.labelray.ui.screens.auth.LabelRayAuthHeroVisual
 import io.appfactory.labelray.ui.screens.settings.PrivacyPolicyDialog
 import io.appfactory.labelray.ui.screens.settings.SettingsAction
 import io.appfactory.labelray.ui.screens.settings.SettingsExternalActions
+import io.appfactory.labelray.ui.screens.settings.SettingsUiState
 import io.appfactory.labelray.ui.screens.settings.SettingsViewModel
 import io.appfactory.labelray.ui.screens.settings.TermsOfServiceDialog
 import io.appfactory.labelray.ui.theme.MonoCodeStyle
@@ -76,11 +77,40 @@ fun SubscriptionScreen(
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 16.dp),
     ) {
         PlansTopBar(onBack = onBack)
+        SubscriptionScrollBody(
+            state = state,
+            onAction = viewModel::dispatch,
+            onManageSubscription = {
+                if (!SettingsExternalActions.openManageSubscriptions(context)) {
+                    onShowMessage("No browser or Play Store app available to manage subscriptions.")
+                }
+            },
+            onOpenPrivacy = { showPrivacy = true },
+            onOpenTerms = { showTerms = true },
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        )
+    }
+
+    if (showPrivacy) PrivacyPolicyDialog { showPrivacy = false }
+    if (showTerms) TermsOfServiceDialog { showTerms = false }
+}
+
+@Composable
+private fun SubscriptionScrollBody(
+    state: SettingsUiState,
+    onAction: (SettingsAction) -> Unit,
+    onManageSubscription: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    onOpenTerms: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
         CurrentPlanStatusCard(tier = state.tier)
         PlanComparisonMatrixCard()
 
@@ -93,12 +123,12 @@ fun SubscriptionScreen(
             PlanOptionCard(
                 plan = plan,
                 selected = state.selectedPlan == plan,
-                onClick = { viewModel.dispatch(SettingsAction.SelectPlan(plan)) },
+                onClick = { onAction(SettingsAction.SelectPlan(plan)) },
             )
         }
 
         Button(
-            onClick = { viewModel.dispatch(SettingsAction.ActivateSelectedPlan) },
+            onClick = { onAction(SettingsAction.ActivateSelectedPlan) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) {
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -117,20 +147,13 @@ fun SubscriptionScreen(
 
         PlanActionsFooter(
             isFoss = DistributionInfo.IS_FOSS,
-            onRestore = { viewModel.dispatch(SettingsAction.RestorePurchases) },
-            onManageSubscription = {
-                if (!SettingsExternalActions.openManageSubscriptions(context)) {
-                    onShowMessage("No browser or Play Store app available to manage subscriptions.")
-                }
-            },
-            onOpenPrivacy = { showPrivacy = true },
-            onOpenTerms = { showTerms = true },
+            onRestore = { onAction(SettingsAction.RestorePurchases) },
+            onManageSubscription = onManageSubscription,
+            onOpenPrivacy = onOpenPrivacy,
+            onOpenTerms = onOpenTerms,
         )
         Spacer(modifier = Modifier.height(8.dp))
     }
-
-    if (showPrivacy) PrivacyPolicyDialog { showPrivacy = false }
-    if (showTerms) TermsOfServiceDialog { showTerms = false }
 }
 
 @Composable

@@ -3,7 +3,6 @@ package io.appfactory.labelray
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -135,8 +134,9 @@ class LabelRayFlowsUiTest {
             composeRule.onAllNodesWithText("Preview Mode (Free ↔ Pro)").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Preview Mode (Free ↔ Pro)"))
+        composeRule.waitForIdle()
 
-        val toggleNode = isToggleable() and hasAnyDescendant(hasText("Preview Mode (Free ↔ Pro)"))
+        val toggleNode = isToggleable() and hasText("Preview Mode (Free ↔ Pro)")
         composeRule.onNode(toggleNode).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("Source: PRO", substring = true).fetchSemanticsNodes().isNotEmpty()

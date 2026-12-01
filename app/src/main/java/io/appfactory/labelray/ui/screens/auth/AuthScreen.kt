@@ -87,71 +87,90 @@ fun AuthScreen(
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(horizontal = 20.dp),
     ) {
         AuthTopHeader(onBack = onContinueOffline)
-        AuthBrandHeroCard(supportsCloud = state.authState.supportsGoogleSignIn)
-
-        state.authState.statusMessage?.let { status ->
-            Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                shape = MaterialTheme.shapes.small,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(status, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                    TextButton(
-                        onClick = { viewModel.dispatch(SettingsAction.ClearAuthStatus) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text("OK") }
-                }
-            }
-        }
-
-        if (state.authState.supportsGoogleSignIn) {
-            PlayAuthFormsCard(
-                state = state,
-                onGoogleSignIn = {
-                    viewModel.dispatch(
-                        SettingsAction.SignInWithGoogle(activityContext = context, onSuccess = onAuthCompleted),
-                    )
-                },
-                onEmailSignIn = { email, password ->
-                    viewModel.dispatch(
-                        SettingsAction.SignInWithEmail(email, password, onSuccess = onAuthCompleted),
-                    )
-                },
-                onEmailSignUp = { name, email, password ->
-                    viewModel.dispatch(
-                        SettingsAction.CreateAccountWithEmail(name, email, password, onSuccess = onAuthCompleted),
-                    )
-                },
-                onSendReset = { email -> viewModel.dispatch(SettingsAction.SendPasswordReset(email)) },
-            )
-        } else {
-            FossOfflineVaultCard(
-                onSaveLocalProfile = { name, note ->
-                    viewModel.dispatch(
-                        SettingsAction.SignInLocalProfile(name, note.ifBlank { null }, onSuccess = onAuthCompleted),
-                    )
-                },
-            )
-        }
-
-        OutlinedButton(
-            onClick = onContinueOffline,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+        Column(
+            modifier =
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Continue Without Account (Offline Mode)")
+            AuthBrandHeroCard(supportsCloud = state.authState.supportsGoogleSignIn)
+
+            state.authState.statusMessage?.let { status ->
+                AuthStatusBanner(
+                    status = status,
+                    onClear = { viewModel.dispatch(SettingsAction.ClearAuthStatus) },
+                )
+            }
+
+            if (state.authState.supportsGoogleSignIn) {
+                PlayAuthFormsCard(
+                    state = state,
+                    onGoogleSignIn = {
+                        viewModel.dispatch(
+                            SettingsAction.SignInWithGoogle(activityContext = context, onSuccess = onAuthCompleted),
+                        )
+                    },
+                    onEmailSignIn = { email, password ->
+                        viewModel.dispatch(
+                            SettingsAction.SignInWithEmail(email, password, onSuccess = onAuthCompleted),
+                        )
+                    },
+                    onEmailSignUp = { name, email, password ->
+                        viewModel.dispatch(
+                            SettingsAction.CreateAccountWithEmail(name, email, password, onSuccess = onAuthCompleted),
+                        )
+                    },
+                    onSendReset = { email -> viewModel.dispatch(SettingsAction.SendPasswordReset(email)) },
+                )
+            } else {
+                FossOfflineVaultCard(
+                    onSaveLocalProfile = { name, note ->
+                        viewModel.dispatch(
+                            SettingsAction.SignInLocalProfile(name, note.ifBlank { null }, onSuccess = onAuthCompleted),
+                        )
+                    },
+                )
+            }
+
+            OutlinedButton(
+                onClick = onContinueOffline,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+            ) {
+                Text("Continue Without Account (Offline Mode)")
+            }
+            Spacer(modifier = Modifier.height(8.dp))
         }
-        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun AuthStatusBanner(
+    status: String,
+    onClear: () -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(status, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+            TextButton(
+                onClick = onClear,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text("OK") }
+        }
     }
 }
 

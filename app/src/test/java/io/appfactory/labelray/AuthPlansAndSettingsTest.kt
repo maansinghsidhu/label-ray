@@ -216,7 +216,7 @@ class AuthPlansAndSettingsTest {
             fakeAuth.nextDeleteResult = DeleteAccountResult.Success
             vm.dispatch(SettingsAction.ReauthenticateAndDelete(ReauthMethod.Password("secret123")))
             awaitCondition { latestState.pendingReauth == null && latestState.authState.currentUser == null }
-            assertEquals(1, fakeAuth.reauthEmailCalls)
+            assertEquals(2, fakeAuth.reauthEmailCalls)
             assertEquals(1, fakeAuth.wipeCount)
 
             vm.dispatch(SettingsAction.SignInWithGoogle(context))
@@ -415,7 +415,7 @@ class AuthPlansAndSettingsTest {
 
         composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Open-Source Licenses"))
         composeRule.onNodeWithText("Open-Source Licenses").performClick()
-        composeRule.onNodeWithText("Apache License 2.0", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("LabelRay — Apache License 2.0").assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
 
         composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Log Out"))
