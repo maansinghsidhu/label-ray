@@ -1,5 +1,6 @@
 package io.appfactory.labelray.platform
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
@@ -24,7 +25,7 @@ object ShareExportHelper {
         file: File,
         mimeType: String,
         chooserTitle: String,
-    ) {
+    ): Boolean {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val intent =
             Intent(Intent.ACTION_SEND).apply {
@@ -34,8 +35,13 @@ object ShareExportHelper {
             }
         val chooser =
             Intent.createChooser(intent, chooserTitle).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        context.startActivity(chooser)
+        return try {
+            context.startActivity(chooser)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
     }
 }

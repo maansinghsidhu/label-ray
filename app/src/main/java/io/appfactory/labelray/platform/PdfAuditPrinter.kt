@@ -83,7 +83,17 @@ object PdfAuditPrinter {
                 runCatching { doc.close() }
             }
             if (outFile.exists()) outFile.delete()
-            tempFile.renameTo(outFile)
+            val moved =
+                tempFile.renameTo(outFile) ||
+                    runCatching {
+                        tempFile.copyTo(outFile, overwrite = true)
+                        tempFile.delete()
+                        true
+                    }.getOrDefault(false)
+            if (!moved) {
+                runCatching { tempFile.delete() }
+            }
+            moved
         } catch (_: IllegalStateException) {
             runCatching { tempFile.delete() }
             false
@@ -142,7 +152,9 @@ object PdfAuditPrinter {
         canvas.drawText(scopeLine, MARGIN, MARGIN + 36f, paints.subtitle)
         val disclaimerLine =
             ellipsizeToWidth(
-                raw = "Informational check only — not medical advice. Verify physical packaging for severe allergies.",
+                raw =
+                "Informational check only — not medical advice. " +
+                    "Verify physical packaging for severe allergies.",
                 paint = paints.subtitle,
                 maxWidth = maxTextWidth,
             )
@@ -288,7 +300,16 @@ private fun appendFallbackPages(
                 append("BT\n/F1 11 Tf\n")
                 var y = 792
                 for (line in lines.take(40)) {
-                    val escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+                    val ascii =
+                        line
+                            .replace("▲", "[AVOID]")
+                            .replace("◆", "[CHECK]")
+                            .replace("●", "[SAFE]")
+                            .replace("○", "[SCAN]")
+                            .replace("⚠", "[WARN]")
+                            .replace("—", "-")
+                            .replace("•", "*")
+                    val escaped = ascii.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
                     append("1 0 0 1 40 $y Tm ($escaped) Tj\n")
                     y -= 18
                 }

@@ -88,7 +88,10 @@ fun LabelCameraPreview(
     }
 
     DisposableEffect(lifecycleOwner) {
-        val analysisExecutor = Executors.newSingleThreadExecutor()
+        val analysisExecutor =
+            Executors.newSingleThreadExecutor { runnable ->
+                Thread(runnable, "labelray-camera-analysis").apply { isDaemon = true }
+            }
         val dispatchConfig =
             CameraFrameDispatchConfig(
                 isFrozenProvider = { latestFrozen },
@@ -204,6 +207,10 @@ private fun processAnalyzerFrame(
             kotlinx.coroutines.runBlocking {
                 config.onFrameBitmap(bitmap)
             }
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+        } catch (_: kotlinx.coroutines.CancellationException) {
+            // Skip cancelled frame cleanly on teardown
         } catch (_: RuntimeException) {
             // Skip failed frame rather than tearing down CameraX analyzer executor
         } finally {
@@ -215,4 +222,4 @@ private fun processAnalyzerFrame(
     }
 }
 
-private const val FRAME_THROTTLE_MS = 650L
+private const val FRAME_THROTTLE_MS = 850L

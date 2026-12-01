@@ -5,6 +5,9 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.labelray.domain.export.PantryAuditExporter
 import io.appfactory.labelray.domain.model.DietaryPreset
@@ -211,13 +214,16 @@ class EdgeCaseAndPersistenceTest {
 
     @Test
     fun scanViewModel_toggleFrozenCapturesAndClearsLastLiveFrame() {
-        val store = androidx.lifecycle.ViewModelStore()
+        val store = ViewModelStore()
         val factory =
-            object : androidx.lifecycle.ViewModelProvider.Factory {
+            object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
-                override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = ScanViewModel(container = container, savedStateHandle = SavedStateHandle()) as T
+                override fun <T : ViewModel> create(modelClass: Class<T>): T = ScanViewModel(
+                    container = container,
+                    savedStateHandle = SavedStateHandle(),
+                ) as T
             }
-        val scanVm = androidx.lifecycle.ViewModelProvider(store, factory)[ScanViewModel::class.java]
+        val scanVm = ViewModelProvider(store, factory)[ScanViewModel::class.java]
         var latestState = scanVm.uiState.value
         val job =
             CoroutineScope(Dispatchers.Main.immediate).launch {

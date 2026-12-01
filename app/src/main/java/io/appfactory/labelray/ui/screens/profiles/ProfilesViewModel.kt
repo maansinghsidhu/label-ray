@@ -173,8 +173,10 @@ class ProfilesViewModel(
                 localState.value = localState.value.copy(filter = action.filter)
                 scheduleGlossarySearch(debounce = false)
             }
-            is ProfilesAction.SelectGlossaryEntry ->
+            is ProfilesAction.SelectGlossaryEntry -> {
+                savedStateHandle[KEY_SELECTED_ENTRY_ID] = action.entry?.id
                 localState.value = localState.value.copy(selectedEntry = action.entry)
+            }
             ProfilesAction.ClearStatusMessage ->
                 localState.value = localState.value.copy(statusMessage = null)
             else -> Unit
@@ -213,12 +215,7 @@ class ProfilesViewModel(
             return
         }
         viewModelScope.launch {
-            val profile = profileRepository.getProfilesOnce().firstOrNull { it.id == profileId } ?: return@launch
-            if (profile.customAvoidTerms.none { it.equals(clean, ignoreCase = true) }) {
-                profileRepository.updateFamilyMember(
-                    profile.copy(customAvoidTerms = profile.customAvoidTerms + clean),
-                )
-            }
+            profileRepository.addCustomAvoidTerm(profileId, clean)
         }
     }
 
@@ -236,10 +233,7 @@ class ProfilesViewModel(
         term: String,
     ) {
         viewModelScope.launch {
-            val profile = profileRepository.getProfilesOnce().firstOrNull { it.id == profileId } ?: return@launch
-            profileRepository.updateFamilyMember(
-                profile.copy(customAvoidTerms = profile.customAvoidTerms.filterNot { it == term }),
-            )
+            profileRepository.removeCustomAvoidTerm(profileId, term)
         }
     }
 
@@ -252,7 +246,7 @@ class ProfilesViewModel(
             if (entitlementRepository.tier.value != AppTier.PRO) {
                 localState.value =
                     localState.value.copy(
-                        statusMessage = "Multi-member family profiles require Pro (toggle Pro Preview below).",
+                        statusMessage = "Multi-member family profiles are included with LabelRay Pro.",
                     )
                 return@launch
             }
@@ -266,18 +260,31 @@ class ProfilesViewModel(
     private fun unlockProPreview() {
         viewModelScope.launch {
             entitlementRepository.setPreviewTier(AppTier.PRO)
-            localState.value = localState.value.copy(statusMessage = "Pro Preview unlocked.")
+            localState.value = localState.value.copy(statusMessage = "LabelRay Pro features unlocked.")
         }
     }
 
     private suspend fun runGlossarySearch() {
         val current = localState.value
-        glossaryResults.value =
+        val results =
             catalogRepository.searchGlossary(
                 query = current.query,
                 categoryFilter = current.filter.id,
                 limit = 80,
             )
+        glossaryResults.value = results
+        val savedEntryId = savedStateHandle.get<String>(KEY_SELECTED_ENTRY_ID)
+        if (savedEntryId != null && localState.value.selectedEntry == null) {
+            val direct = results.firstOrNull { it.id == savedEntryId }
+            val restored =
+                direct
+                    ?: catalogRepository
+                        .searchGlossary(savedEntryId, "ALL", limit = 10)
+                        .firstOrNull { it.id == savedEntryId }
+            if (restored != null) {
+                localState.value = localState.value.copy(selectedEntry = restored)
+            }
+        }
     }
 
     private data class LocalProfilesState(
@@ -299,6 +306,7 @@ class ProfilesViewModel(
         private const val KEY_SUB_TAB = "profiles_sub_tab"
         private const val KEY_QUERY = "profiles_glossary_query"
         private const val KEY_FILTER = "profiles_glossary_filter"
+        private const val KEY_SELECTED_ENTRY_ID = "profiles_selected_entry_id"
 
         fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")

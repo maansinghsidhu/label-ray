@@ -20,12 +20,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.TableView
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -38,13 +43,18 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.labelray.domain.engine.ShelfComparisonResult
@@ -58,10 +68,13 @@ import kotlinx.coroutines.delay
 @Composable
 fun CompareScreen(
     viewModel: CompareViewModel,
+    onExploreProPlans: () -> Unit = { viewModel.dispatch(CompareAction.UnlockProPreview) },
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var pendingDeleteScanId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var pendingDeleteBarcodeId by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(state.exportFeedback) {
         if (state.exportFeedback != null) {
@@ -78,13 +91,13 @@ fun CompareScreen(
 
         when (state.selectedTab) {
             CompareTab.SHELF_AB -> {
-                item { ShelfComparisonContent(state, viewModel::dispatch) }
+                item { ShelfComparisonContent(state, viewModel::dispatch, onExploreProPlans) }
             }
             CompareTab.HISTORY -> {
                 item {
                     PantryAuditExportBar(
                         state = state,
-                        onAction = viewModel::dispatch,
+                        onExploreProPlans = onExploreProPlans,
                         onExportMarkdown = { viewModel.dispatch(CompareAction.ExportMarkdown(context)) },
                         onExportCsv = { viewModel.dispatch(CompareAction.ExportCsv(context)) },
                         onExportPdf = { viewModel.dispatch(CompareAction.ExportPdf(context)) },
@@ -93,13 +106,18 @@ fun CompareScreen(
                 if (state.savedScans.isEmpty()) {
                     item {
                         EmptyVaultCard(
+                            icon = Icons.Outlined.Inventory2,
                             title = "No Saved Scans Yet",
                             subtitle = "Save any scanned product from Scan to build your offline pantry audit.",
                         )
                     }
                 } else {
                     items(state.savedScans, key = { it.id }) { record ->
-                        SavedScanCard(record, viewModel::dispatch)
+                        SavedScanCard(
+                            record = record,
+                            onAction = viewModel::dispatch,
+                            onRequestDelete = { pendingDeleteScanId = record.id },
+                        )
                     }
                 }
             }
@@ -107,19 +125,64 @@ fun CompareScreen(
                 if (state.barcodeMemory.isEmpty()) {
                     item {
                         EmptyVaultCard(
+                            icon = Icons.Outlined.QrCode2,
                             title = "Local Barcode Memory Empty",
                             subtitle = "Save barcodes offline to recognize store-brand items next trip.",
                         )
                     }
                 } else {
                     items(state.barcodeMemory, key = { it.barcode }) { item ->
-                        BarcodeMemoryCard(item) { viewModel.dispatch(CompareAction.DeleteBarcode(item.barcode)) }
+                        BarcodeMemoryCard(item) { pendingDeleteBarcodeId = item.barcode }
                     }
                 }
             }
         }
 
         item { Spacer(modifier = Modifier.padding(bottom = 16.dp)) }
+    }
+
+    CompareDialogsHost(
+        state = state,
+        pendingDeleteScanId = pendingDeleteScanId,
+        pendingDeleteBarcodeId = pendingDeleteBarcodeId,
+        onAction = viewModel::dispatch,
+        onDismissScan = { pendingDeleteScanId = null },
+        onDismissBarcode = { pendingDeleteBarcodeId = null },
+    )
+}
+
+@Composable
+private fun CompareDialogsHost(
+    state: CompareUiState,
+    pendingDeleteScanId: Long?,
+    pendingDeleteBarcodeId: String?,
+    onAction: (CompareAction) -> Unit,
+    onDismissScan: () -> Unit,
+    onDismissBarcode: () -> Unit,
+) {
+    val scanToDelete = state.savedScans.firstOrNull { it.id == pendingDeleteScanId }
+    if (scanToDelete != null) {
+        ConfirmDeleteDialog(
+            title = "Delete Saved Scan?",
+            body = "Remove \"${scanToDelete.productName}\" from your offline scan history?",
+            onConfirm = {
+                onDismissScan()
+                onAction(CompareAction.DeleteScan(scanToDelete.id))
+            },
+            onDismiss = onDismissScan,
+        )
+    }
+    val barcodeToDelete = state.barcodeMemory.firstOrNull { it.barcode == pendingDeleteBarcodeId }
+    if (barcodeToDelete != null) {
+        ConfirmDeleteDialog(
+            title = "Remove Saved Barcode?",
+            body = "Forget local barcode ${barcodeToDelete.barcode} (${barcodeToDelete.productName})?",
+            onConfirm = {
+                onDismissBarcode()
+                onAction(CompareAction.DeleteBarcode(barcodeToDelete.barcode))
+            },
+            onDismiss = onDismissBarcode,
+        )
     }
 }
 
@@ -164,6 +227,7 @@ private fun CompareHeaderSection(
 private fun ShelfComparisonContent(
     state: CompareUiState,
     onAction: (CompareAction) -> Unit,
+    onExploreProPlans: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (state.tier != AppTier.PRO) {
@@ -173,7 +237,7 @@ private fun ShelfComparisonContent(
                 "Pin two products in the grocery aisle to diff hidden allergens, May Contain " +
                     "notices, and nutrition macro deltas side by side.",
                 isBillingLive = state.isBillingLive,
-                onUnlockPreview = { onAction(CompareAction.UnlockProPreview) },
+                onUnlockPreview = onExploreProPlans,
             )
             return
         }
@@ -196,6 +260,7 @@ private fun ShelfComparisonContent(
         val comp = state.comparison
         if (comp == null) {
             EmptyVaultCard(
+                icon = Icons.AutoMirrored.Outlined.CompareArrows,
                 title = "Pin Two Products to Compare",
                 subtitle = "Use \"Pin A\" and \"Pin B\" from the Scan screen, or tap Load Sample A/B Pair above.",
             )
@@ -205,6 +270,7 @@ private fun ShelfComparisonContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ComparisonResultCard(comp: ShelfComparisonResult) {
     Surface(
@@ -227,22 +293,17 @@ private fun ComparisonResultCard(comp: ShelfComparisonResult) {
                 HorizontalDivider()
                 Text("Nutrition Macro Deltas", style = MaterialTheme.typography.titleSmall)
                 for (delta in comp.macroDeltas) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
+                        Text(delta.label, style = MaterialTheme.typography.bodySmall)
                         Text(
-                            delta.label,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Text(
-                            "${delta.leftDisplay} → ${delta.rightDisplay}",
+                            text = "${delta.leftDisplay} → ${delta.rightDisplay} (${delta.deltaLabel})",
                             style = MonoCodeStyle,
-                            modifier = Modifier.weight(1.3f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Text(delta.deltaLabel, style = MonoCodeStyle)
                     }
                 }
             }
@@ -268,7 +329,12 @@ private fun SlotHeaderBox(
     ) {
         Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Slot $slot", style = MonoCodeStyle, color = MaterialTheme.colorScheme.primary)
-            Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 2)
+            Text(
+                text = name,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
             Text(
                 text = "▲$avoidCount  ◆$checkCount",
                 style = MonoCodeStyle,
@@ -296,7 +362,7 @@ private fun TriggerListSection(
 @Composable
 private fun PantryAuditExportBar(
     state: CompareUiState,
-    onAction: (CompareAction) -> Unit,
+    onExploreProPlans: () -> Unit,
     onExportMarkdown: () -> Unit,
     onExportCsv: () -> Unit,
     onExportPdf: () -> Unit,
@@ -307,7 +373,7 @@ private fun PantryAuditExportBar(
             featureDescription =
             "Export selected pantry items offline to Markdown, CSV spreadsheets, or printable PDF reports.",
             isBillingLive = state.isBillingLive,
-            onUnlockPreview = { onAction(CompareAction.UnlockProPreview) },
+            onUnlockPreview = onExploreProPlans,
         )
         return
     }
@@ -364,6 +430,7 @@ private fun PantryAuditExportBar(
 private fun SavedScanCard(
     record: SavedScanRecord,
     onAction: (CompareAction) -> Unit,
+    onRequestDelete: () -> Unit,
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -417,11 +484,16 @@ private fun SavedScanCard(
                         selected = record.isInPantryAudit,
                         onClick = { onAction(CompareAction.TogglePantryAudit(record.id, !record.isInPantryAudit)) },
                         label = { Text("Audit") },
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        modifier =
+                        Modifier
+                            .heightIn(min = 48.dp)
+                            .semantics {
+                                contentDescription = "Include ${record.productName} in Pantry Audit"
+                            },
                     )
                 }
                 IconButton(
-                    onClick = { onAction(CompareAction.DeleteScan(record.id)) },
+                    onClick = onRequestDelete,
                     modifier = Modifier.size(48.dp),
                 ) {
                     Icon(
@@ -470,6 +542,7 @@ private fun BarcodeMemoryCard(
 
 @Composable
 private fun EmptyVaultCard(
+    icon: ImageVector,
     title: String,
     subtitle: String,
 ) {
@@ -479,13 +552,57 @@ private fun EmptyVaultCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp),
             )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun ConfirmDeleteDialog(
+    title: String,
+    body: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(body, style = MaterialTheme.typography.bodyMedium) },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text("Delete")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Cancel")
+            }
+        },
+    )
 }

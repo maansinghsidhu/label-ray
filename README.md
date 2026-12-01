@@ -20,6 +20,12 @@ LabelRay pairs a **Botanical Apothecary & High-Legibility Grocery HUD** aestheti
 | :--- | :--- | :--- |
 | Unbleached parchment canvas (`#FAF8F3`) and apothecary linen (`#F3EFE4`) with deep pine ink (`#111A16`) for crisp daytime label reading. | Rich slate-forest canvas (`#0F1714`) and moss-slate specimen cards (`#1A2822`) with luminous Signal Emerald (`#34D399`) and Amber Ochre (`#FBBF24`) AR boxes. | Shape + hue bounding boxes (`▲ AVOID`, `◆ CHECK`, `● SAFE`, `⚠ MAY CONTAIN`), tabular `JetBrains Mono` (`tnum`) E-number/macro readouts, and an instant interactive bench when camera access is unavailable. |
 
+## Screenshots
+
+| Live AR HUD (Light) | Dark Forest INCI Scan | Shelf A/B Comparison | Family & E-Number Explainer |
+| :---: | :---: | :---: | :---: |
+| ![Live HUD Light](fastlane/metadata/android/en-US/images/phoneScreenshots/1_live_hud_light.png) | ![Dark Forest INCI](fastlane/metadata/android/en-US/images/phoneScreenshots/2_dark_forest_inci.png) | ![Shelf A/B Compare](fastlane/metadata/android/en-US/images/phoneScreenshots/3_shelf_ab_compare.png) | ![Family Explainer](fastlane/metadata/android/en-US/images/phoneScreenshots/4_family_e_number_explainer.png) |
+
 ### Native Android Superpowers
 - **Quick Settings Tile (`QuickLabelCheckTileService`)**: Launch straight into live offline AR label scanning from anywhere on Android.
 - **Static App Shortcuts (`shortcuts.xml`)**: Jump directly to *Scan Food*, *Scan Cosmetic INCI*, or *Switch Profile*.
@@ -35,13 +41,13 @@ LabelRay pairs a **Botanical Apothecary & High-Legibility Grocery HUD** aestheti
 | **Offline Execution** | **100% on-device** OCR, barcode decoding, and **4,550+ searchable terms (703 canonical entries)** FTS5 glossary lookup |
 | **Ads & Trackers** | **Zero ads, zero ad SDKs, zero analytics, zero telemetry** |
 | **Account & Login Wall** | **Zero mandatory sign-up** — opens directly into the live scanner & photo bench |
-| **Data Ownership** | Scan history, custom avoid lists, family profiles, and barcode memory stay strictly in local Room / DataStore in `foss` (and default local in `play`, with opt-in Google Auth + Firestore family profile sync in Settings) |
+| **Data Ownership & Cloud Auth** | Scan history and local profiles stay private. Optional Google Sign-In + Email/Password authentication (`label-ray-6znuw` tenant + `label-ray` named Firestore database) enables cloud family profile sync with Log Out confirmation, two-step Delete Account, local JSON backup/restore, and in-app Privacy Policy & Terms of Service. |
 
 ---
 
 ## Free vs. Pro Features
 
-LabelRay ships with a zero-billing two-tier architecture (`AppTier.FREE` / `AppTier.PRO` via `EntitlementRepository`, with `BuildConfig.BILLING_ENABLED = false`). Switch between **Free** and **Pro Preview** anytime in **Settings** to test every workflow locally.
+LabelRay features flexible Free and Pro plans (Monthly, Yearly, Lifetime) with zero ads. Manage plans via the dedicated **Subscription & Plan Management** screen, or test both tiers anytime using the discreet collapsible **Developer / Preview** section at the bottom of Settings.
 
 | Capability | Free | Pro (100% On-Device) |
 | :--- | :---: | :---: |

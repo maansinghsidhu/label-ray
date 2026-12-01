@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -37,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -55,6 +57,7 @@ fun ScanScreen(
     viewModel: ScanViewModel,
     widthSizeClass: WindowWidthSizeClass,
     onNavigateToProfiles: () -> Unit,
+    onExploreProPlans: () -> Unit = { viewModel.dispatch(ScanAction.UnlockProPreview) },
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -131,6 +134,7 @@ fun ScanScreen(
         onDismissPaste = { showPasteDialog = false },
         onDismissSave = { showSaveDialog = false },
         onDismissBarcode = { showBarcodeDialog = false },
+        onExploreProPlans = onExploreProPlans,
         viewModel = viewModel,
     )
 }
@@ -164,8 +168,9 @@ private fun CompactScanLayout(
     viewModel: ScanViewModel,
     callbacks: ScanLayoutCallbacks,
 ) {
-    BoxWithConstraints(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-        val useScrollFallback = maxHeight < 560.dp
+    BoxWithConstraints(modifier = Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
+        val fontScale = LocalDensity.current.fontScale
+        val useScrollFallback = maxHeight < 580.dp || (fontScale >= 1.3f && maxHeight < 760.dp)
         val scrollModifier = if (useScrollFallback) Modifier.verticalScroll(rememberScrollState()) else Modifier
         Column(
             modifier = Modifier.fillMaxSize().then(scrollModifier).padding(horizontal = 12.dp, vertical = 8.dp),
@@ -205,7 +210,7 @@ private fun ExpandedScanLayout(
     callbacks: ScanLayoutCallbacks,
 ) {
     Row(
-        modifier = Modifier.fillMaxSize().statusBarsPadding().padding(12.dp),
+        modifier = Modifier.fillMaxSize().statusBarsPadding().imePadding().padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(modifier = Modifier.weight(1.2f).fillMaxHeight()) {
@@ -317,6 +322,7 @@ private fun ScanDialogsAndSheets(
     onDismissPaste: () -> Unit,
     onDismissSave: () -> Unit,
     onDismissBarcode: () -> Unit,
+    onExploreProPlans: () -> Unit,
     viewModel: ScanViewModel,
 ) {
     state.selectedHighlight?.let { highlight ->
@@ -324,7 +330,10 @@ private fun ScanDialogsAndSheets(
             highlight = highlight,
             tier = state.tier,
             isBillingLive = state.isBillingLive,
-            onUnlockProPreview = { viewModel.dispatch(ScanAction.UnlockProPreview) },
+            onUnlockProPreview = {
+                viewModel.dispatch(ScanAction.SelectHighlight(null))
+                onExploreProPlans()
+            },
             onDismiss = { viewModel.dispatch(ScanAction.SelectHighlight(null)) },
         )
     }
@@ -334,7 +343,10 @@ private fun ScanDialogsAndSheets(
                 analysis = current,
                 tier = state.tier,
                 isBillingLive = state.isBillingLive,
-                onUnlockProPreview = { viewModel.dispatch(ScanAction.UnlockProPreview) },
+                onUnlockProPreview = {
+                    viewModel.dispatch(ScanAction.SetShowStructuredSheet(false))
+                    onExploreProPlans()
+                },
                 onSelectHighlight = {
                     viewModel.dispatch(ScanAction.SetShowStructuredSheet(false))
                     viewModel.dispatch(ScanAction.SelectHighlight(it))

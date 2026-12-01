@@ -11,7 +11,17 @@ plugins {
     alias(libs.plugins.spotless)
 }
 
-if (file("src/play/google-services.json").exists()) {
+val requestedTasks = gradle.startParameter.taskNames
+val wantsPlayPlugins =
+    requestedTasks.isEmpty() ||
+        requestedTasks.any {
+            it.contains("Play", ignoreCase = true) ||
+                it.equals("check", ignoreCase = true) ||
+                it.endsWith(":check", ignoreCase = true) ||
+                it.equals("assemble", ignoreCase = true) ||
+                it.equals("lint", ignoreCase = true)
+        }
+if (file("src/play/google-services.json").exists() && wantsPlayPlugins) {
     apply(plugin = "com.google.gms.google-services")
 }
 
@@ -28,8 +38,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "BILLING_ENABLED", "false")
-        val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
     }
 
     // Reproducible F-Droid builds: omit encrypted Google dependency block
@@ -49,10 +57,12 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
+            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: ""}\"",
+                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: "label-ray-6znuw"}\"",
             )
             buildConfigField(
                 "String",
@@ -109,7 +119,20 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all { testTask ->
+                val testTmpDir =
+                    layout.buildDirectory
+                        .dir("tmp/test-tmp")
+                        .get()
+                        .asFile
+                testTask.doFirst { testTmpDir.mkdirs() }
+                testTask.systemProperty("java.io.tmpdir", testTmpDir.absolutePath)
+            }
         }
+    }
+
+    sourceSets {
+        getByName("debug").assets.srcDirs(files("$projectDir/schemas"))
     }
 
     lint {

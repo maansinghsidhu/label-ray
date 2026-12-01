@@ -4,10 +4,18 @@ import android.content.Context
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import kotlinx.coroutines.flow.StateFlow
 
+enum class AuthProvider(val label: String) {
+    NONE("Offline"),
+    LOCAL_VAULT("On-Device Vault"),
+    LOCAL_PREVIEW("Offline Preview"),
+    GOOGLE("Google"),
+    EMAIL("Email & Password"),
+}
+
 enum class AuthProviderMode(val badgeLabel: String) {
-    FOSS_LOCAL_ONLY("100% FOSS Local Vault"),
-    PLAY_CREDENTIAL_MANAGER_LIVE("Google + Firebase Auth (Live)"),
-    PLAY_LOCAL_PREVIEW("Google + Firebase Auth (Preview)"),
+    FOSS_LOCAL_ONLY("On-Device Vault"),
+    PLAY_CREDENTIAL_MANAGER_LIVE("Cloud Sync"),
+    PLAY_LOCAL_PREVIEW("Offline Preview"),
 }
 
 data class AccountProfile(
@@ -16,8 +24,10 @@ data class AccountProfile(
     val email: String?,
     val avatarInitials: String,
     val photoUrl: String? = null,
+    val provider: AuthProvider = AuthProvider.LOCAL_VAULT,
     val isPreviewAccount: Boolean = false,
     val lastSyncedEpochMs: Long? = null,
+    val lastSyncedProfileCount: Int? = null,
 )
 
 sealed interface AuthResult {
@@ -28,12 +38,33 @@ sealed interface AuthResult {
     data class Error(val message: String) : AuthResult
 }
 
+sealed interface DeleteAccountResult {
+    data object Success : DeleteAccountResult
+
+    data class RequiresRecentLogin(
+        val isGoogleProvider: Boolean,
+        val email: String?,
+        val message: String,
+    ) : DeleteAccountResult
+
+    data class Failure(val message: String) : DeleteAccountResult
+}
+
+sealed interface ReauthMethod {
+    data class Google(val activityContext: Context) : ReauthMethod
+
+    data class Password(val password: String) : ReauthMethod
+}
+
 data class AccountAuthState(
     val currentUser: AccountProfile? = null,
     val isSigningIn: Boolean = false,
     val isSyncing: Boolean = false,
+    val isDeletingAccount: Boolean = false,
     val providerMode: AuthProviderMode,
     val supportsGoogleSignIn: Boolean,
+    val supportsEmailAuth: Boolean = false,
+    val isLiveCloudConfigured: Boolean = false,
     val statusMessage: String? = null,
 )
 
@@ -53,14 +84,31 @@ interface AccountAuthRepository {
         previewEmail: String = "alex.rivera@gmail.com",
     ): AuthResult
 
+    suspend fun signInWithEmail(
+        email: String,
+        password: String,
+    ): AuthResult
+
+    suspend fun createAccountWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): AuthResult
+
+    suspend fun sendPasswordReset(email: String): Result<Unit>
+
     suspend fun signInLocalProfile(
         displayName: String,
         email: String? = null,
     ): AuthResult
 
+    suspend fun reauthenticate(method: ReauthMethod): Result<Unit>
+
     suspend fun syncProfiles(profiles: List<FamilyMemberProfile>): Result<Int>
 
     suspend fun signOut()
+
+    suspend fun deleteAccount(): DeleteAccountResult
 
     fun clearStatusMessage()
 }

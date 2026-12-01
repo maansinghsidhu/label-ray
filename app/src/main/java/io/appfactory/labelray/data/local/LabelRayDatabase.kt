@@ -100,7 +100,7 @@ abstract class LabelRayDatabase : RoomDatabase() {
                 .trim()
                 .split(Regex("""\s+"""))
                 .filter { it.isNotEmpty() }
-        if (tokens.isEmpty()) return emptyList()
+        if (tokens.isEmpty()) return null
         val matchExpr = tokens.joinToString(" ") { "$it*" }
         val predicate = categorySqlPredicate(categoryFilter)
         val sql =
@@ -146,6 +146,14 @@ abstract class LabelRayDatabase : RoomDatabase() {
         else -> null
     }
 
+    @Volatile
+    internal var isClosedManually: Boolean = false
+
+    override fun close() {
+        isClosedManually = true
+        super.close()
+    }
+
     companion object {
         @Volatile
         private var instance: LabelRayDatabase? = null
@@ -156,15 +164,17 @@ abstract class LabelRayDatabase : RoomDatabase() {
         fun getInstance(context: Context): LabelRayDatabase {
             val appCtx = context.applicationContext
             val existing = instance
-            if (existing != null && contextRef?.get() === appCtx && existing.isOpen) {
+            if (existing != null && contextRef?.get() === appCtx && !existing.isClosedManually) {
                 return existing
             }
             return synchronized(this) {
                 val cur = instance
-                if (cur != null && contextRef?.get() === appCtx && cur.isOpen) {
+                if (cur != null && contextRef?.get() === appCtx && !cur.isClosedManually) {
                     cur
                 } else {
-                    runCatching { cur?.close() }
+                    if (cur != null && !cur.isClosedManually) {
+                        runCatching { cur.close() }
+                    }
                     buildDatabase(appCtx).also {
                         instance = it
                         contextRef = WeakReference(appCtx)

@@ -24,7 +24,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +55,7 @@ fun SeverityBadge(
     severity: IngredientSeverity,
     modifier: Modifier = Modifier,
     isCrossContact: Boolean = false,
+    clearSemantics: Boolean = false,
 ) {
     val semantic = LabelRayTheme.semantic
     val style =
@@ -86,8 +86,14 @@ fun SeverityBadge(
                 )
         }
 
+    val semanticsModifier =
+        if (clearSemantics) {
+            Modifier.clearAndSetSemantics {}
+        } else {
+            Modifier.semantics(mergeDescendants = true) { contentDescription = style.spokenLabel }
+        }
     Surface(
-        modifier = modifier.semantics(mergeDescendants = true) { contentDescription = style.spokenLabel },
+        modifier = modifier.then(semanticsModifier),
         color = style.bg,
         contentColor = style.fg,
         shape = RoundedCornerShape(999.dp),
@@ -194,9 +200,10 @@ fun VerdictSummaryBanner(
 fun ProPreviewCalloutCard(
     featureTitle: String,
     featureDescription: String,
-    isBillingLive: Boolean,
+    @Suppress("UNUSED_PARAMETER") isBillingLive: Boolean = false,
     onUnlockPreview: () -> Unit,
     modifier: Modifier = Modifier,
+    ctaLabel: String = "Explore LabelRay Pro",
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -227,25 +234,16 @@ fun ProPreviewCalloutCard(
                 text = featureDescription,
                 style = MaterialTheme.typography.bodySmall,
             )
-            if (!isBillingLive) {
-                Button(
-                    onClick = onUnlockPreview,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.tertiary,
-                        contentColor = MaterialTheme.colorScheme.onTertiary,
-                    ),
-                ) {
-                    Text("Preview Pro (Free Until Play Launch)")
-                }
-            } else {
-                OutlinedButton(
-                    onClick = onUnlockPreview,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text("Unlock Pro Features")
-                }
+            Button(
+                onClick = onUnlockPreview,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary,
+                ),
+            ) {
+                Text(ctaLabel)
             }
         }
     }

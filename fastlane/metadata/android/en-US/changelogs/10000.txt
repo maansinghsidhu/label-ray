@@ -1,7 +1,6 @@
-LabelRay v1.0.0 — Initial Release
-
-• Live offline AR Red/Amber/Green ingredient & INCI highlighter with accessible shape badges
-• 4,550+ searchable terms (703 E100–E1521, allergen & INCI entries) in Room FTS5 glossary
-• Presets for Vegan, Halal-Check, Gluten, Nut, Dairy, Soy, Sesame, Seed-Oil & INCI care
-• Local barcode memory, Quick Settings Tile, App Shortcuts & Share Target
-• Pro tools: structured parser, family sweep, E-number explainer, Shelf A/B & MD/CSV/PDF share
+Initial release of LabelRay!
+- Offline AR food and cosmetic INCI scanner with live HUD and shelf comparison mode.
+- Allergen warnings, E-number lookup, and family dietary profiles.
+- Export scan history to Markdown, CSV, or PDF.
+- Optional Google/Email profile sync, one-tap Log Out, and in-app Delete Account.
+- Subscription & Plan Management for Free vs. Pro tiers with developer preview switcher.

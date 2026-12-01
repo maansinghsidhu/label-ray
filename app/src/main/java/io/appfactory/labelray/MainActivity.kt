@@ -1,15 +1,22 @@
 package io.appfactory.labelray
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.ui.LabelRayApp
+import io.appfactory.labelray.ui.theme.ThemePreference
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
@@ -29,6 +36,25 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val windowSize = calculateWindowSizeClass(this)
+            val settings by appContainer.preferencesRepository.settings.collectAsStateWithLifecycle(UserSettings())
+            val isSystemDark =
+                (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                    Configuration.UI_MODE_NIGHT_YES
+            val darkTheme =
+                when (settings.themePreference) {
+                    ThemePreference.SYSTEM -> isSystemDark
+                    ThemePreference.LIGHT -> false
+                    ThemePreference.DARK -> true
+                }
+            LaunchedEffect(darkTheme) {
+                val barStyle =
+                    if (darkTheme) {
+                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                    }
+                enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+            }
             LabelRayApp(
                 container = appContainer,
                 widthSizeClass = windowSize.widthSizeClass,

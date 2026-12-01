@@ -2,31 +2,49 @@ package io.appfactory.labelray
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.ui.LabelRayApp
 import kotlinx.coroutines.runBlocking
-import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class LabelRayFlowsUiTest {
-    @get:Rule
-    val composeRule = createComposeRule()
-
+    private val composeRule = createComposeRule()
     private lateinit var container: AppContainer
+
+    private val cleanupRule =
+        object : ExternalResource() {
+            override fun after() {
+                if (::container.isInitialized) {
+                    container.database.close()
+                    container.visionEngine.close()
+                }
+            }
+        }
+
+    @get:Rule
+    val ruleChain: RuleChain = RuleChain.outerRule(cleanupRule).around(composeRule)
 
     @Before
     fun setUp() {
@@ -38,12 +56,6 @@ class LabelRayFlowsUiTest {
             container.accountAuthRepository.signOut()
             container.accountAuthRepository.clearStatusMessage()
         }
-    }
-
-    @After
-    fun tearDown() {
-        container.database.close()
-        container.visionEngine.close()
     }
 
     @Test
@@ -64,7 +76,7 @@ class LabelRayFlowsUiTest {
 
         composeRule.onNodeWithText("Settings").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Settings & Tier Preview").assertIsDisplayed()
+        composeRule.onNode(hasText("Settings") and isHeading()).assertIsDisplayed()
 
         composeRule.onNodeWithText("Scan").performClick()
         composeRule.waitForIdle()
@@ -72,7 +84,7 @@ class LabelRayFlowsUiTest {
     }
 
     @Test
-    fun compare_unlocksProPreviewAndLoadsSamplePair() {
+    fun compare_unlocksProViaSubscriptionScreenAndLoadsSamplePair() {
         composeRule.setContent {
             LabelRayApp(container = container)
         }
@@ -80,9 +92,17 @@ class LabelRayFlowsUiTest {
 
         composeRule.onNodeWithText("Compare").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Preview Pro (Free Until Play Launch)").assertIsDisplayed()
+        composeRule.onNodeWithText("Explore LabelRay Pro").assertIsDisplayed().performClick()
 
-        composeRule.onNodeWithText("Preview Pro (Free Until Play Launch)").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Subscription & Plans").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Upgrade with Yearly ($14.99)").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            container.entitlementRepository.tier.value == AppTier.PRO
+        }
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("Load Sample A/B Pair").fetchSemanticsNodes().isNotEmpty()
         }
@@ -96,7 +116,7 @@ class LabelRayFlowsUiTest {
     }
 
     @Test
-    fun settings_tierSwitchTogglesFreeAndProPreview() {
+    fun settings_developerPreviewSwitchTogglesFreeAndPro() {
         composeRule.setContent {
             LabelRayApp(container = container)
         }
@@ -104,23 +124,32 @@ class LabelRayFlowsUiTest {
 
         composeRule.onNodeWithText("Settings").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Free Tier Active").assertIsDisplayed()
+        composeRule.onNodeWithText("Compare Plans & Upgrade").assertIsDisplayed()
 
-        composeRule.onAllNodes(isToggleable())[0].performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Pro Preview Active").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithText("Pro Preview Active").assertIsDisplayed()
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Developer / Preview"))
+        assertTrue(composeRule.onAllNodesWithText("Preview Mode (Free ↔ Pro)").fetchSemanticsNodes().isEmpty())
 
-        composeRule.onAllNodes(isToggleable())[0].performClick()
+        composeRule.onNodeWithText("Developer / Preview").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Free Tier Active").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Preview Mode (Free ↔ Pro)").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Free Tier Active").assertIsDisplayed()
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Preview Mode (Free ↔ Pro)"))
+        composeRule.waitForIdle()
+
+        val toggleNode = isToggleable() and hasText("Preview Mode (Free ↔ Pro)")
+        composeRule.onNode(toggleNode).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Source: PRO", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNode(toggleNode).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Source: FREE", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     @Test
-    fun settings_accountSignInSyncAndSignOutFlow() {
+    fun settings_accountSignInSyncAndLogOutDialogFlow() {
         composeRule.setContent {
             LabelRayApp(container = container)
         }
@@ -129,39 +158,36 @@ class LabelRayFlowsUiTest {
         composeRule.onNodeWithText("Settings").performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Optional Account & Profile Sync"))
-        composeRule.waitForIdle()
+        val isPlayFlavor =
+            composeRule.onAllNodesWithText("Sign In / Create Account").fetchSemanticsNodes().isNotEmpty()
+        val entryButtonLabel =
+            if (isPlayFlavor) "Sign In / Create Account" else "Create Local Vault Profile"
+        composeRule.onNodeWithText(entryButtonLabel).performClick()
 
-        val isPlayPreview =
-            composeRule.onAllNodesWithText("Sign in with Google (Preview)").fetchSemanticsNodes().isNotEmpty()
-        if (isPlayPreview) {
-            composeRule.onNodeWithText("Sign in with Google (Preview)").performClick()
-            composeRule.waitForIdle()
-            composeRule.onNodeWithText("Google Sign-In Preview").assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Account & Profile Sync").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (isPlayFlavor) {
             composeRule.onNodeWithText("Continue with Google").performClick()
         } else {
-            composeRule.onNodeWithText("Create Local Vault Profile").performClick()
-            composeRule.waitForIdle()
-            composeRule.onNodeWithText("Local Vault Profile").assertIsDisplayed()
-            composeRule.onNodeWithText("Save Profile").performClick()
+            composeRule.onNodeWithText("Save Local Vault Profile").performScrollTo().performClick()
         }
 
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Sign Out").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Log Out").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Sign Out"))
-        composeRule.onNodeWithText("Sync Profiles").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Sync Now").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Sign Out"))
-        composeRule.onNodeWithText("Sign Out").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Log Out").assertIsDisplayed().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Log Out of Account?").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNode(hasText("Log Out") and hasAnyAncestor(isDialog())).performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Sign Out").fetchSemanticsNodes().isEmpty()
+            composeRule.onAllNodesWithText("Log Out").fetchSemanticsNodes().isEmpty()
         }
-        val expectedSignedOutLabel =
-            if (isPlayPreview) "Sign in with Google (Preview)" else "Create Local Vault Profile"
-        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(expectedSignedOutLabel))
-        composeRule.onNodeWithText(expectedSignedOutLabel).assertIsDisplayed()
+        composeRule.onNodeWithText(entryButtonLabel).assertIsDisplayed()
     }
 }

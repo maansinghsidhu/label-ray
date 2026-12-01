@@ -1,32 +1,9 @@
 package io.appfactory.labelray.platform
 
-import android.app.Activity
 import android.content.Context
-import android.os.Build
-import androidx.credentials.ClearCredentialStateRequest
-import androidx.credentials.CredentialManager
-import androidx.credentials.CustomCredential
-import androidx.credentials.GetCredentialRequest
-import androidx.credentials.exceptions.GetCredentialCancellationException
-import androidx.credentials.exceptions.GetCredentialException
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
-import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
-import com.google.android.gms.tasks.Task
-import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
-import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseException
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.firestore.FirebaseFirestore
-import io.appfactory.labelray.BuildConfig
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,76 +11,56 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import java.io.IOException
-import java.security.MessageDigest
-import java.util.UUID
-import java.util.concurrent.atomic.AtomicLong
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-
-private val Context.playAccountStore by preferencesDataStore(
-    name = "play_google_account",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-)
 
 /**
  * Google Play flavor account repository combining Android Credential Manager + Google Identity
- * + Firebase Auth & Firestore profile sync.
- *
- * Resolves the Google OAuth Web Client ID from [BuildConfig.GOOGLE_WEB_CLIENT_ID] or
- * Firebase's generated `default_web_client_id` string resource (`src/play/google-services.json`).
- * Falls back cleanly to [AuthProviderMode.PLAY_LOCAL_PREVIEW] when running under Robolectric,
- * without an Activity host, or when OAuth/Firebase configuration is absent.
+ * + tenant-isolated Firebase Auth (`label-ray-6znuw`) + named Firestore (`label-ray`).
  */
 class PlayGoogleAccountAuthRepository(
-    private val context: Context,
+    context: Context,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) : AccountAuthRepository {
-    private val userIdKey = stringPreferencesKey("user_id")
-    private val nameKey = stringPreferencesKey("display_name")
-    private val emailKey = stringPreferencesKey("email")
-    private val photoKey = stringPreferencesKey("photo_url")
-    private val previewKey = booleanPreferencesKey("is_preview")
-    private val syncedAtKey = longPreferencesKey("synced_at")
-
-    private val isRobolectric: Boolean = Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
-    private val initConfigDeferred = CompletableDeferred<Pair<String, Boolean>>()
-    private val storeMutex = Mutex()
-    private val writeVersion = AtomicLong(0L)
+    private val appContext = context.applicationContext ?: context
+    private val store = PlayAccountStoreHelper(appContext)
+    private val initConfigDeferred = CompletableDeferred<PlayCloudRuntimeConfig>()
 
     private val _state =
         MutableStateFlow(
             AccountAuthState(
                 providerMode = AuthProviderMode.PLAY_LOCAL_PREVIEW,
                 supportsGoogleSignIn = true,
+                supportsEmailAuth = true,
+                isLiveCloudConfigured = false,
             ),
         )
     override val state: StateFlow<AccountAuthState> = _state.asStateFlow()
 
     init {
         scope.launch(Dispatchers.IO) {
-            val webClientId = resolveWebClientId(context)
-            val hasLive =
-                !isRobolectric &&
-                    webClientId.isNotBlank() &&
-                    ensureFirebaseInitialized(context)
-            initConfigDeferred.complete(webClientId to hasLive)
+            val webClientId = PlayFirebaseEnv.resolveWebClientId(appContext)
+            val hasLiveFirebase = PlayFirebaseEnv.isLiveFirebaseReady(appContext)
+            val config =
+                PlayCloudRuntimeConfig(
+                    webClientId = webClientId,
+                    hasLiveFirebase = hasLiveFirebase,
+                    hasLiveGoogle = hasLiveFirebase && webClientId.isNotBlank(),
+                )
+            initConfigDeferred.complete(config)
             _state.value =
                 _state.value.copy(
                     providerMode =
-                    if (hasLive) {
+                    if (hasLiveFirebase) {
                         AuthProviderMode.PLAY_CREDENTIAL_MANAGER_LIVE
                     } else {
                         AuthProviderMode.PLAY_LOCAL_PREVIEW
                     },
+                    isLiveCloudConfigured = hasLiveFirebase,
                 )
-            restoreSession()
+            val restored = store.restoreProfile(hasLiveFirebase)
+            if (restored != null && store.writeVersion.get() == restored.first) {
+                _state.value = _state.value.copy(currentUser = restored.second)
+            }
         }
     }
 
@@ -114,14 +71,21 @@ class PlayGoogleAccountAuthRepository(
     ): AuthResult {
         _state.value = _state.value.copy(isSigningIn = true, statusMessage = null)
         return try {
-            val (webClientId, hasLiveFirebaseAndClient) = initConfigDeferred.await()
-            val canUseLive =
-                hasLiveFirebaseAndClient &&
-                    activityContext is Activity
-            if (!canUseLive) {
-                signInLocalPreview(previewName, previewEmail)
+            val config = initConfigDeferred.await()
+            val activity = PlayFirebaseEnv.unwrapActivity(activityContext)
+            if (!config.hasLiveGoogle || activity == null) {
+                val profile = activateLocalPreviewProfile(previewName, previewEmail, AuthProvider.GOOGLE, store)
+                _state.value =
+                    _state.value.copy(
+                        currentUser = profile,
+                        isSigningIn = false,
+                        statusMessage = LOCAL_PREVIEW_SIGNIN_MSG,
+                    )
+                AuthResult.Success(profile)
             } else {
-                signInLiveCredentialManager(activityContext, webClientId)
+                signInGoogleLive(activity, config.webClientId, store) { transform ->
+                    _state.value = _state.value.transform()
+                }
             }
         } finally {
             if (_state.value.isSigningIn) {
@@ -130,29 +94,128 @@ class PlayGoogleAccountAuthRepository(
         }
     }
 
+    override suspend fun signInWithEmail(
+        email: String,
+        password: String,
+    ): AuthResult = executeEmailAuth(
+        request = PlayEmailAuthRequest(email.trim(), password, isCreate = false, cleanName = ""),
+        deps =
+        EmailAuthDeps(
+            initConfigDeferred = initConfigDeferred,
+            store = store,
+            updateState = { transform -> _state.value = _state.value.transform() },
+            isCurrentlySigningIn = { _state.value.isSigningIn },
+        ),
+    )
+
+    override suspend fun createAccountWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): AuthResult = executeEmailAuth(
+        request =
+        PlayEmailAuthRequest(
+            email = email.trim(),
+            password = password,
+            isCreate = true,
+            cleanName = displayName.trim().take(64),
+        ),
+        deps =
+        EmailAuthDeps(
+            initConfigDeferred = initConfigDeferred,
+            store = store,
+            updateState = { transform -> _state.value = _state.value.transform() },
+            isCurrentlySigningIn = { _state.value.isSigningIn },
+        ),
+    )
+
+    override suspend fun sendPasswordReset(email: String): Result<Unit> {
+        val cleanEmail = email.trim()
+        if (!PlayFirebaseEnv.EMAIL_PATTERN.matches(cleanEmail)) {
+            val msg = "Please enter a valid email address."
+            _state.value = _state.value.copy(statusMessage = msg)
+            return Result.failure(IllegalArgumentException(msg))
+        }
+        return try {
+            val config = initConfigDeferred.await()
+            if (!config.hasLiveFirebase) {
+                _state.value = _state.value.copy(statusMessage = RESET_REQUIRES_CLOUD_MSG)
+                Result.success(Unit)
+            } else {
+                PlayFirebaseEnv.tenantAuth().sendPasswordResetEmail(cleanEmail).awaitTask()
+                _state.value = _state.value.copy(statusMessage = "Password reset link sent to $cleanEmail.")
+                Result.success(Unit)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: FirebaseException) {
+            val friendly = PlayAuthErrorMapper.map(e)
+            _state.value = _state.value.copy(statusMessage = friendly)
+            Result.failure(IllegalStateException(friendly, e))
+        } catch (e: IllegalStateException) {
+            val friendly = PlayAuthErrorMapper.map(e)
+            _state.value = _state.value.copy(statusMessage = friendly)
+            Result.failure(IllegalStateException(friendly, e))
+        }
+    }
+
     override suspend fun signInLocalProfile(
         displayName: String,
         email: String?,
-    ): AuthResult = signInLocalPreview(
-        previewName = displayName,
-        previewEmail = email ?: "shopper.preview@gmail.com",
-    )
+    ): AuthResult {
+        val profile =
+            activateLocalPreviewProfile(
+                previewName = displayName,
+                previewEmail = email ?: "alex.rivera@gmail.com",
+                provider = AuthProvider.GOOGLE,
+                store = store,
+            )
+        _state.value =
+            _state.value.copy(
+                currentUser = profile,
+                isSigningIn = false,
+                statusMessage = LOCAL_PREVIEW_SIGNIN_MSG,
+            )
+        return AuthResult.Success(profile)
+    }
+
+    override suspend fun reauthenticate(method: ReauthMethod): Result<Unit> {
+        val config = initConfigDeferred.await()
+        return reauthenticatePlayAccount(method, config, store)
+    }
 
     override suspend fun syncProfiles(profiles: List<FamilyMemberProfile>): Result<Int> {
-        val current = _state.value.currentUser ?: return Result.failure(IllegalStateException("Not signed in"))
+        val current =
+            _state.value.currentUser
+                ?: return Result.failure(IllegalStateException("Sign in to sync your family profiles."))
         _state.value = _state.value.copy(isSyncing = true)
         val now = System.currentTimeMillis()
         return try {
-            val (_, hasLiveFirebaseAndClient) = initConfigDeferred.await()
-            if (hasLiveFirebaseAndClient && !current.isPreviewAccount) {
-                syncProfilesFirestore(current, profiles, now)
+            val config = initConfigDeferred.await()
+            if (config.hasLiveFirebase && !current.isPreviewAccount) {
+                val res = executeLiveProfileSync(current, profiles, now, store)
+                res.onSuccess { count ->
+                    _state.value =
+                        _state.value.copy(
+                            isSyncing = false,
+                            currentUser = current.copy(lastSyncedEpochMs = now, lastSyncedProfileCount = count),
+                            statusMessage = "Synced $count profile(s) to cloud.",
+                        )
+                }.onFailure { err ->
+                    _state.value =
+                        _state.value.copy(
+                            isSyncing = false,
+                            statusMessage = err.message ?: "Cloud sync couldn't complete right now.",
+                        )
+                }
+                res
             } else {
-                persistSyncedTimestamp(now)
+                store.persistSyncedMetadata(now, profiles.size)
                 _state.value =
                     _state.value.copy(
                         isSyncing = false,
-                        currentUser = current.copy(lastSyncedEpochMs = now),
-                        statusMessage = "Synced ${profiles.size} profile(s) in Google + Firebase Preview mode.",
+                        currentUser = current.copy(lastSyncedEpochMs = now, lastSyncedProfileCount = profiles.size),
+                        statusMessage = "Backed up ${profiles.size} profile(s) locally in preview mode.",
                     )
                 Result.success(profiles.size)
             }
@@ -163,93 +226,56 @@ class PlayGoogleAccountAuthRepository(
         }
     }
 
-    private fun tenantAuth(): FirebaseAuth = FirebaseAuth.getInstance().apply {
-        val configuredTenantId = BuildConfig.FIREBASE_TENANT_ID.trim()
-        if (configuredTenantId.isNotEmpty() && tenantId != configuredTenantId) {
-            setTenantId(configuredTenantId)
-        }
-    }
-
-    private fun tenantFirestore(): FirebaseFirestore {
-        val databaseId = BuildConfig.FIRESTORE_DATABASE_ID.trim()
-        return if (databaseId.isNotEmpty()) {
-            FirebaseFirestore.getInstance(FirebaseApp.getInstance(), databaseId)
-        } else {
-            FirebaseFirestore.getInstance()
-        }
-    }
-
-    private suspend fun syncProfilesFirestore(
-        current: AccountProfile,
-        profiles: List<FamilyMemberProfile>,
-        now: Long,
-    ): Result<Int> = try {
-        val firestore = tenantFirestore()
-        val batch = firestore.batch()
-        val col = firestore.collection("users").document(current.id).collection("profiles")
-        for (profile in profiles) {
-            val doc = col.document(profile.id.toString())
-            batch.set(
-                doc,
-                mapOf(
-                    "name" to profile.name,
-                    "presets" to profile.presets.map { it.id },
-                    "customAvoid" to profile.customAvoidTerms,
-                    "isActive" to profile.isActive,
-                    "updatedAt" to now,
-                ),
-            )
-        }
-        batch.commit().awaitTask()
-        persistSyncedTimestamp(now)
-        _state.value =
-            _state.value.copy(
-                isSyncing = false,
-                currentUser = current.copy(lastSyncedEpochMs = now),
-                statusMessage = "Synced ${profiles.size} profile(s) to Firebase Firestore.",
-            )
-        Result.success(profiles.size)
-    } catch (e: FirebaseException) {
-        _state.value =
-            _state.value.copy(
-                isSyncing = false,
-                statusMessage = "Firestore sync deferred offline: ${e.localizedMessage ?: "error"}",
-            )
-        Result.failure(e)
-    } catch (e: IllegalStateException) {
-        _state.value =
-            _state.value.copy(
-                isSyncing = false,
-                statusMessage = "Firestore sync unavailable: ${e.localizedMessage ?: "error"}",
-            )
-        Result.failure(e)
-    }
-
     override suspend fun signOut() {
-        val targetVersion = writeVersion.incrementAndGet()
-        runCatching {
-            if (!isRobolectric && FirebaseApp.getApps(context).isNotEmpty()) {
-                tenantAuth().signOut()
-            }
-        }
-        runCatching {
-            if (!isRobolectric) {
-                CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
-            }
-        }
-        withContext(Dispatchers.IO) {
-            storeMutex.withLock {
-                context.playAccountStore.edit { it.clear() }
-            }
-        }
-        if (writeVersion.get() == targetVersion) {
+        val targetVersion = store.writeVersion.incrementAndGet()
+        clearRemoteGoogleAndFirebaseSessions(appContext)
+        store.clearAll()
+        if (store.writeVersion.get() == targetVersion) {
             _state.value =
                 _state.value.copy(
                     currentUser = null,
                     isSigningIn = false,
                     isSyncing = false,
-                    statusMessage = "Signed out of Google account.",
+                    isDeletingAccount = false,
+                    statusMessage = "Signed out. Your on-device scans and profiles remain safe.",
                 )
+        }
+    }
+
+    override suspend fun deleteAccount(): DeleteAccountResult {
+        _state.value = _state.value.copy(isDeletingAccount = true, statusMessage = null)
+        return try {
+            val config = initConfigDeferred.await()
+            if (!config.hasLiveFirebase || _state.value.currentUser?.isPreviewAccount == true) {
+                if (_state.value.currentUser == null) {
+                    DeleteAccountResult.Failure("No signed-in account found.")
+                } else {
+                    val targetVersion = store.writeVersion.incrementAndGet()
+                    store.clearAll()
+                    if (store.writeVersion.get() == targetVersion) {
+                        _state.value =
+                            _state.value.copy(
+                                currentUser = null,
+                                isDeletingAccount = false,
+                                statusMessage = "Account deleted. Your on-device scans remain safe.",
+                            )
+                    }
+                    DeleteAccountResult.Success
+                }
+            } else {
+                deleteLiveFirebaseAccount(appContext, store) {
+                    _state.value =
+                        _state.value.copy(
+                            currentUser = null,
+                            isDeletingAccount = false,
+                            statusMessage = "Account and synced cloud profiles permanently deleted.",
+                        )
+                }
+            }
+        } finally {
+            if (_state.value.isDeletingAccount) {
+                _state.value = _state.value.copy(isDeletingAccount = false)
+            }
         }
     }
 
@@ -257,196 +283,67 @@ class PlayGoogleAccountAuthRepository(
         _state.value = _state.value.copy(statusMessage = null)
     }
 
-    private suspend fun signInLiveCredentialManager(
-        activityContext: Context,
-        webClientId: String,
-    ): AuthResult {
-        return try {
-            val credentialManager = CredentialManager.create(activityContext)
-            val option =
-                GetSignInWithGoogleOption
-                    .Builder(webClientId)
-                    .setNonce(hashedNonce())
-                    .build()
-            val request =
-                GetCredentialRequest
-                    .Builder()
-                    .addCredentialOption(option)
-                    .build()
-            val response = credentialManager.getCredential(activityContext, request)
-            val custom = response.credential as? CustomCredential
-            if (custom?.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                _state.value =
-                    _state.value.copy(
-                        isSigningIn = false,
-                        statusMessage = "Unsupported credential type returned.",
-                    )
-                return AuthResult.Error("Unsupported credential type")
-            }
-
-            val googleCred = GoogleIdTokenCredential.createFrom(custom.data)
-            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = tenantAuth().signInWithCredential(firebaseCred).awaitTask()
-            val fbUser = authResult.user
-            val displayName = fbUser?.displayName ?: googleCred.displayName ?: "Google Shopper"
-            val email = fbUser?.email ?: googleCred.id
-            val profile =
-                AccountProfile(
-                    id = fbUser?.uid ?: googleCred.id,
-                    displayName = displayName,
-                    email = email,
-                    avatarInitials = computeInitials(displayName),
-                    photoUrl = (fbUser?.photoUrl ?: googleCred.profilePictureUri)?.toString(),
-                    isPreviewAccount = false,
-                    lastSyncedEpochMs = System.currentTimeMillis(),
-                )
-            saveSession(profile)
-            _state.value =
-                _state.value.copy(
-                    currentUser = profile,
-                    isSigningIn = false,
-                    statusMessage = "Signed in with Google + Firebase Auth.",
-                )
-            AuthResult.Success(profile)
-        } catch (_: GetCredentialCancellationException) {
-            _state.value =
-                _state.value.copy(
-                    isSigningIn = false,
-                    statusMessage = "Google Sign-In cancelled.",
-                )
-            AuthResult.Cancelled
-        } catch (e: GoogleIdTokenParsingException) {
-            val msg = "Invalid Google ID token: ${e.localizedMessage ?: "parse error"}"
-            _state.value = _state.value.copy(isSigningIn = false, statusMessage = msg)
-            AuthResult.Error(msg)
-        } catch (e: GetCredentialException) {
-            val msg = e.localizedMessage ?: "Credential Manager sign-in failed"
-            _state.value = _state.value.copy(isSigningIn = false, statusMessage = msg)
-            AuthResult.Error(msg)
-        } catch (e: FirebaseException) {
-            val msg = e.localizedMessage ?: "Firebase Google auth failed"
-            _state.value = _state.value.copy(isSigningIn = false, statusMessage = msg)
-            AuthResult.Error(msg)
-        } catch (e: IllegalStateException) {
-            val msg = e.localizedMessage ?: "Credential or Firebase configuration unavailable"
-            _state.value = _state.value.copy(isSigningIn = false, statusMessage = msg)
-            AuthResult.Error(msg)
-        }
-    }
-
-    private suspend fun signInLocalPreview(
-        previewName: String,
-        previewEmail: String,
-    ): AuthResult {
-        val cleanName = previewName.trim().ifEmpty { "Alex Rivera" }
-        val cleanEmail = previewEmail.trim().ifEmpty { "alex.rivera@gmail.com" }
-        val now = System.currentTimeMillis()
-        val profile =
-            AccountProfile(
-                id = "google-preview-uid",
-                displayName = cleanName,
-                email = cleanEmail,
-                avatarInitials = computeInitials(cleanName),
-                isPreviewAccount = true,
-                lastSyncedEpochMs = now,
-            )
-        saveSession(profile)
-        _state.value =
-            _state.value.copy(
-                currentUser = profile,
-                isSigningIn = false,
-                statusMessage = "Signed in via Google + Firebase Preview (offline-ready).",
-            )
-        return AuthResult.Success(profile)
-    }
-
-    private suspend fun saveSession(profile: AccountProfile) {
-        writeVersion.incrementAndGet()
-        withContext(Dispatchers.IO) {
-            storeMutex.withLock {
-                context.playAccountStore.edit { prefs ->
-                    prefs[userIdKey] = profile.id
-                    prefs[nameKey] = profile.displayName
-                    if (profile.email != null) prefs[emailKey] = profile.email else prefs.remove(emailKey)
-                    if (profile.photoUrl != null) prefs[photoKey] = profile.photoUrl else prefs.remove(photoKey)
-                    prefs[previewKey] = profile.isPreviewAccount
-                    if (profile.lastSyncedEpochMs != null) prefs[syncedAtKey] = profile.lastSyncedEpochMs
-                }
-            }
-        }
-    }
-
-    private suspend fun persistSyncedTimestamp(epochMs: Long) {
-        writeVersion.incrementAndGet()
-        withContext(Dispatchers.IO) {
-            storeMutex.withLock {
-                context.playAccountStore.edit { it[syncedAtKey] = epochMs }
-            }
-        }
-    }
-
-    private suspend fun restoreSession() {
-        val versionBefore = writeVersion.get()
-        withContext(Dispatchers.IO) {
-            storeMutex.withLock {
-                if (writeVersion.get() != versionBefore) return@withLock
-                val prefs =
-                    try {
-                        context.playAccountStore.data.first()
-                    } catch (_: IOException) {
-                        return@withLock
-                    }
-                if (writeVersion.get() != versionBefore) return@withLock
-                val name = prefs[nameKey] ?: return@withLock
-                val id = prefs[userIdKey] ?: return@withLock
-                if (writeVersion.get() == versionBefore) {
-                    _state.value =
-                        _state.value.copy(
-                            currentUser =
-                            AccountProfile(
-                                id = id,
-                                displayName = name,
-                                email = prefs[emailKey],
-                                avatarInitials = computeInitials(name),
-                                photoUrl = prefs[photoKey],
-                                isPreviewAccount = prefs[previewKey] ?: true,
-                                lastSyncedEpochMs = prefs[syncedAtKey],
-                            ),
-                        )
-                }
-            }
-        }
-    }
-
-    private fun hashedNonce(): String {
-        val raw = UUID.randomUUID().toString()
-        val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray())
-        return digest.joinToString("") { "%02x".format(it) }
-    }
-
     private companion object {
-        fun resolveWebClientId(context: Context): String {
-            if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()) {
-                return BuildConfig.GOOGLE_WEB_CLIENT_ID.trim()
-            }
-            val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
-            return if (resId != 0) context.getString(resId).trim() else ""
-        }
-
-        fun ensureFirebaseInitialized(context: Context): Boolean = runCatching {
-            FirebaseApp.getApps(context).isNotEmpty() || FirebaseApp.initializeApp(context) != null
-        }.getOrDefault(false)
+        const val LOCAL_PREVIEW_SIGNIN_MSG =
+            "Signed in locally. Profiles stay on this device until cloud backup is enabled."
+        const val RESET_REQUIRES_CLOUD_MSG =
+            "Password reset emails require an active cloud build configuration."
     }
 }
 
-internal suspend fun <T> Task<T>.awaitTask(): T = suspendCancellableCoroutine { cont ->
-    addOnSuccessListener { result ->
-        if (cont.isActive) cont.resume(result)
+private data class EmailAuthDeps(
+    val initConfigDeferred: CompletableDeferred<PlayCloudRuntimeConfig>,
+    val store: PlayAccountStoreHelper,
+    val updateState: (AccountAuthState.() -> AccountAuthState) -> Unit,
+    val isCurrentlySigningIn: () -> Boolean,
+)
+
+private suspend fun executeEmailAuth(
+    request: PlayEmailAuthRequest,
+    deps: EmailAuthDeps,
+): AuthResult {
+    val error = validateEmailPassword(request.email, request.password, requireStrongLength = request.isCreate)
+    if (error != null) {
+        deps.updateState { copy(statusMessage = error) }
+        return AuthResult.Error(error)
     }
-    addOnFailureListener { exc ->
-        if (cont.isActive) cont.resumeWithException(exc)
-    }
-    addOnCanceledListener {
-        cont.cancel()
+    deps.updateState { copy(isSigningIn = true, statusMessage = null) }
+    return try {
+        val config = deps.initConfigDeferred.await()
+        if (!config.hasLiveFirebase) {
+            val fallback =
+                request.cleanName.ifBlank { request.email.substringBefore("@").ifBlank { "LabelRay Member" } }
+            val profile = activateLocalPreviewProfile(fallback, request.email, AuthProvider.EMAIL, deps.store)
+            deps.updateState {
+                copy(
+                    currentUser = profile,
+                    isSigningIn = false,
+                    statusMessage = "Signed in locally. Profiles stay on this device until cloud backup is enabled.",
+                )
+            }
+            AuthResult.Success(profile)
+        } else {
+            val (profile, msg) = performFirebaseEmailAuth(request, deps.store)
+            deps.updateState { copy(currentUser = profile, isSigningIn = false, statusMessage = msg) }
+            AuthResult.Success(profile)
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: FirebaseException) {
+        val friendly = PlayAuthErrorMapper.map(e)
+        deps.updateState { copy(statusMessage = friendly) }
+        AuthResult.Error(friendly)
+    } catch (e: IllegalStateException) {
+        val friendly = PlayAuthErrorMapper.map(e)
+        deps.updateState { copy(statusMessage = friendly) }
+        AuthResult.Error(friendly)
+    } catch (e: SecurityException) {
+        val friendly = PlayAuthErrorMapper.map(e)
+        deps.updateState { copy(statusMessage = friendly) }
+        AuthResult.Error(friendly)
+    } finally {
+        if (deps.isCurrentlySigningIn()) {
+            deps.updateState { copy(isSigningIn = false) }
+        }
     }
 }

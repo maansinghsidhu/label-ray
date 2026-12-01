@@ -85,7 +85,7 @@ object ImageBitmapUtils {
                 null
             } else {
                 when (image.format) {
-                    ImageFormat.YUV_420_888 -> yuvToBitmap(image) ?: runCatching { image.toBitmap() }.getOrNull()
+                    ImageFormat.YUV_420_888 -> runCatching { image.toBitmap() }.getOrNull() ?: yuvToBitmap(image)
                     ImageFormat.JPEG -> decodeJpegPlane(image)
                     else -> runCatching { image.toBitmap() }.getOrNull()
                 }

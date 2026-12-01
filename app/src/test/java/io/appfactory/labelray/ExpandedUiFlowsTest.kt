@@ -25,15 +25,28 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class ExpandedUiFlowsTest {
-    @get:Rule
-    val composeRule = createComposeRule()
-
+    private val composeRule = createComposeRule()
     private lateinit var container: AppContainer
+
+    private val cleanupRule =
+        object : ExternalResource() {
+            override fun after() {
+                if (::container.isInitialized) {
+                    container.database.close()
+                    container.visionEngine.close()
+                }
+            }
+        }
+
+    @get:Rule
+    val ruleChain: RuleChain = RuleChain.outerRule(cleanupRule).around(composeRule)
 
     @Before
     fun setUp() {
@@ -52,8 +65,6 @@ class ExpandedUiFlowsTest {
             container.entitlementRepository.setPreviewTier(AppTier.FREE)
             container.preferencesRepository.setAutoSaveScans(false)
         }
-        container.database.close()
-        container.visionEngine.close()
     }
 
     @Test
@@ -94,14 +105,24 @@ class ExpandedUiFlowsTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Multi-Field Structured Label Parser", substring = true).assertIsDisplayed()
 
-        composeRule.onNodeWithText("Preview Pro (Free Until Play Launch)").performScrollTo()
+        composeRule.onNodeWithText("Explore LabelRay Pro").performScrollTo()
         composeRule.waitForIdle()
-        composeRule
-            .onNodeWithText("Preview Pro (Free Until Play Launch)")
-            .performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.onNodeWithText("Explore LabelRay Pro").performSemanticsAction(SemanticsActions.OnClick)
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Subscription & Plans").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Upgrade with Yearly ($14.99)").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             container.entitlementRepository.tier.value == AppTier.PRO
         }
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Inspect Card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Inspect Card").performScrollTo().performClick()
+
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule
                 .onAllNodesWithText("Parsed Ingredients", substring = true)
@@ -183,6 +204,10 @@ class ExpandedUiFlowsTest {
         composeRule.onNodeWithText("Artisan Oat & Choco Cookie").assertIsDisplayed()
 
         composeRule.onNodeWithContentDescription("Delete saved scan", substring = true).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Delete Saved Scan?").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNode(hasText("Delete") and hasAnyAncestor(isDialog())).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("No Saved Scans Yet").fetchSemanticsNodes().isNotEmpty()
         }

@@ -1,12 +1,10 @@
 package io.appfactory.labelray.platform
 
 import android.content.Context
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import io.appfactory.labelray.BuildConfig
+import io.appfactory.labelray.data.preferences.AppDataStoreProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -21,19 +19,15 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicLong
 
-private val Context.entitlementDataStore by preferencesDataStore(
-    name = "entitlements",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-)
-
 /**
  * Local DataStore-backed EntitlementRepository for pre-Play-Console builds and FOSS builds.
- * Lets users and QA toggle between FREE and PRO_PREVIEW at runtime with zero billing dependency.
+ * Lets users and QA toggle between FREE and PRO at runtime with zero billing dependency.
  */
 class LocalPreviewEntitlementRepository(
-    private val context: Context,
+    context: Context,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) : EntitlementRepository {
+    private val dataStore = AppDataStoreProvider.getPreferencesDataStore(context, "entitlements")
     private val tierKey = stringPreferencesKey("preview_tier")
     private val mutex = Mutex()
     private val writeVersion = AtomicLong(0L)
@@ -52,7 +46,7 @@ class LocalPreviewEntitlementRepository(
         val targetVersion = writeVersion.incrementAndGet()
         withContext(Dispatchers.IO) {
             mutex.withLock {
-                context.entitlementDataStore.edit { prefs ->
+                dataStore.edit { prefs ->
                     prefs[tierKey] = tier.name
                 }
                 if (writeVersion.get() == targetVersion) {
@@ -69,7 +63,7 @@ class LocalPreviewEntitlementRepository(
                 if (writeVersion.get() != versionBefore) return@withLock
                 val saved =
                     try {
-                        context.entitlementDataStore.data.first()[tierKey]
+                        dataStore.data.first()[tierKey]
                     } catch (_: IOException) {
                         null
                     }
@@ -78,6 +72,11 @@ class LocalPreviewEntitlementRepository(
                 applyTier(parsed)
             }
         }
+    }
+
+    override suspend fun restorePurchases(): Result<AppTier> {
+        refreshEntitlements()
+        return Result.success(_tier.value)
     }
 
     private fun applyTier(newTier: AppTier) {

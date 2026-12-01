@@ -1,0 +1,31 @@
+appId: io.appfactory.labelray
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Profiles"
+    timeout: 20000
+- tapOn: "Profiles"
+- extendedWaitUntil:
+    visible: "Profiles & Additive Glossary"
+    timeout: 10000
+- assertVisible: "Profiles & Additive Glossary"
+- tapOn: "E-Numbers & INCI"
+- extendedWaitUntil:
+    visible: "Search E471, casein, carmine, parfum, lanolin..."
+    timeout: 10000
+- tapOn: "Search E471, casein, carmine, parfum, lanolin..."
+- inputText: "E471"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Mono- and Diglycerides of Fatty Acids"
+    timeout: 10000
+- assertVisible: "E471"
+- tapOn: "Mono- and Diglycerides of Fatty Acids"
+- extendedWaitUntil:
+    visible: "Done"
+    timeout: 10000
+- assertVisible: "Done"
+- tapOn: "Done"
+- extendedWaitUntil:
+    notVisible: "Done"
+    timeout: 10000

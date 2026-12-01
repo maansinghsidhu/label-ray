@@ -46,6 +46,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows
@@ -54,11 +56,23 @@ import java.nio.ByteBuffer
 
 @RunWith(RobolectricTestRunner::class)
 class HardeningRegressionTest {
-    @get:Rule
-    val composeRule = createComposeRule()
+    private val composeRule = createComposeRule()
 
     private lateinit var context: Context
     private lateinit var container: AppContainer
+
+    private val cleanupRule =
+        object : ExternalResource() {
+            override fun after() {
+                if (::container.isInitialized) {
+                    container.database.close()
+                    container.visionEngine.close()
+                }
+            }
+        }
+
+    @get:Rule
+    val ruleChain: RuleChain = RuleChain.outerRule(cleanupRule).around(composeRule)
 
     @Before
     fun setUp() {
@@ -76,8 +90,6 @@ class HardeningRegressionTest {
             container.entitlementRepository.setPreviewTier(AppTier.FREE)
             container.preferencesRepository.setAutoSaveScans(false)
         }
-        container.database.close()
-        container.visionEngine.close()
     }
 
     @Test

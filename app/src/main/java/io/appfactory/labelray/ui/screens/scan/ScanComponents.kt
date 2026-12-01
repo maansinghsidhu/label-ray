@@ -56,6 +56,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -133,35 +134,36 @@ private fun CameraToolbarIcons(
     onAction: (ScanAction) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        if (hasCameraPermission && !state.isCameraUnavailable && !state.useDemoBench) {
-            IconButton(onClick = { onAction(ScanAction.ToggleTorch) }, modifier = Modifier.size(48.dp)) {
+    if (hasCameraPermission && !state.isCameraUnavailable) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (!state.useDemoBench) {
+                IconButton(onClick = { onAction(ScanAction.ToggleTorch) }, modifier = Modifier.size(48.dp)) {
+                    Icon(
+                        imageVector =
+                        if (state.torchEnabled) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff,
+                        contentDescription = if (state.torchEnabled) "Turn off torch" else "Turn on torch",
+                    )
+                }
+                IconButton(onClick = { onAction(ScanAction.ToggleFrozen) }, modifier = Modifier.size(48.dp)) {
+                    Icon(
+                        imageVector = if (state.isFrozen) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                        contentDescription = if (state.isFrozen) "Resume live scan" else "Freeze frame",
+                    )
+                }
+            }
+            IconButton(
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onAction(ScanAction.SetUseDemoBench(!state.useDemoBench))
+                },
+                modifier = Modifier.size(48.dp),
+            ) {
                 Icon(
-                    imageVector =
-                    if (state.torchEnabled) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff,
-                    contentDescription = if (state.torchEnabled) "Turn off torch" else "Turn on torch",
+                    imageVector = if (state.useDemoBench) Icons.Outlined.CameraAlt else Icons.Outlined.Science,
+                    contentDescription =
+                    if (state.useDemoBench) "Switch to live camera" else "Open demo and photo bench",
                 )
             }
-            IconButton(onClick = { onAction(ScanAction.ToggleFrozen) }, modifier = Modifier.size(48.dp)) {
-                Icon(
-                    imageVector = if (state.isFrozen) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
-                    contentDescription = if (state.isFrozen) "Resume live scan" else "Freeze frame",
-                )
-            }
-        }
-        val showCameraIcon = state.useDemoBench || !hasCameraPermission
-        IconButton(
-            onClick = {
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onAction(ScanAction.SetUseDemoBench(!state.useDemoBench))
-            },
-            modifier = Modifier.size(48.dp),
-        ) {
-            Icon(
-                imageVector = if (showCameraIcon) Icons.Outlined.CameraAlt else Icons.Outlined.Science,
-                contentDescription =
-                if (state.useDemoBench) "Switch to live camera" else "Open demo and photo bench",
-            )
         }
     }
 }
@@ -206,7 +208,7 @@ private fun ScanProfileStrip(
             Text(
                 text = "Switch",
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
     }
@@ -238,7 +240,11 @@ fun InteractiveDemoBenchStage(
             selectedHighlightId = state.selectedHighlight?.id,
             onSelectHighlight = { onAction(ScanAction.SelectHighlight(it)) },
         )
-        Text("Instant Sample Labels (100% Offline)", style = MaterialTheme.typography.titleSmall)
+        Text(
+            text = "Instant Sample Labels (100% Offline)",
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
         for (sample in DemoLabelBenchSamples.samples) {
             DemoSampleCard(
                 sample = sample,
@@ -295,62 +301,65 @@ private fun SimulatedPackagingCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.large,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 236.dp),
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        Box(modifier = Modifier.fillMaxWidth().heightIn(min = 236.dp)) {
-            if (previewImage != null) {
-                Image(
-                    bitmap = previewImage,
-                    contentDescription = "Scanned ingredient label photo preview",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.matchParentSize(),
-                )
-                Box(
-                    modifier =
-                    Modifier
-                        .matchParentSize()
-                        .background(LabelRayTheme.semantic.hudOverlayBackground.copy(alpha = 0.80f)),
-                )
+        Column {
+            Box(modifier = Modifier.fillMaxWidth().heightIn(min = 216.dp)) {
+                if (previewImage != null) {
+                    Image(
+                        bitmap = previewImage,
+                        contentDescription = "Scanned ingredient label photo preview",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.matchParentSize(),
+                    )
+                    Box(
+                        modifier =
+                        Modifier
+                            .matchParentSize()
+                            .background(LabelRayTheme.semantic.hudOverlayBackground.copy(alpha = 0.90f)),
+                    )
+                }
+                Column(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 216.dp).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text =
+                        analysis?.knownBarcodeProductName
+                            ?: analysis?.structuredFields?.productTitleGuess
+                            ?: "Interactive Label Bench",
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = analysis?.rawText?.take(360) ?: "Tap any sample product below to test live AR boxes.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 7,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (analysis != null) {
+                    ArHighlightOverlay(
+                        highlights = analysis.highlights,
+                        isScanningActive = isAnalyzing,
+                        selectedHighlightId = selectedHighlightId,
+                        cornerBracketColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.65f),
+                        onSelectHighlight = { match ->
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelectHighlight(match)
+                        },
+                        modifier = Modifier.matchParentSize(),
+                    )
+                }
             }
-            Column(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 236.dp).padding(14.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text =
-                    analysis?.knownBarcodeProductName
-                        ?: analysis?.structuredFields?.productTitleGuess
-                        ?: "Interactive Label Bench",
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = analysis?.rawText?.take(360) ?: "Tap any sample product below to test live AR boxes.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 7,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "Tap any colored AR box or match chip below to inspect",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
-            }
-            if (analysis != null) {
-                ArHighlightOverlay(
-                    highlights = analysis.highlights,
-                    isScanningActive = isAnalyzing,
-                    selectedHighlightId = selectedHighlightId,
-                    cornerBracketColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.65f),
-                    onSelectHighlight = { match ->
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onSelectHighlight(match)
-                    },
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
+            Text(
+                text = "Tap any colored AR badge or match chip below to inspect",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            )
         }
     }
 }
@@ -406,7 +415,21 @@ fun ScanVerdictBottomTray(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (analysis == null) {
-                Text("Point camera at ingredients or pick a sample label.", style = MaterialTheme.typography.titleSmall)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.CameraAlt,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        "Point camera at an ingredient list or pick a sample label.",
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                }
             } else {
                 VerdictSummaryBanner(
                     verdict = analysis.overallVerdict,
@@ -447,6 +470,8 @@ private fun MatchedIngredientChipsRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         for (match in highlights.take(8)) {
+            val statusText =
+                if (match.isCrossContactWarning) "may contain" else match.severity.name.lowercase()
             Surface(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -459,8 +484,7 @@ private fun MatchedIngredientChipsRow(
                 Modifier
                     .heightIn(min = 48.dp)
                     .semantics(mergeDescendants = true) {
-                        contentDescription =
-                            "Inspect ${match.canonicalName}, status ${match.severity.name.lowercase()}"
+                        contentDescription = "Inspect ${match.canonicalName}, status $statusText"
                     },
             ) {
                 Row(
@@ -468,31 +492,41 @@ private fun MatchedIngredientChipsRow(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    SeverityBadge(severity = match.severity, isCrossContact = match.isCrossContactWarning)
-                    Text(match.code ?: match.canonicalName, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                    SeverityBadge(
+                        severity = match.severity,
+                        isCrossContact = match.isCrossContactWarning,
+                        clearSemantics = true,
+                    )
+                    Text(
+                        text = match.code ?: match.canonicalName,
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BarcodeStatusRow(
     barcode: String,
     knownName: String?,
     onSaveBarcode: () -> Unit,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.padding(vertical = 8.dp),
         ) {
-            Icon(Icons.Outlined.QrCode2, contentDescription = "Barcode", modifier = Modifier.size(16.dp))
+            Icon(Icons.Outlined.QrCode2, contentDescription = null, modifier = Modifier.size(16.dp))
             Text(
                 text = if (!knownName.isNullOrBlank()) "$barcode • $knownName" else "Barcode: $barcode",
                 style = MonoCodeStyle,
@@ -501,7 +535,7 @@ private fun BarcodeStatusRow(
             )
         }
         TextButton(onClick = onSaveBarcode, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Save Barcode")
+            Text("Save Barcode", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -638,7 +672,10 @@ fun SaveBarcodeDialog(
         onDismissRequest = onDismiss,
         title = { Text("Remember Local Barcode") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = barcode,
                     onValueChange = { barcode = it },

@@ -1,12 +1,13 @@
 package io.appfactory.labelray.platform
 
 import android.content.Context
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.labelray.data.preferences.AppDataStoreProvider
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,21 +23,18 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicLong
 
-private val Context.fossAccountStore by preferencesDataStore(
-    name = "foss_local_account",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-)
-
 /**
  * 100% open-source, zero-GMS, zero-Firebase local vault profile repository for F-Droid & GitHub FOSS builds.
  */
 class FossLocalAccountRepository(
-    private val context: Context,
+    context: Context,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) : AccountAuthRepository {
+    private val dataStore = AppDataStoreProvider.getPreferencesDataStore(context, "foss_local_account")
     private val nameKey = stringPreferencesKey("local_display_name")
     private val emailKey = stringPreferencesKey("local_note_email")
     private val syncedAtKey = longPreferencesKey("local_synced_at")
+    private val syncedCountKey = intPreferencesKey("local_synced_count")
     private val storeMutex = Mutex()
     private val writeVersion = AtomicLong(0L)
 
@@ -45,12 +43,22 @@ class FossLocalAccountRepository(
             AccountAuthState(
                 providerMode = AuthProviderMode.FOSS_LOCAL_ONLY,
                 supportsGoogleSignIn = false,
+                supportsEmailAuth = false,
+                isLiveCloudConfigured = false,
             ),
         )
     override val state: StateFlow<AccountAuthState> = _state.asStateFlow()
 
     init {
-        scope.launch { restoreSavedProfile() }
+        scope.launch {
+            restoreSavedFossProfile(
+                dataStore = dataStore,
+                storeMutex = storeMutex,
+                writeVersion = writeVersion,
+                keys = FossAccountKeys(nameKey, emailKey, syncedAtKey, syncedCountKey),
+                onRestored = { profile -> _state.value = _state.value.copy(currentUser = profile) },
+            )
+        }
     }
 
     override suspend fun signInWithGoogle(
@@ -58,23 +66,43 @@ class FossLocalAccountRepository(
         previewName: String,
         previewEmail: String,
     ): AuthResult = AuthResult.Error(
-        "Google Sign-In is excluded from the 100% FOSS build. Use a Local Vault Profile instead.",
+        "This open-source build runs 100% offline. Create an On-Device Vault Profile or export JSON backups.",
+    )
+
+    override suspend fun signInWithEmail(
+        email: String,
+        password: String,
+    ): AuthResult = AuthResult.Error(
+        "This open-source build runs 100% offline with no cloud accounts.",
+    )
+
+    override suspend fun createAccountWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): AuthResult = AuthResult.Error(
+        "This open-source build runs 100% offline with no cloud accounts.",
+    )
+
+    override suspend fun sendPasswordReset(email: String): Result<Unit> = Result.failure(
+        UnsupportedOperationException("Cloud password reset is unavailable in the offline FOSS build."),
     )
 
     override suspend fun signInLocalProfile(
         displayName: String,
         email: String?,
     ): AuthResult {
-        val cleanName = displayName.trim().ifEmpty { "FOSS Shopper" }
-        val cleanEmail = email?.trim()?.takeIf { it.isNotEmpty() }
+        val cleanName = displayName.trim().ifEmpty { "LabelRay Member" }.take(64)
+        val cleanEmail = email?.trim()?.takeIf { it.isNotEmpty() }?.take(120)
         val now = System.currentTimeMillis()
         val targetVersion = writeVersion.incrementAndGet()
         withContext(Dispatchers.IO) {
             storeMutex.withLock {
-                context.fossAccountStore.edit { prefs ->
+                dataStore.edit { prefs ->
                     prefs[nameKey] = cleanName
                     if (cleanEmail != null) prefs[emailKey] = cleanEmail else prefs.remove(emailKey)
                     prefs[syncedAtKey] = now
+                    prefs[syncedCountKey] = 1
                 }
             }
         }
@@ -84,18 +112,22 @@ class FossLocalAccountRepository(
                 displayName = cleanName,
                 email = cleanEmail,
                 avatarInitials = computeInitials(cleanName),
+                provider = AuthProvider.LOCAL_VAULT,
                 isPreviewAccount = false,
                 lastSyncedEpochMs = now,
+                lastSyncedProfileCount = 1,
             )
         if (writeVersion.get() == targetVersion) {
             _state.value =
                 _state.value.copy(
                     currentUser = profile,
-                    statusMessage = "Local FOSS vault profile active (100% offline).",
+                    statusMessage = "On-device vault profile saved. All scans and profiles stay 100% offline.",
                 )
         }
         return AuthResult.Success(profile)
     }
+
+    override suspend fun reauthenticate(method: ReauthMethod): Result<Unit> = Result.success(Unit)
 
     override suspend fun syncProfiles(profiles: List<FamilyMemberProfile>): Result<Int> {
         val current = _state.value.currentUser ?: return Result.success(0)
@@ -103,14 +135,17 @@ class FossLocalAccountRepository(
         val targetVersion = writeVersion.incrementAndGet()
         withContext(Dispatchers.IO) {
             storeMutex.withLock {
-                context.fossAccountStore.edit { it[syncedAtKey] = now }
+                dataStore.edit {
+                    it[syncedAtKey] = now
+                    it[syncedCountKey] = profiles.size
+                }
             }
         }
         if (writeVersion.get() == targetVersion) {
             _state.value =
                 _state.value.copy(
-                    currentUser = current.copy(lastSyncedEpochMs = now),
-                    statusMessage = "Saved ${profiles.size} profile(s) to local Room + DataStore vault.",
+                    currentUser = current.copy(lastSyncedEpochMs = now, lastSyncedProfileCount = profiles.size),
+                    statusMessage = "Saved ${profiles.size} profile(s) to on-device vault.",
                 )
         }
         return Result.success(profiles.size)
@@ -120,47 +155,79 @@ class FossLocalAccountRepository(
         val targetVersion = writeVersion.incrementAndGet()
         withContext(Dispatchers.IO) {
             storeMutex.withLock {
-                context.fossAccountStore.edit { it.clear() }
+                dataStore.edit { it.clear() }
             }
         }
         if (writeVersion.get() == targetVersion) {
             _state.value =
                 _state.value.copy(
                     currentUser = null,
-                    statusMessage = "Cleared local vault profile badge.",
+                    statusMessage = "Signed out of local vault profile. On-device scans and profiles remain safe.",
                 )
         }
+    }
+
+    override suspend fun deleteAccount(): DeleteAccountResult {
+        val targetVersion = writeVersion.incrementAndGet()
+        withContext(Dispatchers.IO) {
+            storeMutex.withLock {
+                dataStore.edit { it.clear() }
+            }
+        }
+        if (writeVersion.get() == targetVersion) {
+            _state.value =
+                _state.value.copy(
+                    currentUser = null,
+                    statusMessage = "Local vault profile removed.",
+                )
+        }
+        return DeleteAccountResult.Success
     }
 
     override fun clearStatusMessage() {
         _state.value = _state.value.copy(statusMessage = null)
     }
+}
 
-    private suspend fun restoreSavedProfile() {
-        val versionBefore = writeVersion.get()
-        withContext(Dispatchers.IO) {
-            storeMutex.withLock {
-                if (writeVersion.get() != versionBefore) return@withLock
-                val prefs =
-                    try {
-                        context.fossAccountStore.data.first()
-                    } catch (_: IOException) {
-                        return@withLock
-                    }
-                if (writeVersion.get() != versionBefore) return@withLock
-                val savedName = prefs[nameKey] ?: return@withLock
-                val profile =
-                    AccountProfile(
-                        id = "foss-local",
-                        displayName = savedName,
-                        email = prefs[emailKey],
-                        avatarInitials = computeInitials(savedName),
-                        isPreviewAccount = false,
-                        lastSyncedEpochMs = prefs[syncedAtKey],
-                    )
-                if (writeVersion.get() == versionBefore) {
-                    _state.value = _state.value.copy(currentUser = profile)
+private data class FossAccountKeys(
+    val nameKey: Preferences.Key<String>,
+    val emailKey: Preferences.Key<String>,
+    val syncedAtKey: Preferences.Key<Long>,
+    val syncedCountKey: Preferences.Key<Int>,
+)
+
+private suspend fun restoreSavedFossProfile(
+    dataStore: DataStore<Preferences>,
+    storeMutex: Mutex,
+    writeVersion: AtomicLong,
+    keys: FossAccountKeys,
+    onRestored: (AccountProfile) -> Unit,
+) {
+    val versionBefore = writeVersion.get()
+    withContext(Dispatchers.IO) {
+        storeMutex.withLock {
+            if (writeVersion.get() != versionBefore) return@withLock
+            val prefs =
+                try {
+                    dataStore.data.first()
+                } catch (_: IOException) {
+                    return@withLock
                 }
+            if (writeVersion.get() != versionBefore) return@withLock
+            val savedName = prefs[keys.nameKey] ?: return@withLock
+            val profile =
+                AccountProfile(
+                    id = "foss-local",
+                    displayName = savedName,
+                    email = prefs[keys.emailKey],
+                    avatarInitials = computeInitials(savedName),
+                    provider = AuthProvider.LOCAL_VAULT,
+                    isPreviewAccount = false,
+                    lastSyncedEpochMs = prefs[keys.syncedAtKey],
+                    lastSyncedProfileCount = prefs[keys.syncedCountKey],
+                )
+            if (writeVersion.get() == versionBefore) {
+                onRestored(profile)
             }
         }
     }
