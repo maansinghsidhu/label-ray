@@ -167,10 +167,11 @@ class SettingsViewModel(
         )
 
     fun dispatch(action: SettingsAction) {
-        if (dispatchPlanAction(action)) return
-        if (dispatchPrefAction(action)) return
-        if (dispatchAuthSignInAction(action)) return
-        dispatchSessionAction(action)
+        val handled =
+            dispatchPlanAction(action) ||
+                dispatchPrefAction(action) ||
+                dispatchAuthSignInAction(action)
+        if (!handled) dispatchSessionAction(action)
     }
 
     private fun dispatchPlanAction(action: SettingsAction): Boolean {
