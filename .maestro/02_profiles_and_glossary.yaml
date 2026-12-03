@@ -9,6 +9,7 @@ appId: io.appfactory.labelray
     visible: "Profiles & Additive Glossary"
     timeout: 10000
 - assertVisible: "Profiles & Additive Glossary"
+- takeScreenshot: maestro-artifacts/04_profiles_glossary
 - tapOn: "E-Numbers & INCI"
 - extendedWaitUntil:
     visible: "Search E471, casein, carmine, parfum, lanolin..."
@@ -20,6 +21,7 @@ appId: io.appfactory.labelray
     visible: "Mono- and Diglycerides of Fatty Acids"
     timeout: 10000
 - assertVisible: "E471"
+- takeScreenshot: maestro-artifacts/05_glossary_e471
 - tapOn: "Mono- and Diglycerides of Fatty Acids"
 - extendedWaitUntil:
     visible: "Done"

@@ -1,14 +1,19 @@
 # LabelRay
 
+![LabelRay Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 > **Offline live-camera AR highlighter for food & cosmetic ingredient labels — zero ads, zero trackers, zero mandatory sign-up.**
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
 
+[![Product Page](https://img.shields.io/badge/Product_Page-Northfield_Software-15803D?logo=googlechrome&logoColor=white)](https://maansinghsidhu.github.io/northfield-software-ltd/apps/label-ray.html)
 [![Google Play](https://img.shields.io/badge/Google_Play-LabelRay_(Play_Flavor)-15803D?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.appfactory.labelray)
 [![F-Droid](https://img.shields.io/badge/F--Droid-FOSS_Flavor-1976D2?logo=fdroid&logoColor=white)](https://f-droid.org/packages/io.appfactory.labelray/)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-FOSS_APK-2F4F44?logo=android&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/io.appfactory.labelray)
-[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Signed_FOSS_APK-111A16?logo=github&logoColor=white)](../../releases)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Signed_FOSS_APK-111A16?logo=github&logoColor=white)](https://github.com/maansinghsidhu/label-ray/releases)
 [![License](https://img.shields.io/badge/License-Apache_2.0-2F4F44)](LICENSE)
+
+**Product Page:** [maansinghsidhu.github.io/northfield-software-ltd/apps/label-ray.html](https://maansinghsidhu.github.io/northfield-software-ltd/apps/label-ray.html) · **Downloads:** [GitHub Releases](https://github.com/maansinghsidhu/label-ray/releases)
 
 **Package ID:** `io.appfactory.labelray` · **Version:** `1.0.0` (`10000`) · **SDK:** `minSdk 26` / `targetSdk 35` · **Stack:** Kotlin, Jetpack Compose, Material 3, CameraX, Room FTS5, DataStore, Tesseract4Android / ML Kit
 

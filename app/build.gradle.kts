@@ -213,6 +213,7 @@ dependencies {
     "playImplementation"(platform(libs.firebase.bom))
     "playImplementation"(libs.firebase.auth)
     "playImplementation"(libs.firebase.firestore)
+    "playImplementation"("com.google.android.play:review-ktx:2.0.2")
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
