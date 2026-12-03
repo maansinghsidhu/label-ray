@@ -1,6 +1,9 @@
 package io.appfactory.labelray.ui.screens.settings
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -16,7 +19,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -25,6 +32,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,10 +45,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.R
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.DistributionInfo
 import io.appfactory.labelray.platform.ReauthMethod
@@ -62,6 +74,7 @@ fun SettingsScreen(
     var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
     var showTermsDialog by rememberSaveable { mutableStateOf(false) }
     var showLicensesDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var developerExpanded by rememberSaveable { mutableStateOf(false) }
 
     val exportLauncher =
@@ -82,18 +95,19 @@ fun SettingsScreen(
         onToggleDeveloper = { developerExpanded = !developerExpanded },
         onRequestLogout = { showLogoutConfirm = true },
         onRequestDeleteAccount = { deleteAccountStep = 1 },
+        onOpenLanguagePicker = { showLanguageDialog = true },
         onExportJson = {
             try {
                 exportLauncher.launch("labelray-backup.json")
             } catch (_: ActivityNotFoundException) {
-                onShowSnackbar("No document saver available on this device.")
+                onShowSnackbar(context.getString(R.string.settings_error_no_doc_saver))
             }
         },
         onImportJson = {
             try {
                 importLauncher.launch(arrayOf("application/json", "text/*"))
             } catch (_: ActivityNotFoundException) {
-                onShowSnackbar("No file picker available on this device.")
+                onShowSnackbar(context.getString(R.string.settings_error_no_file_picker))
             }
         },
         onRequestClearCache = { showClearCacheConfirm = true },
@@ -111,6 +125,7 @@ fun SettingsScreen(
         showPrivacyDialog = showPrivacyDialog,
         showTermsDialog = showTermsDialog,
         showLicensesDialog = showLicensesDialog,
+        showLanguageDialog = showLanguageDialog,
         state = state,
         viewModel = viewModel,
         onDismissLogout = { showLogoutConfirm = false },
@@ -119,6 +134,7 @@ fun SettingsScreen(
         onDismissPrivacy = { showPrivacyDialog = false },
         onDismissTerms = { showTermsDialog = false },
         onDismissLicenses = { showLicensesDialog = false },
+        onDismissLanguage = { showLanguageDialog = false },
     )
 }
 
@@ -132,6 +148,7 @@ private fun SettingsContentList(
     onToggleDeveloper: () -> Unit,
     onRequestLogout: () -> Unit,
     onRequestDeleteAccount: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
     onRequestClearCache: () -> Unit,
@@ -147,7 +164,7 @@ private fun SettingsContentList(
     ) {
         item {
             Text(
-                text = "Settings",
+                text = stringResource(R.string.settings_title),
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() },
             )
@@ -173,6 +190,7 @@ private fun SettingsContentList(
                 onToggleAutoSave = { onAction(SettingsAction.SetAutoSaveScans(it)) },
             )
         }
+        item { LanguageSectionCard(onOpenLanguagePicker = onOpenLanguagePicker) }
         item {
             DataAndPrivacySectionCard(
                 savedScanCount = state.savedScanCount,
@@ -206,17 +224,17 @@ private fun SettingsAboutGrowthItem(
     AboutAndGrowthSectionCard(
         onRateApp = {
             if (!SettingsExternalActions.openRateApp(context)) {
-                onShowSnackbar("No app store or browser available to open rating page.")
+                onShowSnackbar(context.getString(R.string.settings_error_no_store_browser))
             }
         },
         onShareApp = {
             if (!SettingsExternalActions.shareApp(context)) {
-                onShowSnackbar("No share sheet handler available on this device.")
+                onShowSnackbar(context.getString(R.string.settings_error_no_share_handler))
             }
         },
         onSendFeedback = {
             if (!SettingsExternalActions.sendFeedback(context)) {
-                onShowSnackbar("No email app configured. Reach us at support@appfactory.io.")
+                onShowSnackbar(context.getString(R.string.settings_error_no_email_app))
             }
         },
         onOpenLicenses = onOpenLicenses,
@@ -248,27 +266,34 @@ private fun DeveloperPreviewSectionCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Developer / Preview",
+                    text = stringResource(R.string.settings_dev_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse developer options" else "Expand developer options",
+                    contentDescription =
+                    stringResource(
+                        if (expanded) R.string.settings_dev_cd_collapse else R.string.settings_dev_cd_expand,
+                    ),
                 )
             }
             AnimatedVisibility(visible = expanded) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SettingsSwitchRow(
-                        title = "Preview Mode (Free ↔ Pro)",
-                        subtitle = "Test Free and Pro capabilities locally before store billing is enabled.",
+                        title = stringResource(R.string.settings_dev_preview_title),
+                        subtitle = stringResource(R.string.settings_dev_preview_subtitle),
                         checked = tier == AppTier.PRO,
                         onCheckedChange = onToggleProPreview,
                     )
                     Text(
                         text =
-                        "Channel: ${DistributionInfo.CHANNEL} • Billing Live: $isBillingLive • " +
-                            "Source: ${tier.name}",
+                        stringResource(
+                            R.string.settings_dev_channel_format,
+                            DistributionInfo.CHANNEL,
+                            isBillingLive.toString(),
+                            tier.name,
+                        ),
                         style = MonoCodeStyle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -286,6 +311,7 @@ private fun SettingsDialogsHost(
     showPrivacyDialog: Boolean,
     showTermsDialog: Boolean,
     showLicensesDialog: Boolean,
+    showLanguageDialog: Boolean,
     state: SettingsUiState,
     viewModel: SettingsViewModel,
     onDismissLogout: () -> Unit,
@@ -294,6 +320,7 @@ private fun SettingsDialogsHost(
     onDismissPrivacy: () -> Unit,
     onDismissTerms: () -> Unit,
     onDismissLicenses: () -> Unit,
+    onDismissLanguage: () -> Unit,
 ) {
     val context = LocalContext.current
     if (showLogoutConfirm) {
@@ -342,6 +369,62 @@ private fun SettingsDialogsHost(
     if (showPrivacyDialog) PrivacyPolicyDialog(onDismiss = onDismissPrivacy)
     if (showTermsDialog) TermsOfServiceDialog(onDismiss = onDismissTerms)
     if (showLicensesDialog) OpenSourceLicensesDialog(onDismiss = onDismissLicenses)
+    if (showLanguageDialog) LanguagePickerDialog(onDismiss = onDismissLanguage)
+}
+
+@Composable
+private fun LanguagePickerDialog(
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 @Composable
@@ -352,11 +435,10 @@ private fun ClearCacheConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Saved Scan Cache?") },
+        title = { Text(stringResource(R.string.settings_clear_cache_title)) },
         text = {
             Text(
-                "Remove all $savedScanCount saved scan entries from local history? " +
-                    "Your dietary profiles and barcode memory stay intact.",
+                stringResource(R.string.settings_clear_cache_body, savedScanCount),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -369,11 +451,11 @@ private fun ClearCacheConfirmDialog(
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
                 modifier = Modifier.heightIn(min = 48.dp),
-            ) { Text("Clear Scans") }
+            ) { Text(stringResource(R.string.settings_clear_cache_confirm)) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

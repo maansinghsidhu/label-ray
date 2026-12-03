@@ -1,0 +1,6 @@
+Première version de LabelRay !
+- Scanner AR hors ligne alimentaire et cosmétique INCI avec HUD en direct et comparaison côte à côte.
+- Alertes allergènes, recherche de numéros E et profils alimentaires familiaux.
+- Exportation de l'historique en Markdown, CSV ou PDF.
+- Synchro Google/E-mail optionnelle, déconnexion en un geste et suppression de compte intégrée.
+- Gestion des offres Gratuit vs Pro avec aperçu développeur.

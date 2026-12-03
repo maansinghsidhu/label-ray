@@ -55,13 +55,16 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.DemoLabelBenchSamples
 import io.appfactory.labelray.domain.model.DemoLabelSample
+import io.appfactory.labelray.domain.model.IngredientSeverity
 import io.appfactory.labelray.domain.model.LabelScanAnalysis
 import io.appfactory.labelray.domain.model.MatchedIngredientHighlight
 import io.appfactory.labelray.domain.model.ScanMode
@@ -107,7 +110,7 @@ fun ScanHudTopBar(
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onAction(ScanAction.SetMode(ScanMode.FOOD))
                         },
-                        label = { Text("Food") },
+                        label = { Text(stringResource(R.string.scan_mode_food)) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                     FilterChip(
@@ -116,7 +119,7 @@ fun ScanHudTopBar(
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onAction(ScanAction.SetMode(ScanMode.COSMETIC_INCI))
                         },
-                        label = { Text("Cosmetic INCI") },
+                        label = { Text(stringResource(R.string.scan_mode_cosmetic)) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
@@ -141,13 +144,19 @@ private fun CameraToolbarIcons(
                     Icon(
                         imageVector =
                         if (state.torchEnabled) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff,
-                        contentDescription = if (state.torchEnabled) "Turn off torch" else "Turn on torch",
+                        contentDescription =
+                        stringResource(
+                            if (state.torchEnabled) R.string.scan_cd_torch_off else R.string.scan_cd_torch_on,
+                        ),
                     )
                 }
                 IconButton(onClick = { onAction(ScanAction.ToggleFrozen) }, modifier = Modifier.size(48.dp)) {
                     Icon(
                         imageVector = if (state.isFrozen) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
-                        contentDescription = if (state.isFrozen) "Resume live scan" else "Freeze frame",
+                        contentDescription =
+                        stringResource(
+                            if (state.isFrozen) R.string.scan_cd_resume_live else R.string.scan_cd_freeze_frame,
+                        ),
                     )
                 }
             }
@@ -161,7 +170,9 @@ private fun CameraToolbarIcons(
                 Icon(
                     imageVector = if (state.useDemoBench) Icons.Outlined.CameraAlt else Icons.Outlined.Science,
                     contentDescription =
-                    if (state.useDemoBench) "Switch to live camera" else "Open demo and photo bench",
+                    stringResource(
+                        if (state.useDemoBench) R.string.scan_cd_switch_camera else R.string.scan_cd_open_bench,
+                    ),
                 )
             }
         }
@@ -175,16 +186,16 @@ private fun ScanProfileStrip(
 ) {
     val activeLabels =
         if (state.familySweepActive) {
-            "Family Sweep (${state.effectiveProfiles.size} members)"
+            stringResource(R.string.scan_family_sweep_members, state.effectiveProfiles.size)
         } else {
             val profile = state.effectiveProfiles.firstOrNull()
+            val presetLabels = profile?.presets?.take(3)?.map { stringResource(it.shortLabelRes) }.orEmpty()
             val presetText =
-                profile?.presets
-                    ?.take(3)
-                    ?.joinToString(" · ") { it.shortLabel }
-                    ?.ifEmpty { "No presets" }
-                    ?: "My Profile"
-            "${profile?.name ?: "My Profile"}: $presetText"
+                presetLabels
+                    .joinToString(" · ")
+                    .ifEmpty { stringResource(R.string.scan_no_presets) }
+            val profileName = profile?.name ?: stringResource(R.string.scan_my_profile)
+            stringResource(R.string.scan_profile_strip_format, profileName, presetText)
         }
 
     Surface(
@@ -206,7 +217,7 @@ private fun ScanProfileStrip(
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = "Switch",
+                text = stringResource(R.string.action_switch),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -241,7 +252,7 @@ fun InteractiveDemoBenchStage(
             onSelectHighlight = { onAction(ScanAction.SelectHighlight(it)) },
         )
         Text(
-            text = "Instant Sample Labels (100% Offline)",
+            text = stringResource(R.string.scan_sample_labels_heading),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -272,18 +283,18 @@ private fun BenchActionButtonsRow(
             Button(onClick = onRequestCameraPermission, modifier = Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Enable Live Camera")
+                Text(stringResource(R.string.scan_btn_enable_camera))
             }
         }
         OutlinedButton(onClick = onPickPhoto, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Scan Photo")
+            Text(stringResource(R.string.scan_btn_scan_photo))
         }
         OutlinedButton(onClick = onOpenPasteDialog, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.ContentPaste, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Paste Label")
+            Text(stringResource(R.string.scan_btn_paste_label))
         }
     }
 }
@@ -308,7 +319,7 @@ private fun SimulatedPackagingCard(
                 if (previewImage != null) {
                     Image(
                         bitmap = previewImage,
-                        contentDescription = "Scanned ingredient label photo preview",
+                        contentDescription = stringResource(R.string.scan_cd_photo_preview),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.matchParentSize(),
                     )
@@ -327,13 +338,13 @@ private fun SimulatedPackagingCard(
                         text =
                         analysis?.knownBarcodeProductName
                             ?: analysis?.structuredFields?.productTitleGuess
-                            ?: "Interactive Label Bench",
+                            ?: stringResource(R.string.scan_bench_default_title),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = analysis?.rawText?.take(360) ?: "Tap any sample product below to test live AR boxes.",
+                        text = analysis?.rawText?.take(360) ?: stringResource(R.string.scan_bench_empty_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 7,
@@ -355,7 +366,7 @@ private fun SimulatedPackagingCard(
                 }
             }
             Text(
-                text = "Tap any colored AR badge or match chip below to inspect",
+                text = stringResource(R.string.scan_bench_tap_hint),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -387,9 +398,9 @@ private fun DemoSampleCard(
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
-            Text(sample.title, style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(sample.titleRes), style = MaterialTheme.typography.titleSmall)
             Text(
-                text = sample.subtitle,
+                text = stringResource(sample.subtitleRes),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -426,7 +437,7 @@ fun ScanVerdictBottomTray(
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
-                        "Point camera at an ingredient list or pick a sample label.",
+                        stringResource(R.string.scan_tray_empty_prompt),
                         style = MaterialTheme.typography.titleSmall,
                     )
                 }
@@ -451,7 +462,7 @@ fun ScanVerdictBottomTray(
                 )
             }
             Text(
-                text = "Informational aid only — not medical advice. Always verify physical packaging.",
+                text = stringResource(R.string.disclaimer_tray),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -471,7 +482,15 @@ private fun MatchedIngredientChipsRow(
     ) {
         for (match in highlights.take(8)) {
             val statusText =
-                if (match.isCrossContactWarning) "may contain" else match.severity.name.lowercase()
+                stringResource(
+                    when {
+                        match.isCrossContactWarning -> R.string.scan_chip_status_may_contain
+                        match.severity == IngredientSeverity.AVOID -> R.string.scan_chip_status_avoid
+                        match.severity == IngredientSeverity.AMBIGUOUS -> R.string.scan_chip_status_ambiguous
+                        else -> R.string.scan_chip_status_safe
+                    },
+                )
+            val chipCd = stringResource(R.string.scan_chip_inspect_cd, match.canonicalName, statusText)
             Surface(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -484,7 +503,7 @@ private fun MatchedIngredientChipsRow(
                 Modifier
                     .heightIn(min = 48.dp)
                     .semantics(mergeDescendants = true) {
-                        contentDescription = "Inspect ${match.canonicalName}, status $statusText"
+                        contentDescription = chipCd
                     },
             ) {
                 Row(
@@ -528,14 +547,19 @@ private fun BarcodeStatusRow(
         ) {
             Icon(Icons.Outlined.QrCode2, contentDescription = null, modifier = Modifier.size(16.dp))
             Text(
-                text = if (!knownName.isNullOrBlank()) "$barcode • $knownName" else "Barcode: $barcode",
+                text =
+                if (!knownName.isNullOrBlank()) {
+                    "$barcode • $knownName"
+                } else {
+                    stringResource(R.string.scan_barcode_format, barcode)
+                },
                 style = MonoCodeStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         TextButton(onClick = onSaveBarcode, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Save Barcode", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.scan_btn_save_barcode), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -556,22 +580,22 @@ private fun ScanTrayActionsRow(
         Button(onClick = onOpenStructuredSheet, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Inspect Card")
+            Text(stringResource(R.string.scan_btn_inspect_card))
         }
         OutlinedButton(onClick = onOpenSaveDialog, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Save")
+            Text(stringResource(R.string.action_save))
         }
         OutlinedButton(onClick = onAssignShelfA, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.AutoMirrored.Outlined.CompareArrows, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Pin A")
+            Text(stringResource(R.string.scan_btn_pin_a))
         }
         OutlinedButton(onClick = onAssignShelfB, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.AutoMirrored.Outlined.CompareArrows, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Pin B")
+            Text(stringResource(R.string.scan_btn_pin_b))
         }
     }
 }
@@ -581,20 +605,16 @@ fun PasteLabelDialog(
     onDismiss: () -> Unit,
     onAnalyze: (String) -> Unit,
 ) {
-    var text by rememberSaveable {
-        mutableStateOf(
-            "Ingredients: Enriched wheat flour, sugar, palm oil, whey powder, " +
-                "soy lecithin, E471, E120.\nMay contain: peanuts.",
-        )
-    }
+    val defaultSample = stringResource(R.string.scan_paste_default_sample)
+    var text by rememberSaveable { mutableStateOf(defaultSample) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Paste or Type Label Text") },
+        title = { Text(stringResource(R.string.scan_paste_dialog_title)) },
         text = {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
-                label = { Text("Ingredient paragraph & macros") },
+                label = { Text(stringResource(R.string.scan_paste_field_label)) },
                 minLines = 4,
                 maxLines = 8,
                 modifier = Modifier.fillMaxWidth(),
@@ -606,12 +626,12 @@ fun PasteLabelDialog(
                 enabled = text.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Analyze Offline")
+                Text(stringResource(R.string.scan_paste_btn_analyze))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -627,32 +647,32 @@ fun SaveScanDialog(
     var includeInAudit by rememberSaveable { mutableStateOf(true) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Save Label & Barcode Memory") },
+        title = { Text(stringResource(R.string.scan_save_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Product Name") },
+                    label = { Text(stringResource(R.string.scan_field_product_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 FilterChip(
                     selected = includeInAudit,
                     onClick = { includeInAudit = !includeInAudit },
-                    label = { Text("Include in Batch Pantry Audit") },
+                    label = { Text(stringResource(R.string.scan_save_include_audit)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
         },
         confirmButton = {
             Button(onClick = { onSave(name, includeInAudit) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Save")
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -670,7 +690,7 @@ fun SaveBarcodeDialog(
     var brand by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Remember Local Barcode") },
+        title = { Text(stringResource(R.string.scan_barcode_dialog_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -679,21 +699,21 @@ fun SaveBarcodeDialog(
                 OutlinedTextField(
                     value = barcode,
                     onValueChange = { barcode = it },
-                    label = { Text("Barcode (EAN / UPC)") },
+                    label = { Text(stringResource(R.string.scan_field_barcode_code)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = productName,
                     onValueChange = { productName = it },
-                    label = { Text("Product Name") },
+                    label = { Text(stringResource(R.string.scan_field_product_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = brand,
                     onValueChange = { brand = it },
-                    label = { Text("Brand (Optional)") },
+                    label = { Text(stringResource(R.string.scan_field_brand_optional)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -705,12 +725,12 @@ fun SaveBarcodeDialog(
                 enabled = barcode.isNotBlank() && productName.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Save Offline")
+                Text(stringResource(R.string.scan_btn_save_offline))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

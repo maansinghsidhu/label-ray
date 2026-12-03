@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -36,6 +37,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.appfactory.labelray.AppContainer
 import io.appfactory.labelray.MainActivity
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.ui.screens.auth.AuthScreen
@@ -270,7 +272,10 @@ private fun HandleIncomingLaunchSignals(
         }
         sharedText?.let { raw ->
             scanViewModel.dispatch(
-                io.appfactory.labelray.ui.screens.scan.ScanAction.AnalyzeCustomText(raw, "Shared Text"),
+                io.appfactory.labelray.ui.screens.scan.ScanAction.AnalyzeCustomText(
+                    raw,
+                    context.getString(R.string.scan_source_shared_text),
+                ),
             )
             navController.navigateSingleTop(LabelRayDestination.SCAN.route)
             handled = true
@@ -296,7 +301,7 @@ private fun LabelRayBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text(dest.label) },
+                label = { Text(stringResource(dest.labelRes)) },
             )
         }
     }
@@ -319,7 +324,7 @@ private fun LabelRayNavigationRail(
                         contentDescription = null,
                     )
                 },
-                label = { Text(dest.label) },
+                label = { Text(stringResource(dest.labelRes)) },
             )
         }
     }

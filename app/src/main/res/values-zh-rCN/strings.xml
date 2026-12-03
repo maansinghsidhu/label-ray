@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">标签射线</string>
+    <string name="tile_quick_label_check">快速查配料</string>
+    <string name="shortcut_food_short">扫食品</string>
+    <string name="shortcut_food_long">扫描食品配料表</string>
+    <string name="shortcut_cosmetic_short">扫INCI</string>
+    <string name="shortcut_cosmetic_long">扫描化妆品INCI成分表</string>
+    <string name="shortcut_profile_short">切换档案</string>
+    <string name="shortcut_profile_long">切换饮食或家庭成员档案</string>
+    <string name="disclaimer_non_medical">仅作成分信息辅助参考，不构成医疗建议。如有严重过敏，请务必核对实体产品包装。</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">扫描</string>
+    <string name="nav_compare">对比</string>
+    <string name="nav_profiles">档案</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_back">返回</string>
+    <string name="action_done">完成</string>
+    <string name="action_delete">删除</string>
+    <string name="action_remove">移除</string>
+    <string name="action_create">创建</string>
+    <string name="action_save">保存</string>
+    <string name="action_continue">继续</string>
+    <string name="action_share">分享</string>
+    <string name="action_switch">切换</string>
+    <string name="cta_explore_pro">探索标签射线 Pro</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">仅作配料信息辅助参考，不构成医疗建议。请务必核对实体产品包装。</string>
+    <string name="disclaimer_tray">仅作信息辅助参考，不构成医疗建议。请务必核对实体包装。</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">暖羊皮纸（浅色）</string>
+    <string name="theme_dark">板岩森绿（深色）</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">系统默认</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">植物来源</string>
+    <string name="origin_animal">动物来源</string>
+    <string name="origin_mineral">矿物 / 无机来源</string>
+    <string name="origin_synthetic">人工合成 / 化学来源</string>
+    <string name="origin_microbial_fermentation">微生物 / 发酵来源</string>
+    <string name="origin_mixed_source">混合 / 视具体来源而定</string>
+    <string name="origin_unknown">来源未标明</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">食品添加剂</string>
+    <string name="category_allergen">致敏原 / 敏感成分</string>
+    <string name="category_cosmetic_inci">化妆品INCI</string>
+    <string name="category_oil_fat">油脂</string>
+    <string name="category_sweetener">甜味剂</string>
+    <string name="category_colorant">着色剂 / 色素</string>
+    <string name="category_preservative">防腐剂</string>
+    <string name="category_emulsifier">乳化剂 / 稳定剂</string>
+    <string name="category_flavor_enhancer">香精与调味料</string>
+    <string name="category_other">常规配料</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">纯素食</string>
+    <string name="preset_vegan_short">纯素</string>
+    <string name="preset_vegan_desc">标记动物源成分以及动植物来源不明确的添加剂。</string>
+    <string name="preset_halal_name">清真核查</string>
+    <string name="preset_halal_short">清真</string>
+    <string name="preset_halal_desc">标记猪源/酒精衍生物，以及来源存疑的明胶、酶制剂或E471/E472。</string>
+    <string name="preset_gluten_name">无麸质</string>
+    <string name="preset_gluten_short">无麸质</string>
+    <string name="preset_gluten_desc">标记小麦、大麦、黑麦、黑小麦、麦芽、斯佩耳特小麦及隐性麸质粘合剂。</string>
+    <string name="preset_nut_name">花生与树坚果</string>
+    <string name="preset_nut_short">坚果</string>
+    <string name="preset_nut_desc">标记花生、树坚果、坚果油、杏仁糖及隐性坚果衍生物。</string>
+    <string name="preset_dairy_name">无乳制品</string>
+    <string name="preset_dairy_short">无乳</string>
+    <string name="preset_dairy_desc">标记牛奶、酪蛋白、乳清、乳糖、乳脂、酥油及酪蛋白酸钠。</string>
+    <string name="preset_soy_name">无大豆</string>
+    <string name="preset_soy_short">无大豆</string>
+    <string name="preset_soy_desc">标记大豆、毛豆、豆腐、溜酱油、水解大豆蛋白及大豆卵磷脂核查项。</string>
+    <string name="preset_sesame_name">无芝麻</string>
+    <string name="preset_sesame_short">无芝麻</string>
+    <string name="preset_sesame_desc">标记芝麻籽、芝麻酱（tahini/gingelly/benne）及芝麻油。</string>
+    <string name="preset_seed_oil_name">无种子油</string>
+    <string name="preset_seed_oil_short">种子油</string>
+    <string name="preset_seed_oil_desc">标记菜籽油、大豆油、玉米油、葵花籽油、红花籽油及棉籽油。</string>
+    <string name="preset_fragrance_sulfate_name">无香精与硫酸盐</string>
+    <string name="preset_fragrance_sulfate_short">温和INCI</string>
+    <string name="preset_fragrance_sulfate_desc">标记香精（parfum）、致敏香料、SLS/SLES硫酸盐表活、对羟基苯甲酸酯及刺激性PEG。</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">建议避开 — 发现触发成分</string>
+    <string name="verdict_check">需核实 — 含来源待定成分</string>
+    <string name="verdict_safe">符合当前档案</string>
+    <string name="verdict_neutral">扫描标签以开始分析</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">手作燕麦巧克力曲奇</string>
+    <string name="demo_sample_cookie_subtitle">测试 E471、乳清、大豆卵磷脂、葵花籽油及“可能含坚果”提示</string>
+    <string name="demo_sample_broth_title">鲜香高汤浓汤块</string>
+    <string name="demo_sample_broth_subtitle">测试清真/纯素存疑成分：E621、E631、明胶、麦芽糊精、胭脂虫红</string>
+    <string name="demo_sample_clean_bar_title">有机橄榄无花果燕麦棒</string>
+    <string name="demo_sample_clean_bar_subtitle">用于货架A/B对比的纯净替代品（极少触发项）</string>
+    <string name="demo_sample_inci_title">植萃修护屏障霜 INCI</string>
+    <string name="demo_sample_inci_subtitle">测试化妆品INCI：烟酰胺、角鲨烷、香精、苯氧乙醇、羊毛脂</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">月度方案</string>
+    <string name="plan_cadence_monthly">每月</string>
+    <string name="plan_monthly_summary">按月灵活使用全部 Pro 配料分析工具。</string>
+    <string name="plan_yearly_title">年度方案</string>
+    <string name="plan_cadence_yearly">每年</string>
+    <string name="plan_yearly_badge" formatted="false">立省 50%</string>
+    <string name="plan_yearly_summary">全年日常买菜与护肤品成分核查的高性价比之选。</string>
+    <string name="plan_lifetime_title">终身方案</string>
+    <string name="plan_cadence_lifetime">一次性买断</string>
+    <string name="plan_lifetime_badge">超值推荐</string>
+    <string name="plan_lifetime_summary">一次购买，永久解锁所有 Pro 专业功能。</string>
+
+    <string name="auth_provider_none">离线</string>
+    <string name="auth_provider_local_vault">本地保险箱</string>
+    <string name="auth_provider_local_preview">离线预览</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">邮箱与密码</string>
+
+    <string name="auth_mode_foss_local_only">本地保险箱</string>
+    <string name="auth_mode_play_cloud_sync">云端同步</string>
+    <string name="auth_mode_play_local_preview">离线预览</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s，状态：%2$s。双击查看详情。</string>
+    <string name="ar_status_avoid">避开</string>
+    <string name="ar_status_may_contain">可能含有</string>
+    <string name="ar_status_check">核实</string>
+    <string name="ar_status_safe">安全</string>
+    <string name="badge_avoid">▲ 避开</string>
+    <string name="badge_avoid_cd">状态：避开</string>
+    <string name="badge_may_contain">⚠ 可能含有</string>
+    <string name="badge_may_contain_cd">警告：可能含有</string>
+    <string name="badge_check">◆ 核实</string>
+    <string name="badge_check_cd">状态：核实</string>
+    <string name="badge_safe">● 安全</string>
+    <string name="badge_safe_cd">状态：安全</string>
+    <string name="verdict_banner_cd">%1$s：%2$d项避开，%3$d项核实，%4$d项安全</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">通俗化学名与E编码解析</string>
+    <string name="inspector_pro_explainer_desc">解锁原料来源解析（动物源 / 植物源 / 发酵源）、饮食争议说明及完整隐藏别名库。</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">档案与家庭成员触发项</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">通俗化学名与来源说明</string>
+    <string name="origin_label_format">来源：%1$s</string>
+    <string name="inspector_ambiguity_title">争议与核实说明</string>
+    <string name="inspector_synonyms_title">已知别名 / 同义词</string>
+    <string name="inspector_label_breakdown_title">标签结构拆解</string>
+    <string name="inspector_structured_pro_title">多字段结构化标签解析器</string>
+    <string name="inspector_structured_pro_desc">离线自动将配料表、“可能含有”交叉污染提示、每份食用量与营养宏量数据拆分为清晰的卡片。</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ 交叉污染 / 可能含有提示</string>
+    <string name="parsed_ingredients_count">已解析配料（%1$d项）</string>
+    <string name="parsed_ingredients_truncated">显示前 80 项（共解析 %1$d 项配料）。</string>
+    <string name="structured_serving_macros_title">结构化份量与营养成分（%1$s）</string>
+    <string name="serving_size_format">每份分量：%1$s</string>
+    <string name="servings_per_container_format">每包装含份数：%1$s</string>
+    <string name="matched_ingredients_count">匹配的配料与触发项（%1$d项）</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">共享文本</string>
+    <string name="scan_mode_food">食品</string>
+    <string name="scan_mode_cosmetic">化妆品 INCI</string>
+    <string name="scan_cd_torch_off">关闭闪光灯</string>
+    <string name="scan_cd_torch_on">开启闪光灯</string>
+    <string name="scan_cd_resume_live">恢复实时扫描</string>
+    <string name="scan_cd_freeze_frame">定格画面</string>
+    <string name="scan_cd_switch_camera">切换至实时相机</string>
+    <string name="scan_cd_open_bench">打开演示与照片测试台</string>
+    <string name="scan_family_sweep_members">家庭成员联查（%1$d人）</string>
+    <string name="scan_no_presets">无预设</string>
+    <string name="scan_my_profile">我的档案</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">即时示例标签（100% 离线）</string>
+    <string name="scan_btn_enable_camera">启用实时相机</string>
+    <string name="scan_btn_scan_photo">扫描照片</string>
+    <string name="scan_btn_paste_label">粘贴标签</string>
+    <string name="scan_cd_photo_preview">已扫描配料标签照片预览</string>
+    <string name="scan_cd_frozen_frame">已定格的相机标签画面</string>
+    <string name="scan_bench_default_title">交互式标签测试台</string>
+    <string name="scan_bench_empty_hint">点击下方任意示例产品以测试实时 AR 标注框。</string>
+    <string name="scan_bench_tap_hint">点击任意彩色 AR 徽章或下方标签芯片查看详情</string>
+    <string name="scan_tray_empty_prompt">请将相机对准配料表或选择一个示例标签。</string>
+    <string name="scan_chip_status_may_contain">可能含有</string>
+    <string name="scan_chip_status_avoid">避开</string>
+    <string name="scan_chip_status_ambiguous">待核实</string>
+    <string name="scan_chip_status_safe">安全</string>
+    <string name="scan_chip_inspect_cd">查看 %1$s，状态 %2$s</string>
+    <string name="scan_barcode_format">条形码：%1$s</string>
+    <string name="scan_btn_save_barcode">保存条码</string>
+    <string name="scan_btn_inspect_card">详情卡片</string>
+    <string name="scan_btn_pin_a">固定到 A</string>
+    <string name="scan_btn_pin_b">固定到 B</string>
+    <string name="scan_paste_default_sample">配料：强化小麦粉、白砂糖、棕榈油、乳清粉、大豆卵磷脂、E471、E120。\n致敏提示：可能含有花生。</string>
+    <string name="scan_paste_dialog_title">粘贴或输入标签文本</string>
+    <string name="scan_paste_field_label">配料段落与营养成分</string>
+    <string name="scan_paste_btn_analyze">离线分析</string>
+    <string name="scan_save_dialog_title">保存标签与条码记忆</string>
+    <string name="scan_field_product_name">商品名称</string>
+    <string name="scan_save_include_audit">纳入批量储藏室盘点</string>
+    <string name="scan_barcode_dialog_title">记录本地条形码</string>
+    <string name="scan_field_barcode_code">条形码（EAN / UPC）</string>
+    <string name="scan_field_brand_optional">品牌（可选）</string>
+    <string name="scan_btn_save_offline">离线保存</string>
+    <string name="scan_default_grocery_label">食品杂货标签</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">货架 A/B</string>
+    <string name="compare_tab_history">历史记录</string>
+    <string name="compare_tab_barcodes">条形码</string>
+    <string name="compare_title">对比与储藏室实验室</string>
+    <string name="compare_empty_history_title">暂无保存的扫描记录</string>
+    <string name="compare_empty_history_subtitle">在扫描页面保存任意产品，即可建立你的离线储藏室盘点清单。</string>
+    <string name="compare_empty_barcodes_title">本地条码库为空</string>
+    <string name="compare_empty_barcodes_subtitle">离线保存条形码，下次购物时可快速识别商超自有品牌商品。</string>
+    <string name="compare_delete_scan_title">删除已保存的扫描？</string>
+    <string name="compare_delete_scan_body">确定要从离线扫描历史中移除“%1$s”吗？</string>
+    <string name="compare_delete_barcode_title">移除已保存的条码？</string>
+    <string name="compare_delete_barcode_body">确定要忘记本地条码 %1$s（%2$s）吗？</string>
+    <string name="compare_pro_shelf_title">货架 A/B 并排对比</string>
+    <string name="compare_pro_shelf_desc">在超市货架前固定两款商品，并排对比隐藏致敏原、“可能含有”提示及营养成分差异。</string>
+    <string name="compare_btn_load_demo_pair">加载示例 A/B 对比组</string>
+    <string name="compare_btn_swap">互换</string>
+    <string name="compare_empty_shelf_title">固定两款商品进行对比</string>
+    <string name="compare_empty_shelf_subtitle">在扫描界面点击“固定到 A”和“固定到 B”，或点击上方的“加载示例 A/B 对比组”。</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">共同触发项</string>
+    <string name="compare_only_in_format">仅 %1$s 含有</string>
+    <string name="compare_macro_deltas_title">营养宏量差异</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">槽位 %1$s，%2$s：%3$d 项避开，%4$d 项核实</string>
+    <string name="compare_slot_label">槽位 %1$s</string>
+    <string name="compare_none">无</string>
+    <string name="compare_pro_audit_title">批量储藏室盘点导出</string>
+    <string name="compare_pro_audit_desc">将选中的储藏室商品离线导出为 Markdown、CSV 表格或可打印 PDF 报告。</string>
+    <string name="compare_audit_summary_format">批量储藏室盘点（已选 %1$d 项 / 共 %2$d 项）</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">可打印 PDF</string>
+    <string name="compare_scan_verdict_cd">%1$s：%2$d 项避开，%3$d 项核实</string>
+    <string name="compare_btn_load_a">载入 A</string>
+    <string name="compare_btn_load_b">载入 B</string>
+    <string name="compare_chip_audit">盘点</string>
+    <string name="compare_chip_audit_cd">将 %1$s 纳入储藏室盘点</string>
+    <string name="compare_cd_delete_scan">删除已保存的扫描：%1$s</string>
+    <string name="compare_cd_delete_barcode">删除已保存的条码：%1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">饮食档案</string>
+    <string name="profiles_tab_glossary">E编码与 INCI</string>
+    <string name="glossary_filter_all">全部</string>
+    <string name="glossary_filter_e_numbers">E编码</string>
+    <string name="glossary_filter_allergens">致敏原</string>
+    <string name="glossary_filter_cosmetic">化妆品 INCI</string>
+    <string name="glossary_filter_ambiguous">待核实</string>
+    <string name="profiles_title">档案与添加剂词典</string>
+    <string name="profiles_remove_dialog_title">移除家庭档案？</string>
+    <string name="profiles_remove_dialog_body">确定要从此设备移除“%1$s”及其饮食预设吗？</string>
+    <string name="profiles_pro_family_title">无限家庭成员与 INCI 多档案</string>
+    <string name="profiles_pro_family_desc">为不同成员添加独立档案（如儿童坚果/乳制品过敏 + 父母清真 + 敏感肌护肤 INCI），一次相机扫描即可高亮所有人的忌口成分。</string>
+    <string name="profiles_family_sweep_title">多成员家庭联查</string>
+    <string name="profiles_family_sweep_subtitle">单次扫描即可标出所有已启用家庭档案的触发成分。</string>
+    <string name="profiles_btn_add_member">添加家庭成员</string>
+    <string name="profiles_toggle_on">开启</string>
+    <string name="profiles_toggle_off">关闭</string>
+    <string name="profiles_sweep_state_on">开启</string>
+    <string name="profiles_sweep_state_off">关闭</string>
+    <string name="profiles_sweep_chip_cd">%1$s 已纳入家庭联查：%2$s</string>
+    <string name="profiles_cd_delete_member">删除 %1$s</string>
+    <string name="profiles_editing_format">正在编辑：%1$s</string>
+    <string name="profiles_editing_hint">点击任意饮食或化妆品 INCI 预设，即可开启实时 AR 高亮标记。</string>
+    <string name="profiles_watchwords_title">个人避开关键词</string>
+    <string name="profiles_watchwords_hint">例如：甜叶菊、胭脂树橙、烟酰胺</string>
+    <string name="profiles_cd_add_watchword">添加避开词</string>
+    <string name="profiles_cd_remove_watchword">移除避开词 %1$s</string>
+    <string name="glossary_indexed_count_format">离线可查 %1$d 条 E编码、致敏原与 INCI 别名</string>
+    <string name="glossary_search_placeholder">搜索 E471、酪蛋白、胭脂虫红、香精、羊毛脂...</string>
+    <string name="glossary_empty_title">未找到匹配的 E编码或 INCI 词条</string>
+    <string name="glossary_empty_query_format">没有找到与“%1$s”匹配的条目。请检查拼写或重置筛选条件。</string>
+    <string name="glossary_empty_filter">没有符合当前分类筛选的词条。</string>
+    <string name="glossary_btn_clear_search">清除搜索</string>
+    <string name="profiles_new_member_title">新建家庭成员档案</string>
+    <string name="profiles_new_member_name_label">成员名称（例如：乐乐）</string>
+    <string name="profiles_new_member_extras_label">额外避开关键词（用逗号分隔）</string>
+    <string name="glossary_ambiguity_notes_format">争议说明：%1$s</string>
+    <string name="glossary_synonyms_format">同义词：%1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">不登录继续使用（离线模式）</string>
+    <string name="auth_cd_back">返回标签射线</string>
+    <string name="auth_top_title">账号与档案同步</string>
+    <string name="auth_hero_cloud_title">备份家庭成员档案</string>
+    <string name="auth_hero_vault_title">本地设备保险箱档案</string>
+    <string name="auth_hero_cloud_desc">可选的云同步可在更换手机时安全保留过敏原及 INCI 预设。实时相机扫描始终支持完全离线运行。</string>
+    <string name="auth_hero_vault_desc" formatted="false">此开源版本 100% 离线运行，不含任何追踪器或云端连接。</string>
+    <string name="auth_signing_in">正在登录...</string>
+    <string name="auth_continue_google">使用 Google 账号继续</string>
+    <string name="auth_create_account">创建账号</string>
+    <string name="auth_sign_in_email">使用邮箱登录</string>
+    <string name="auth_forgot_password">忘记密码？</string>
+    <string name="auth_or_with_email">或使用邮箱</string>
+    <string name="auth_sign_in">登录</string>
+    <string name="auth_label_display_name">显示名称</string>
+    <string name="auth_label_email">电子邮箱</string>
+    <string name="auth_label_password">密码</string>
+    <string name="auth_cd_hide_password">隐藏密码</string>
+    <string name="auth_cd_show_password">显示密码</string>
+    <string name="auth_reset_dialog_title">重置密码</string>
+    <string name="auth_reset_dialog_desc">请输入您的标签射线账号邮箱，以接收密码重置链接。</string>
+    <string name="auth_btn_send_reset">发送重置链接</string>
+    <string name="auth_default_vault_name">家庭保险箱</string>
+    <string name="auth_vault_card_title" formatted="false">100% 离线本地保险箱</string>
+    <string name="auth_vault_card_desc">此版本不使用邮箱或云账号。您可以选择为导出的 PDF 与 Markdown 储藏室盘点报告设置本地档案名称。</string>
+    <string name="auth_label_local_profile_name">本地档案名称</string>
+    <string name="auth_label_household_note">家庭备注（可选）</string>
+    <string name="auth_btn_save_local_vault">保存本地保险箱档案</string>
+    <string name="auth_error_display_name_short">请输入至少 2 个字符的显示名称。</string>
+    <string name="auth_error_invalid_email">请输入有效的电子邮箱地址。</string>
+    <string name="auth_error_empty_password">请输入密码。</string>
+    <string name="auth_error_password_short">密码长度至少需要 6 位。</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">此设备上没有可用于管理订阅的浏览器或 Play 商店应用。</string>
+    <string name="plans_choose_title">选择您的 Pro 方案</string>
+    <string name="plans_switch_active_preview">切换当前预览（%1$s）</string>
+    <string name="plans_upgrade_with_plan">升级到 %1$s（%2$s）</string>
+    <string name="plans_top_title">订阅与方案</string>
+    <string name="plans_status_pro_title">标签射线 Pro 已激活</string>
+    <string name="plans_status_free_title">标签射线免费版</string>
+    <string name="plans_status_pro_desc">已解锁全部家庭联查档案、货架 A/B 对比、结构化解析器与储藏室盘点导出功能。</string>
+    <string name="plans_status_free_desc">无限次实时 AR 扫描与 4,550+ 离线成分词典永久免费。如需家庭实用工具，可随时升级。</string>
+    <string name="plans_free_forever_heading">永久免费</string>
+    <string name="plans_pro_heading">标签射线 Pro 包含功能</string>
+    <string name="plans_free_feature_1">实时相机 AR 高亮（▲ 避开、◆ 核实、● 安全）</string>
+    <string name="plans_free_feature_2">4,550+ 离线 E100–E1521、致敏原与 INCI 词典</string>
+    <string name="plans_free_feature_3">全部 9 项饮食与护肤预设 + 自定义避开关键词</string>
+    <string name="plans_free_feature_4">本地条码记忆、快捷设置磁贴与系统分享目标</string>
+    <string name="plans_pro_feature_1">多字段结构化标签解析器与“可能含有”警示</string>
+    <string name="plans_pro_feature_2">单次扫描支持无限家庭成员档案联查</string>
+    <string name="plans_pro_feature_3">通俗 E编码来源解析与隐藏同义词说明</string>
+    <string name="plans_pro_feature_4">货架 A/B 并排对比 + 营养宏量差异</string>
+    <string name="plans_pro_feature_5">批量储藏室盘点导出（Markdown、CSV 与可打印 PDF）</string>
+    <string name="plans_btn_restore">恢复购买</string>
+    <string name="plans_btn_manage">管理订阅</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">设置</string>
+    <string name="settings_error_no_doc_saver">此设备上没有可用的文档保存应用。</string>
+    <string name="settings_error_no_file_picker">此设备上没有可用的文件选择器。</string>
+    <string name="settings_error_no_store_browser">没有可用于打开评分页面的应用商店或浏览器。</string>
+    <string name="settings_error_no_share_handler">此设备上没有可用于处理分享面板的应用。</string>
+    <string name="settings_error_no_email_app">未配置电子邮件应用。请联系 support@appfactory.io。</string>
+    <string name="settings_dev_title">开发者 / 预览</string>
+    <string name="settings_dev_cd_collapse">收起开发者选项</string>
+    <string name="settings_dev_cd_expand">展开开发者选项</string>
+    <string name="settings_dev_preview_title">预览模式（Free ↔ Pro）</string>
+    <string name="settings_dev_preview_subtitle">在商店内购上线前，在本地测试免费版与 Pro 版功能。</string>
+    <string name="settings_dev_channel_format">渠道：%1$s • 计费已上线：%2$s • 来源：%3$s</string>
+    <string name="settings_clear_cache_title">清除已保存的扫描缓存？</string>
+    <string name="settings_clear_cache_body">确定从本地历史中移除全部 %1$d 条已保存的扫描记录吗？您的饮食档案和条码记忆将保留不变。</string>
+    <string name="settings_clear_cache_confirm">清除扫描</string>
+    <string name="settings_account_cloud_title">账号与云同步</string>
+    <string name="settings_account_cloud_desc">可选使用 Google 或邮箱登录以备份家庭饮食档案。实时标签扫描始终离线可用。</string>
+    <string name="settings_account_foss_desc" formatted="false">100% 离线开源版本。档案与扫描记录均私密保存在本机存储中。</string>
+    <string name="settings_btn_sign_in_create">登录 / 创建账号</string>
+    <string name="settings_btn_create_local_vault">创建本地保险箱档案</string>
+    <string name="settings_synced_profiles_format">已同步 %1$d 个档案 • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">待同步 %1$d 个档案</string>
+    <string name="settings_syncing">正在同步...</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_sub_title">订阅与方案</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">FREE</string>
+    <string name="settings_sub_pro_desc">标签射线 Pro 已激活 — 结构化解析器、多成员家庭联查、货架 A/B 对比与盘点导出已解锁。</string>
+    <string name="settings_sub_free_desc">无限次实时 AR 扫描永久免费。对比 Pro 方案，解锁多成员家庭档案、货架 A/B 对比和 PDF/CSV 导出。</string>
+    <string name="settings_btn_manage_plan">管理方案与账单</string>
+    <string name="settings_btn_compare_plans">对比方案与升级</string>
+    <string name="settings_prefs_title">应用偏好设置</string>
+    <string name="settings_theme_label">主题</string>
+    <string name="settings_default_mode_label">默认扫描模式</string>
+    <string name="settings_mode_food_labels">食品标签</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_subtitle">按钮随壁纸色调变化；红/琥珀/翠绿 AR 标注框保持色彩校准。</string>
+    <string name="settings_haptics_title">致敏原锁定触感反馈</string>
+    <string name="settings_haptics_subtitle">当实时扫描锁定到“避开”触发成分时提供细腻触觉震动。</string>
+    <string name="settings_autosave_title">自动保存历史</string>
+    <string name="settings_autosave_subtitle">扫描条形码时在本地保留一条离线记录。</string>
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_btn_export_json">导出 JSON</string>
+    <string name="settings_btn_restore_json">恢复 JSON</string>
+    <string name="settings_btn_clear_scans_count">清除扫描（%1$d）</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">标签射线 100% 在本机运行，零广告、零追踪器。成分分类仅作信息参考，如有严重过敏，请务必核对实体产品包装。</string>
+    <string name="settings_about_title">关于标签射线</string>
+    <string name="settings_btn_rate_app">给应用评分</string>
+    <string name="settings_btn_send_feedback">发送反馈</string>
+    <string name="settings_version_format">版本 %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_privacy_p1" formatted="false">本机扫描优先：相机 OCR 文字识别、条码解码、成分匹配及 4,550+ 词典均 100% 在您的设备上运行，相机画面绝不会离开手机。</string>
+    <string name="legal_privacy_p2">零广告与零追踪：标签射线不包含任何广告 SDK、行为分析或第三方追踪库。</string>
+    <string name="legal_privacy_p3_foss">开源离线模式：此 FOSS 构建未声明任何联网权限。已保存的扫描、家庭档案及 JSON 备份仅存储在本地设备中。</string>
+    <string name="legal_privacy_p3_play">可选云端同步（Play 版）：登录账号完全自愿。如果您使用 Google 或邮箱登录，只有您的饮食家庭档案会同步到您专属的标签射线云端工作区（数据库：label-ray）。您随时可在设置中退出登录或永久删除云端账号及同步的档案数据。</string>
+    <string name="legal_privacy_p4">本地存储控制：您可直接从设置中将本地档案与扫描历史导出为 JSON、清除缓存的扫描记录或删除账号。</string>
+    <string name="legal_terms_title">服务条款</string>
+    <string name="legal_terms_p1">仅供参考用途：标签射线提供的成分高亮、E编码解析与饮食整理仅作日常便利辅助，它并非医疗器械、临床过敏检测或宗教认证服务。</string>
+    <string name="legal_terms_p2">核实责任：OCR 识别可能受光线、反光、曲面包装或印刷质量影响，且厂商随时可能调整配方。购买或食用前请务必仔细核对实体包装标签。</string>
+    <string name="legal_terms_p3">方案与许可：核心扫描、词典查询和预设无需登录即可免费使用。Pro 功能解锁可选的进阶工具。标签射线源代码基于 Apache License 2.0 协议开源。</string>
+    <string name="legal_licenses_title">开源许可</string>
+    <string name="legal_licenses_p1">LabelRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore &amp; Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Plus Jakarta Sans 与 JetBrains Mono 字体 — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android、tessdata_fast (eng) 与 ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization 与 Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">确定退出登录？</string>
+    <string name="settings_logout_body">您已保存的扫描、本地条码记忆与饮食档案仍将安全保留在本机。云端档案同步将暂停，直至您重新登录。</string>
+    <string name="settings_delete_account_title_step1">删除账号？</string>
+    <string name="settings_delete_account_title_step2">确认永久删除</string>
+    <string name="settings_delete_account_body_step1">删除账号将永久移除您的标签射线登录凭证及所有已同步的云端家庭档案。除非您手动清除，否则本地设备上的扫描记录仍会保留。</string>
+    <string name="settings_delete_account_body_step2">此操作无法撤销。您的云端档案备份及身份认证凭据将立即被永久抹除。</string>
+    <string name="settings_deleting">正在删除...</string>
+    <string name="settings_delete_permanently">永久删除</string>
+    <string name="settings_reauth_title">验证您的登录身份</string>
+    <string name="settings_reauth_account_format">账号：%1$s</string>
+    <string name="settings_reauth_current_password">当前密码</string>
+    <string name="settings_reauth_verifying">正在验证...</string>
+    <string name="settings_reauth_verify_google">通过 Google 验证</string>
+    <string name="settings_reauth_verify_delete">验证并删除</string>
+    <string name="share_app_text">使用标签射线离线核查食品和化妆品成分表：%1$s</string>
+    <string name="share_app_subject">标签射线 成分扫描器</string>
+    <string name="share_app_chooser">分享标签射线</string>
+    <string name="feedback_email_subject">标签射线 反馈 (v%1$s)</string>
+</resources>

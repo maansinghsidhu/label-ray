@@ -40,12 +40,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.R
 import io.appfactory.labelray.ui.components.ArHighlightOverlay
 import io.appfactory.labelray.ui.components.IngredientDetailSheet
 import io.appfactory.labelray.ui.components.LabelCameraPreview
@@ -285,7 +287,7 @@ private fun ScanViewportContent(
             if (state.isFrozen && frozenFrame != null) {
                 Image(
                     bitmap = frozenFrame,
-                    contentDescription = "Frozen camera label frame",
+                    contentDescription = stringResource(R.string.scan_cd_frozen_frame),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -368,7 +370,7 @@ private fun ScanDialogsAndSheets(
         val defaultTitle =
             state.analysis?.knownBarcodeProductName
                 ?: state.analysis?.structuredFields?.productTitleGuess
-                ?: "Grocery Label"
+                ?: stringResource(R.string.scan_default_grocery_label)
         SaveScanDialog(
             defaultName = defaultTitle,
             onDismiss = onDismissSave,

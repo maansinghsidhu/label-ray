@@ -1,0 +1,28 @@
+Pindai label komposisi makanan dan kosmetik secara real-time dengan sorotan AR kamera langsung secara offline — tanpa wajib daftar akun, tanpa pencarian cloud, dan bebas iklan.
+Arahkan kamera ke kemasan bahan pangan atau daftar INCI skincare mana pun untuk mendeteksi alergen, bahan tambahan (kode E), dan konflik diet dalam hitungan sepersekian detik meski di bawah lampu toko yang silau.
+Berjalan 100% offline dengan katalog bawaan 4.550+ istilah komposisi yang dapat dicari (703 entri kanonik), sehingga produk merek toko, barang impor, maupun item tanpa barcode tetap langsung terbaca.
+
+FITUR GRATIS
+- Sorotan AR Langsung Merah / Kuning / Hijau: Kotak pembatas real-time memadukan warna kontras dengan lencana bentuk yang aksesibel (HINDARI, PERIKSA, AMAN, serta peringatan garis putus-putus MUNGKIN MENGANDUNG kontaminasi silang).
+- 4.550+ Istilah & Glosarium Room FTS5: Pencarian teks penuh instan offline pada 703 bahan tambahan E100–E1521 terkurasi, sinonim alergen tersembunyi, dan senyawa INCI kosmetik.
+- Preset Diet & INCI: Filter sekali ketuk untuk Vegan, Cek Halal, Bebas Gluten, Alergi Kacang, Bebas Susu, Bebas Kedelai, Bebas Wijen, Bebas Minyak Biji, INCI Bebas Pewangi & Sulfat, serta daftar hindari kustom Anda sendiri.
+- Mode Makanan & INCI Kosmetik: Beralih mulus antara label komposisi makanan dan daftar INCI perawatan kulit maupun tubuh.
+- Memori Barcode Lokal & Meja Uji Foto: Simpan barcode secara lokal di perangkat, periksa foto galeri, tempel teks label, atau uji contoh label interaktif kapan saja.
+- Kemampuan Asli Android: Buka seketika dari Ubin Setelan Cepat "Quick Label Check", gunakan Pintasan Aplikasi ("Pindai Makanan", "Pindai INCI Kosmetik", "Ganti Profil"), atau bagikan foto produk dan teks komposisi langsung via Android Share Target.
+- Desain Material 3 & Umpan Balik Haptik Presisi: Tema Warm Botanical Parchment (terang) dan Deep Slate-Forest (gelap) dengan Material You opsional serta getaran haptik terkendali saat alergen terkunci.
+
+FITUR PRO (100% DI PERANGKAT)
+- Pengurai Multi-Bidang Terstruktur: Memisahkan otomatis daftar komposisi, klausul "Mungkin Mengandung", deklarasi alergen, dan baris nutrisi.
+- Profil Keluarga Multi-Anggota: Jalankan satu sapuan kamera untuk profil anggota keluarga tanpa batas (mis. alergi kacang/susu, cek Halal, kulit sensitif INCI) dengan rincian pemicu per orang.
+- Penjelas Kode E Bahasa Sederhana: Lihat asal, fungsi, dan konteks diet untuk kode E maupun sinonim kimia langsung di dalam inspektor.
+- Perbandingan Rak A/B: Bandingkan dua produk berdampingan berdasarkan pemicu komposisi, peringatan kontaminasi silang, dan selisih nutrisi makro.
+- Ekspor Audit Dapur: Ekspor hasil pindaian tersimpan dan audit dalam format Markdown, lembar CSV, atau PDF siap cetak melalui Share Sheet Android.
+- Paket Fleksibel: Pilih akses Bulanan, Tahunan, atau Seumur Hidup tanpa iklan dengan pengelolaan mudah di Pengaturan.
+
+PRIVASI & KONTROL DATA
+- Nol iklan, nol pelacak, nol analitik, dan nol kewajiban daftar.
+- Build open-source FOSS tidak meminta izin internet sama sekali dan berjalan sepenuhnya di perangkat menggunakan Apache-2.0 Tesseract OCR serta ZXing; riwayat pindai dan profil keluarga 100% tetap di ponsel Anda.
+- Build Google Play juga secara default memakai penyimpanan lokal offline; masuk opsional dengan Google atau Email di Pengaturan memungkinkan cadangan dan sinkronisasi profil keluarga antarperangkat, lengkap dengan Keluar sekali ketuk, Hapus Akun dua langkah, ekspor/pulihkan JSON lokal, serta Kebijakan Privasi & Ketentuan Layanan di dalam aplikasi.
+
+PEMBERITAHUAN INFORMASI
+LabelRay adalah alat bantu informasi dan pengorganisasian semata — BUKAN perangkat medis, uji alergi klinis, maupun lembaga sertifikasi keagamaan. Akurasi OCR dapat dipengaruhi pantulan cahaya, kemasan melengkung, atau kualitas cetak, dan produsen dapat mengubah formula tanpa pemberitahuan. Selalu periksa kemasan fisik produk sebelum dikonsumsi atau digunakan, terutama bagi penderita alergi berat atau anafilaksis.

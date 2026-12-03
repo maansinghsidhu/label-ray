@@ -1,0 +1,6 @@
+LabelRay ilk sürümü yayında!
+- Canlı HUD ve raf karşılaştırma modlu çevrimdışı AR gıda ve kozmetik INCI tarayıcısı.
+- Alerjen uyarıları, E-kodu sözlüğü ve aile beslenme profilleri.
+- Tarama geçmişini Markdown, CSV veya PDF olarak dışa aktarma.
+- İsteğe bağlı Google/E-posta eşitleme, tek dokunuşla Çıkış ve uygulama içi Hesap Silme.
+- Geliştirici önizleme anahtarıyla Ücretsiz ve Pro plan yönetimi.

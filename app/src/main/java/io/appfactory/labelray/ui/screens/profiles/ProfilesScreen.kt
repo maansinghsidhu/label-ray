@@ -52,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -60,6 +61,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.DietaryPreset
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import io.appfactory.labelray.domain.model.IngredientEntry
@@ -160,10 +162,10 @@ private fun ProfilesDialogsHost(
     if (memberToDelete != null) {
         AlertDialog(
             onDismissRequest = onDismissDeleteMember,
-            title = { Text("Remove Family Profile?") },
+            title = { Text(stringResource(R.string.profiles_remove_dialog_title)) },
             text = {
                 Text(
-                    "Remove \"${memberToDelete.name}\" and its dietary presets from this device?",
+                    stringResource(R.string.profiles_remove_dialog_body, memberToDelete.name),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             },
@@ -179,13 +181,13 @@ private fun ProfilesDialogsHost(
                         contentColor = MaterialTheme.colorScheme.onError,
                     ),
                     modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text("Remove") }
+                ) { Text(stringResource(R.string.action_remove)) }
             },
             dismissButton = {
                 TextButton(
                     onClick = onDismissDeleteMember,
                     modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text("Cancel") }
+                ) { Text(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -202,7 +204,7 @@ private fun ProfilesHeaderSection(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "Profiles & Additive Glossary",
+            stringResource(R.string.profiles_title),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.semantics { heading() },
         )
@@ -214,7 +216,7 @@ private fun ProfilesHeaderSection(
                 FilterChip(
                     selected = state.subTab == tab,
                     onClick = { onAction(ProfilesAction.SelectSubTab(tab)) },
-                    label = { Text(tab.label) },
+                    label = { Text(stringResource(tab.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -242,10 +244,8 @@ private fun FamilySweepHeaderCard(
 ) {
     if (state.tier != AppTier.PRO) {
         ProPreviewCalloutCard(
-            featureTitle = "Unlimited Multi-Member Family & INCI Profiles",
-            featureDescription =
-            "Add separate profiles (e.g., Kid Nut/Dairy + Parent Halal + Sensitive Skincare INCI) " +
-                "and highlight triggers per family member in one camera sweep.",
+            featureTitle = stringResource(R.string.profiles_pro_family_title),
+            featureDescription = stringResource(R.string.profiles_pro_family_desc),
             isBillingLive = state.isBillingLive,
             onUnlockPreview = onExploreProPlans,
         )
@@ -273,9 +273,12 @@ private fun FamilySweepHeaderCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                    Text("Multi-Member Family Sweep", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Flag triggers for all active family profiles in one scan.",
+                        stringResource(R.string.profiles_family_sweep_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        stringResource(R.string.profiles_family_sweep_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -297,7 +300,7 @@ private fun FamilySweepHeaderCard(
             OutlinedButton(onClick = onAddMemberClick, modifier = Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Add Family Member")
+                Text(stringResource(R.string.profiles_btn_add_member))
             }
         }
     }
@@ -312,6 +315,11 @@ private fun FamilyMemberChip(
     onRequestDeleteMember: (Long) -> Unit,
 ) {
     val selected = member.id == state.selectedProfileId
+    val sweepStateWord =
+        stringResource(
+            if (member.isActive) R.string.profiles_sweep_state_on else R.string.profiles_sweep_state_off,
+        )
+    val sweepChipCd = stringResource(R.string.profiles_sweep_chip_cd, member.name, sweepStateWord)
     Surface(
         color =
         if (selected) {
@@ -348,14 +356,17 @@ private fun FamilyMemberChip(
                 FilterChip(
                     selected = member.isActive,
                     onClick = { onAction(ProfilesAction.ToggleMemberActive(member.id)) },
-                    label = { Text(if (member.isActive) "ON" else "OFF") },
+                    label = {
+                        Text(
+                            stringResource(
+                                if (member.isActive) R.string.profiles_toggle_on else R.string.profiles_toggle_off,
+                            ),
+                        )
+                    },
                     modifier =
                     Modifier
                         .heightIn(min = 48.dp)
-                        .semantics {
-                            contentDescription =
-                                "${member.name} included in Family Sweep: ${if (member.isActive) "on" else "off"}"
-                        },
+                        .semantics { contentDescription = sweepChipCd },
                 )
             }
             if (state.profiles.size > 1) {
@@ -365,7 +376,7 @@ private fun FamilyMemberChip(
                 ) {
                     Icon(
                         Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete ${member.name}",
+                        contentDescription = stringResource(R.string.profiles_cd_delete_member, member.name),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -390,9 +401,12 @@ private fun ProfilePresetEditorCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Editing: ${profile.name}", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Tap any dietary or cosmetic INCI preset to enable instant AR highlights.",
+                stringResource(R.string.profiles_editing_format, profile.name),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                stringResource(R.string.profiles_editing_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -407,7 +421,7 @@ private fun ProfilePresetEditorCard(
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onAction(ProfilesAction.TogglePreset(profile.id, preset))
                         },
-                        label = { Text(preset.displayName) },
+                        label = { Text(stringResource(preset.displayNameRes)) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
@@ -436,7 +450,7 @@ private fun CustomAvoidWatchwordSection(
     onAdd: () -> Unit,
     onRemove: (String) -> Unit,
 ) {
-    Text("Personal Avoid Watchwords", style = MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.profiles_watchwords_title), style = MaterialTheme.typography.titleSmall)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -445,12 +459,12 @@ private fun CustomAvoidWatchwordSection(
         OutlinedTextField(
             value = inputValue,
             onValueChange = onInputChange,
-            label = { Text("e.g. stevia, annatto, niacinamide") },
+            label = { Text(stringResource(R.string.profiles_watchwords_hint)) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
         Button(onClick = onAdd, enabled = inputValue.isNotBlank(), modifier = Modifier.heightIn(min = 52.dp)) {
-            Icon(Icons.Outlined.Add, contentDescription = "Add watchword")
+            Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.profiles_cd_add_watchword))
         }
     }
     if (terms.isNotEmpty()) {
@@ -459,6 +473,7 @@ private fun CustomAvoidWatchwordSection(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             for (term in terms) {
+                val removeCd = stringResource(R.string.profiles_cd_remove_watchword, term)
                 FilterChip(
                     selected = true,
                     onClick = { onRemove(term) },
@@ -473,7 +488,7 @@ private fun CustomAvoidWatchwordSection(
                     modifier =
                     Modifier
                         .heightIn(min = 48.dp)
-                        .semantics { contentDescription = "Remove watchword $term" },
+                        .semantics { contentDescription = removeCd },
                 )
             }
         }
@@ -487,7 +502,7 @@ private fun GlossarySearchHeader(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "${state.totalIndexedTermsCount} searchable E-numbers, allergens & INCI synonyms offline",
+            text = stringResource(R.string.glossary_indexed_count_format, state.totalIndexedTermsCount),
             style = MonoCodeStyle,
             color = MaterialTheme.colorScheme.secondary,
         )
@@ -495,7 +510,7 @@ private fun GlossarySearchHeader(
             value = state.glossaryQuery,
             onValueChange = { onAction(ProfilesAction.UpdateGlossaryQuery(it)) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            placeholder = { Text("Search E471, casein, carmine, parfum, lanolin...") },
+            placeholder = { Text(stringResource(R.string.glossary_search_placeholder)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -507,7 +522,7 @@ private fun GlossarySearchHeader(
                 FilterChip(
                     selected = state.glossaryFilter == filter,
                     onClick = { onAction(ProfilesAction.SelectGlossaryFilter(filter)) },
-                    label = { Text(filter.label) },
+                    label = { Text(stringResource(filter.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -536,20 +551,20 @@ private fun GlossaryEmptyStateCard(
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
-                Text("No Matching E-Numbers or INCI Terms", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.glossary_empty_title), style = MaterialTheme.typography.titleSmall)
             }
             Text(
                 text =
                 if (query.isNotBlank()) {
-                    "No catalog entries matched \"$query\". Check spelling or reset filters."
+                    stringResource(R.string.glossary_empty_query_format, query)
                 } else {
-                    "No catalog entries matched the active category filter."
+                    stringResource(R.string.glossary_empty_filter)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             OutlinedButton(onClick = onClearSearch, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Clear search")
+                Text(stringResource(R.string.glossary_btn_clear_search))
             }
         }
     }
@@ -577,7 +592,7 @@ private fun GlossaryEntryRow(
                 entry.code?.let { Text(it, style = MonoCodeStyle, color = MaterialTheme.colorScheme.primary) }
             }
             Text(
-                text = "${entry.origin.displayLabel} • ${entry.plainEnglishSummary}",
+                text = "${stringResource(entry.origin.labelRes)} • ${entry.plainEnglishSummary}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
@@ -604,7 +619,7 @@ private fun AddFamilyMemberDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Family Member Profile") },
+        title = { Text(stringResource(R.string.profiles_new_member_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -613,7 +628,7 @@ private fun AddFamilyMemberDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Member Name (e.g. Maya)") },
+                    label = { Text(stringResource(R.string.profiles_new_member_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -629,7 +644,7 @@ private fun AddFamilyMemberDialog(
                                 val next = if (active) selectedPresets - preset else selectedPresets + preset
                                 selectedPresetIdsCsv = next.joinToString(",") { it.name }
                             },
-                            label = { Text(preset.shortLabel) },
+                            label = { Text(stringResource(preset.shortLabelRes)) },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
@@ -637,7 +652,7 @@ private fun AddFamilyMemberDialog(
                 OutlinedTextField(
                     value = customText,
                     onValueChange = { customText = it },
-                    label = { Text("Extra avoid keywords (comma-separated)") },
+                    label = { Text(stringResource(R.string.profiles_new_member_extras_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -652,12 +667,12 @@ private fun AddFamilyMemberDialog(
                 enabled = name.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Create")
+                Text(stringResource(R.string.action_create))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -676,18 +691,21 @@ private fun GlossaryDetailDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("Origin: ${entry.origin.displayLabel}", style = MonoCodeStyle)
+                Text(
+                    stringResource(R.string.origin_label_format, stringResource(entry.origin.labelRes)),
+                    style = MonoCodeStyle,
+                )
                 Text(entry.plainEnglishSummary, style = MaterialTheme.typography.bodyMedium)
                 if (entry.ambiguityNote.isNotBlank()) {
                     Text(
-                        "Ambiguity Notes: ${entry.ambiguityNote}",
+                        stringResource(R.string.glossary_ambiguity_notes_format, entry.ambiguityNote),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (entry.synonyms.isNotEmpty()) {
                     Text(
-                        "Synonyms: ${entry.synonyms.joinToString(", ")}",
+                        stringResource(R.string.glossary_synonyms_format, entry.synonyms.joinToString(", ")),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -696,7 +714,7 @@ private fun GlossaryDetailDialog(
         },
         confirmButton = {
             Button(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Done")
+                Text(stringResource(R.string.action_done))
             }
         },
     )

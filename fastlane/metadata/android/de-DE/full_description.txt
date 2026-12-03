@@ -1,0 +1,28 @@
+Scanne Lebensmittel- und Kosmetik-Zutatenlisten in Echtzeit mit Offline-AR-Hervorhebung – ohne Kontozwang, ohne Cloud-Abfragen und völlig werbefrei.
+Richte die Kamera auf jede Supermarktverpackung oder Pflege-INCI-Liste, um Allergene, E-Nummern und Ernährungskonflikte selbst bei grellem Ladenlicht in Sekundenbruchteilen zu erkennen.
+Funktioniert zu 100 % offline mit einem integrierten Katalog aus über 4.550 durchsuchbaren Begriffen (703 kanonische Einträge), sodass auch Eigenmarken, Importartikel und Produkte ohne Barcode sofort funktionieren.
+
+KOSTENLOSE FUNKTIONEN
+- Live-AR-Markierung in Rot / Gelb / Grün: Echtzeit-Rahmen verbinden eindeutige Farben mit barrierefreien Form-Badges (MEIDEN, PRÜFEN, SICHER sowie gestrichelte KANN-ENTHALTEN-Spurenhinweise).
+- 4.550+ Suchbegriffe & Room-FTS5-Glossar: Sofortige Offline-Volltextsuche in 703 kuratierten E100–E1521-Zusatzstoffen, versteckten Allergen-Synonymen und kosmetischen INCI-Stoffen.
+- Ernährungs- & INCI-Filter: Ein-Tipp-Profile für Vegan, Halal-Check, Glutenfrei, Nussallergie, Laktose-/Milchfrei, Sojafrei, Sesamfrei, Ohne Saatöle, Duftstoff- & Sulfatfrei (INCI) sowie deine eigene Verbotsliste.
+- Lebensmittel- & Kosmetik-INCI-Modus: Nahtloser Wechsel zwischen Zutatenlisten für Lebensmittel und INCI-Deklarationen von Kosmetika.
+- Lokaler Barcode-Speicher & Foto-Werkbank: Barcodes lokal sichern, Galeriefotos prüfen, kopierten Text einfügen oder interaktive Beispieletiketten testen.
+- Echte Android-Extras: Sofortstart über die Schnelleinstellungskachel „Quick Label Check“, App-Verknüpfungen („Lebensmittel scannen“, „Kosmetik-INCI scannen“, „Profil wechseln“) oder direktes Teilen von Fotos und Text über das Android-Teilen-Menü.
+- Material 3 & präzise Haptik: Themes Warmes Botanisches Pergament (Hell) und Tiefes Schiefer-Waldgrün (Dunkel) mit optionalem Material You und entprelltem Allergen-Vibrationsfeedback.
+
+PRO-FUNKTIONEN (100 % AUF DEM GERÄT)
+- Strukturierter Mehrfeld-Parser: Trennt automatisch Zutaten, „Kann Spuren enthalten“-Klauseln, Allergenhinweise und Nährwertzeilen.
+- Familienprofile für mehrere Personen: Ein einziger Kameraschwenk prüft unbegrenzt viele Profile (z. B. Nuss-/Milchallergie, Halal-Check, empfindliche Haut INCI) inklusive Auslöser-Aufschlüsselung pro Person.
+- Verständlicher E-Nummern-Erklärer: Herkunft, Funktion und Ernährungskontext zu E-Nummern und chemischen Synonymen direkt im Inspektor.
+- Regal-A/B-Vergleich: Zwei Produkte direkt nebeneinander anhand von Auslösern, Spurenhinweisen und Makronährstoff-Differenzen vergleichen.
+- Vorrats-Audit-Export: Gespeicherte Scans und Prüfberichte als Markdown, CSV-Tabelle oder druckfertiges PDF über das Android-Teilen-Menü exportieren.
+- Flexible Tarife: Monatlich, jährlich oder dauerhaft ohne Werbung wählen und bequem in den Einstellungen verwalten.
+
+DATENSCHUTZ & DATENKONTROLLE
+- Keine Werbung, keine Tracker, keine Analysen und keine Registrierungspflicht.
+- Open-Source-FOSS-Builds fordern keinerlei Internetberechtigung an und laufen rein lokal mit Apache-2.0 Tesseract OCR und ZXing; Scanverlauf und Familienprofile bleiben zu 100 % auf deinem Gerät.
+- Google-Play-Builds speichern standardmäßig ebenfalls lokal offline; optionale Anmeldung per Google oder E-Mail in den Einstellungen synchronisiert Familienprofile geräteübergreifend – mit 1-Tipp-Abmeldung, zweistufiger Kontolöschung, lokalem JSON-Export/-Import sowie integrierter Datenschutzerklärung und Nutzungsbedingungen.
+
+INFORMATIONSHINWEIS
+LabelRay ist ausschließlich ein Informations- und Organisationswerkzeug – KEIN Medizinprodukt, kein klinischer Allergietest und keine religiöse Zertifizierungsstelle. Die OCR-Erkennung kann durch Spiegelungen, gewölbte Verpackungen oder Druckqualität schwanken, zudem können Hersteller Rezepturen unangekündigt ändern. Prüfe vor Verzehr oder Anwendung stets die physische Verpackung, besonders bei schweren Allergien oder Anaphylaxie.

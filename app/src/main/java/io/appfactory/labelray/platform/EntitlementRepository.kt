@@ -1,5 +1,7 @@
 package io.appfactory.labelray.platform
 
+import androidx.annotation.StringRes
+import io.appfactory.labelray.R
 import kotlinx.coroutines.flow.StateFlow
 
 enum class AppTier {
@@ -45,6 +47,43 @@ enum class BillingPlan(
         highlightBadge = "BEST VALUE",
         summary = "Unlock every Pro capability permanently with a single purchase.",
     ),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_title
+                YEARLY -> R.string.plan_yearly_title
+                LIFETIME -> R.string.plan_lifetime_title
+            }
+
+    @get:StringRes
+    val cadenceRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_cadence_monthly
+                YEARLY -> R.string.plan_cadence_yearly
+                LIFETIME -> R.string.plan_cadence_lifetime
+            }
+
+    @get:StringRes
+    val highlightBadgeRes: Int?
+        get() =
+            when (this) {
+                MONTHLY -> null
+                YEARLY -> R.string.plan_yearly_badge
+                LIFETIME -> R.string.plan_lifetime_badge
+            }
+
+    @get:StringRes
+    val summaryRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_summary
+                YEARLY -> R.string.plan_yearly_summary
+                LIFETIME -> R.string.plan_lifetime_summary
+            }
 }
 
 /**

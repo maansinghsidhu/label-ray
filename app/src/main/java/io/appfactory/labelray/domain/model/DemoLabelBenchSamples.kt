@@ -1,5 +1,8 @@
 package io.appfactory.labelray.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.labelray.R
+
 /**
  * Interactive offline sample labels for the Demo / Photo Bench fallback when camera hardware
  * is unavailable or permission is declined, enabling immediate first-tap exploration.
@@ -7,7 +10,9 @@ package io.appfactory.labelray.domain.model
 data class DemoLabelSample(
     val id: String,
     val title: String,
+    @StringRes val titleRes: Int,
     val subtitle: String,
+    @StringRes val subtitleRes: Int,
     val scanMode: ScanMode,
     val barcode: String?,
     val rawText: String,
@@ -20,7 +25,9 @@ object DemoLabelBenchSamples {
             DemoLabelSample(
                 id = "sample_cookie",
                 title = "Artisan Oat & Choco Cookie",
+                titleRes = R.string.demo_sample_cookie_title,
                 subtitle = "Tests E471, whey, soy lecithin, sunflower oil & May Contain nuts",
+                subtitleRes = R.string.demo_sample_cookie_subtitle,
                 scanMode = ScanMode.FOOD,
                 barcode = "5012345678900",
                 rawText =
@@ -58,7 +65,9 @@ object DemoLabelBenchSamples {
             DemoLabelSample(
                 id = "sample_broth",
                 title = "Savory Pantry Broth Cube",
+                titleRes = R.string.demo_sample_broth_title,
                 subtitle = "Tests Halal/Vegan ambiguities: E621, E631, gelatin, maltodextrin, carmine",
+                subtitleRes = R.string.demo_sample_broth_subtitle,
                 scanMode = ScanMode.FOOD,
                 barcode = "4009876543211",
                 rawText =
@@ -87,7 +96,9 @@ object DemoLabelBenchSamples {
             DemoLabelSample(
                 id = "sample_clean_bar",
                 title = "Organic Olive & Fig Oat Bar",
+                titleRes = R.string.demo_sample_clean_bar_title,
                 subtitle = "Clean alternative for Shelf A/B comparison (minimal triggers)",
+                subtitleRes = R.string.demo_sample_clean_bar_subtitle,
                 scanMode = ScanMode.FOOD,
                 barcode = "7290011223344",
                 rawText =
@@ -118,7 +129,9 @@ object DemoLabelBenchSamples {
             DemoLabelSample(
                 id = "sample_inci",
                 title = "Botanical Barrier Cream INCI",
+                titleRes = R.string.demo_sample_inci_title,
                 subtitle = "Tests Cosmetic INCI: niacinamide, squalane, parfum, phenoxyethanol, lanolin",
+                subtitleRes = R.string.demo_sample_inci_subtitle,
                 scanMode = ScanMode.COSMETIC_INCI,
                 barcode = "3600550998877",
                 rawText =

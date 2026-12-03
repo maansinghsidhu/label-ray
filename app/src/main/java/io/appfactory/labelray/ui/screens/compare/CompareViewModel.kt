@@ -2,6 +2,7 @@ package io.appfactory.labelray.ui.screens.compare
 
 import android.content.ActivityNotFoundException
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -9,6 +10,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.catalog.IngredientCatalogRepository
 import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
@@ -41,10 +43,13 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 
-enum class CompareTab(val label: String) {
-    SHELF_AB("Shelf A/B"),
-    HISTORY("History"),
-    BARCODES("Barcodes"),
+enum class CompareTab(
+    val label: String,
+    @StringRes val labelRes: Int,
+) {
+    SHELF_AB("Shelf A/B", R.string.compare_tab_shelf_ab),
+    HISTORY("History", R.string.compare_tab_history),
+    BARCODES("Barcodes", R.string.compare_tab_barcodes),
 }
 
 sealed interface CompareAction {

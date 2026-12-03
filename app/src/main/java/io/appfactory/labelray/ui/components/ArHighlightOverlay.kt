@@ -13,8 +13,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.IngredientSeverity
 import io.appfactory.labelray.domain.model.MatchedIngredientHighlight
 import io.appfactory.labelray.domain.model.NormalizedBoundingBox
@@ -175,17 +177,18 @@ private fun ArBoxTapTargetAndTag(
     val pxW = ((safeRight - safeLeft) * widthPx).coerceAtLeast(minTapPx)
 
     val glyph = severityGlyph(match)
-    val spokenSeverity = severitySpokenLabel(match)
+    val spokenSeverity = stringResource(severitySpokenLabelRes(match))
+    val highlightDescription = stringResource(R.string.ar_highlight_cd, match.canonicalName, spokenSeverity)
 
     Box(
         modifier =
         Modifier
-            .offset { IntOffset(pxLeft, tagTop) }
+            .absoluteOffset { IntOffset(pxLeft, tagTop) }
             .size(
                 width = with(density) { pxW.toDp() },
                 height = with(density) { combinedH.toDp() },
             ).semantics(mergeDescendants = true) {
-                contentDescription = "${match.canonicalName}, status $spokenSeverity. Double tap to inspect."
+                contentDescription = highlightDescription
             }.clickable(onClick = onSelect),
     ) {
         Surface(
@@ -231,10 +234,11 @@ private fun severityGlyph(match: MatchedIngredientHighlight): String = when (mat
     IngredientSeverity.SAFE -> "●"
 }
 
-private fun severitySpokenLabel(match: MatchedIngredientHighlight): String = when (match.severity) {
-    IngredientSeverity.AVOID -> "Avoid"
-    IngredientSeverity.AMBIGUOUS -> if (match.isCrossContactWarning) "May contain" else "Check"
-    IngredientSeverity.SAFE -> "Safe"
+private fun severitySpokenLabelRes(match: MatchedIngredientHighlight): Int = when (match.severity) {
+    IngredientSeverity.AVOID -> R.string.ar_status_avoid
+    IngredientSeverity.AMBIGUOUS ->
+        if (match.isCrossContactWarning) R.string.ar_status_may_contain else R.string.ar_status_check
+    IngredientSeverity.SAFE -> R.string.ar_status_safe
 }
 
 private fun severityColor(

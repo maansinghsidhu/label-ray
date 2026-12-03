@@ -32,11 +32,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.IngredientSeverity
 import io.appfactory.labelray.domain.model.OverallVerdict
 import io.appfactory.labelray.ui.theme.LabelRayTheme
@@ -65,24 +67,24 @@ fun SeverityBadge(
                     semantic.avoidContainer,
                     semantic.onAvoidContainer,
                     Icons.Outlined.ReportProblem,
-                    "▲ AVOID",
-                    "Status Avoid",
+                    stringResource(R.string.badge_avoid),
+                    stringResource(R.string.badge_avoid_cd),
                 )
             IngredientSeverity.AMBIGUOUS ->
                 BadgeStyle(
                     semantic.ambiguousContainer,
                     semantic.onAmbiguousContainer,
                     Icons.AutoMirrored.Outlined.HelpOutline,
-                    if (isCrossContact) "⚠ MAY CONTAIN" else "◆ CHECK",
-                    if (isCrossContact) "Warning May Contain" else "Status Check",
+                    stringResource(if (isCrossContact) R.string.badge_may_contain else R.string.badge_check),
+                    stringResource(if (isCrossContact) R.string.badge_may_contain_cd else R.string.badge_check_cd),
                 )
             IngredientSeverity.SAFE ->
                 BadgeStyle(
                     semantic.safeContainer,
                     semantic.onSafeContainer,
                     Icons.Outlined.CheckCircle,
-                    "● SAFE",
-                    "Status Safe",
+                    stringResource(R.string.badge_safe),
+                    stringResource(R.string.badge_safe_cd),
                 )
         }
 
@@ -140,6 +142,8 @@ fun VerdictSummaryBanner(
     val bg by animateColorAsState(targetValue = targetBg, animationSpec = tween(180), label = "verdictBg")
     val fg by animateColorAsState(targetValue = targetFg, animationSpec = tween(180), label = "verdictFg")
 
+    val verdictLabel = stringResource(verdict.labelRes)
+    val bannerCd = stringResource(R.string.verdict_banner_cd, verdictLabel, avoidCount, ambiguousCount, safeCount)
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = bg,
@@ -152,8 +156,7 @@ fun VerdictSummaryBanner(
             Modifier
                 .padding(horizontal = 12.dp, vertical = 10.dp)
                 .semantics(mergeDescendants = true) {
-                    contentDescription =
-                        "${verdict.label}: $avoidCount avoid, $ambiguousCount check, $safeCount safe"
+                    contentDescription = bannerCd
                 },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -175,7 +178,7 @@ fun VerdictSummaryBanner(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "${verdict.glyph} ${verdict.label}",
+                    text = "${verdict.glyph} $verdictLabel",
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 2,
                     modifier = Modifier.clearAndSetSemantics {},
@@ -186,7 +189,7 @@ fun VerdictSummaryBanner(
                 label = "verdictCounts",
             ) { (a, c, s) ->
                 Text(
-                    text = "▲$a ◆$c ●$s",
+                    text = stringResource(R.string.verdict_counts_format, a, c, s),
                     style = MonoCodeStyle,
                     color = fg,
                     modifier = Modifier.clearAndSetSemantics {},
@@ -203,7 +206,7 @@ fun ProPreviewCalloutCard(
     @Suppress("UNUSED_PARAMETER") isBillingLive: Boolean = false,
     onUnlockPreview: () -> Unit,
     modifier: Modifier = Modifier,
-    ctaLabel: String = "Explore LabelRay Pro",
+    ctaLabel: String = stringResource(R.string.cta_explore_pro),
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -226,7 +229,7 @@ fun ProPreviewCalloutCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Text(
-                    text = "PRO • $featureTitle",
+                    text = stringResource(R.string.pro_callout_title_format, featureTitle),
                     style = MaterialTheme.typography.titleSmall,
                 )
             }

@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ラベルレイ</string>
+    <string name="tile_quick_label_check">クイック成分チェック</string>
+    <string name="shortcut_food_short">食品スキャン</string>
+    <string name="shortcut_food_long">食品原材料ラベルをスキャン</string>
+    <string name="shortcut_cosmetic_short">INCIスキャン</string>
+    <string name="shortcut_cosmetic_long">化粧品INCIラベルをスキャン</string>
+    <string name="shortcut_profile_short">プロファイル切替</string>
+    <string name="shortcut_profile_long">食事・家族プロファイルを切替</string>
+    <string name="disclaimer_non_medical">本アプリは情報提供を目的としたラベル確認補助ツールであり、医療上の助言ではありません。重度のアレルギーがある場合は、必ず実物のパッケージをご確認ください。</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">スキャン</string>
+    <string name="nav_compare">比較</string>
+    <string name="nav_profiles">プロファイル</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_back">戻る</string>
+    <string name="action_done">完了</string>
+    <string name="action_delete">削除</string>
+    <string name="action_remove">除外</string>
+    <string name="action_create">作成</string>
+    <string name="action_save">保存</string>
+    <string name="action_continue">続行</string>
+    <string name="action_share">共有</string>
+    <string name="action_switch">切替</string>
+    <string name="cta_explore_pro">ラベルレイ Pro を見る</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">情報提供のみを目的としており、医療上の助言ではありません。必ず実物のパッケージをご確認ください。</string>
+    <string name="disclaimer_tray">情報確認の補助用であり、医療上の助言ではありません。必ず実物の表示をご確認ください。</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">システム設定に従う</string>
+    <string name="theme_light">ウォームパーチメント（ライト）</string>
+    <string name="theme_dark">スレートフォレスト（ダーク）</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システムのデフォルト</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">植物由来</string>
+    <string name="origin_animal">動物由来</string>
+    <string name="origin_mineral">鉱物・無機由来</string>
+    <string name="origin_synthetic">合成・化学由来</string>
+    <string name="origin_microbial_fermentation">微生物・発酵由来</string>
+    <string name="origin_mixed_source">混合・原料依存</string>
+    <string name="origin_unknown">由来不明</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">食品添加物</string>
+    <string name="category_allergen">アレルゲン・過敏成分</string>
+    <string name="category_cosmetic_inci">化粧品INCI成分</string>
+    <string name="category_oil_fat">油脂</string>
+    <string name="category_sweetener">甘味料</string>
+    <string name="category_colorant">着色料</string>
+    <string name="category_preservative">保存料</string>
+    <string name="category_emulsifier">乳化剤・安定剤</string>
+    <string name="category_flavor_enhancer">香料・調味料</string>
+    <string name="category_other">一般原材料</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">ヴィーガン</string>
+    <string name="preset_vegan_short">ヴィーガン</string>
+    <string name="preset_vegan_desc">動物由来成分および動物性・植物性の判別が必要な添加物を検出します。</string>
+    <string name="preset_halal_name">ハラールチェック</string>
+    <string name="preset_halal_short">ハラール</string>
+    <string name="preset_halal_desc">豚・アルコール由来成分や、由来の確認が必要なゼラチン・酵素・E471/E472を検出します。</string>
+    <string name="preset_gluten_name">グルテンフリー</string>
+    <string name="preset_gluten_short">グルテン</string>
+    <string name="preset_gluten_desc">小麦、大麦、ライ麦、ライコムギ、モルト、スペルト小麦、隠れたグルテン結着剤を検出します。</string>
+    <string name="preset_nut_name">ピーナッツ・ナッツ類</string>
+    <string name="preset_nut_short">ナッツ</string>
+    <string name="preset_nut_desc">落花生、木の実類、ナッツオイル、マジパン、およびナッツ由来成分を検出します。</string>
+    <string name="preset_dairy_name">乳製品フリー</string>
+    <string name="preset_dairy_short">乳製品</string>
+    <string name="preset_dairy_desc">牛乳、カゼイン、ホエイ、乳糖、乳脂肪、ギー、カゼインナトリウムを検出します。</string>
+    <string name="preset_soy_name">大豆フリー</string>
+    <string name="preset_soy_short">大豆</string>
+    <string name="preset_soy_desc">大豆、枝豆、豆腐、たまり醤油、加水分解大豆タンパク、大豆レシチンを検出します。</string>
+    <string name="preset_sesame_name">ごまフリー</string>
+    <string name="preset_sesame_short">ごま</string>
+    <string name="preset_sesame_desc">ごま、タヒニ、練りごま、ごま油およびその関連表示を検出します。</string>
+    <string name="preset_seed_oil_name">シードオイルフリー</string>
+    <string name="preset_seed_oil_short">植物種子油</string>
+    <string name="preset_seed_oil_desc">キャノーラ油・菜種油、大豆油、コーン油、ひまわり油、サフラワー油、綿実油を検出します。</string>
+    <string name="preset_fragrance_sulfate_name">無香料・サルフェートフリー</string>
+    <string name="preset_fragrance_sulfate_short">低刺激INCI</string>
+    <string name="preset_fragrance_sulfate_desc">香料（parfum）、着香アレルゲン、SLS/SLES硫酸系界面活性剤、パラベン、刺激性のPEGを検出します。</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">回避 — 該当成分あり</string>
+    <string name="verdict_check">要確認 — 由来不明・曖昧な成分あり</string>
+    <string name="verdict_safe">プロファイル適合</string>
+    <string name="verdict_neutral">ラベルをスキャンして解析</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">こだわりオーツ＆チョコクッキー</string>
+    <string name="demo_sample_cookie_subtitle">E471、ホエイ、大豆レシチン、ひまわり油、ナッツ類コンタミ表示をテスト</string>
+    <string name="demo_sample_broth_title">旨味ブイヨンキューブ</string>
+    <string name="demo_sample_broth_subtitle">ハラール・ヴィーガン要確認成分をテスト：E621、E631、ゼラチン、マルトデキストリン、コチニール</string>
+    <string name="demo_sample_clean_bar_title">有機オリーブ＆いちじくオーツバー</string>
+    <string name="demo_sample_clean_bar_subtitle">棚A/B比較用のクリーンな代替品（該当成分が最小限）</string>
+    <string name="demo_sample_inci_title">ボタニカル バリアクリーム INCI</string>
+    <string name="demo_sample_inci_subtitle">化粧品INCIをテスト：ナイアシンアミド、スクワラン、香料、フェノキシエタノール、ラノリン</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">月額プラン</string>
+    <string name="plan_cadence_monthly">／月</string>
+    <string name="plan_monthly_summary">すべてのProラベル解析ツールを柔軟な月単位で利用できます。</string>
+    <string name="plan_yearly_title">年額プラン</string>
+    <string name="plan_cadence_yearly">／年</string>
+    <string name="plan_yearly_badge" formatted="false">50% OFF</string>
+    <string name="plan_yearly_summary">毎日の食品・スキンケア確認に最もお得な年間プランです。</string>
+    <string name="plan_lifetime_title">買い切りプラン</string>
+    <string name="plan_cadence_lifetime">一回払い</string>
+    <string name="plan_lifetime_badge">一番お得</string>
+    <string name="plan_lifetime_summary">1回のお支払いで、すべてのPro機能を永久にアンロックします。</string>
+
+    <string name="auth_provider_none">オフライン</string>
+    <string name="auth_provider_local_vault">端末内ボールト</string>
+    <string name="auth_provider_local_preview">オフラインプレビュー</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">メール＆パスワード</string>
+
+    <string name="auth_mode_foss_local_only">端末内ボールト</string>
+    <string name="auth_mode_play_cloud_sync">クラウド同期</string>
+    <string name="auth_mode_play_local_preview">オフラインプレビュー</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s、判定：%2$s。ダブルタップで詳細を表示します。</string>
+    <string name="ar_status_avoid">回避</string>
+    <string name="ar_status_may_contain">混入の可能性</string>
+    <string name="ar_status_check">要確認</string>
+    <string name="ar_status_safe">安全</string>
+    <string name="badge_avoid">▲ 回避</string>
+    <string name="badge_avoid_cd">判定：回避</string>
+    <string name="badge_may_contain">⚠ 混入の可能性</string>
+    <string name="badge_may_contain_cd">警告：混入の可能性</string>
+    <string name="badge_check">◆ 要確認</string>
+    <string name="badge_check_cd">判定：要確認</string>
+    <string name="badge_safe">● 安全</string>
+    <string name="badge_safe_cd">判定：安全</string>
+    <string name="verdict_banner_cd">%1$s：回避 %2$d件、要確認 %3$d件、安全 %4$d件</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">化学名・E番号のわかりやすい解説</string>
+    <string name="inspector_pro_explainer_desc">由来別（動物性／植物性／発酵）の内訳、食事制限上の注意点、隠れた別名・同義語リストをアンロックします。</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">プロファイル・家族の該当項目</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">成分・由来に関する解説</string>
+    <string name="origin_label_format">由来: %1$s</string>
+    <string name="inspector_ambiguity_title">曖昧性・確認事項メモ</string>
+    <string name="inspector_synonyms_title">既知の別名・同義語</string>
+    <string name="inspector_label_breakdown_title">ラベル内訳</string>
+    <string name="inspector_structured_pro_title">多項目構造化ラベルパーサー</string>
+    <string name="inspector_structured_pro_desc">原材料名、「同一ライン製造（May Contain）」注意喚起、1回分の目安量、栄養成分マクロをオフラインで見やすいカードに自動分離します。</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ コンタミネーション・混入注意表示</string>
+    <string name="parsed_ingredients_count">解析された原材料（%1$d件）</string>
+    <string name="parsed_ingredients_truncated">解析された%1$d件のうち最初の80件を表示しています。</string>
+    <string name="structured_serving_macros_title">構造化栄養成分・目安量（%1$s）</string>
+    <string name="serving_size_format">1回分の目安量: %1$s</string>
+    <string name="servings_per_container_format">内容量あたりの回数: %1$s</string>
+    <string name="matched_ingredients_count">一致した原材料・該当項目（%1$d件）</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">共有テキスト</string>
+    <string name="scan_mode_food">食品</string>
+    <string name="scan_mode_cosmetic">化粧品INCI</string>
+    <string name="scan_cd_torch_off">ライトをオフにする</string>
+    <string name="scan_cd_torch_on">ライトをオンにする</string>
+    <string name="scan_cd_resume_live">ライブスキャンを再開</string>
+    <string name="scan_cd_freeze_frame">画面を静止する</string>
+    <string name="scan_cd_switch_camera">ライブカメラに切替</string>
+    <string name="scan_cd_open_bench">デモ＆写真ベンチを開く</string>
+    <string name="scan_family_sweep_members">家族一括チェック（%1$d人）</string>
+    <string name="scan_no_presets">プリセットなし</string>
+    <string name="scan_my_profile">マイプロファイル</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">サンプルラベル（完全オフライン）</string>
+    <string name="scan_btn_enable_camera">ライブカメラを有効化</string>
+    <string name="scan_btn_scan_photo">写真をスキャン</string>
+    <string name="scan_btn_paste_label">テキストを貼付</string>
+    <string name="scan_cd_photo_preview">スキャンした原材料ラベルの写真プレビュー</string>
+    <string name="scan_cd_frozen_frame">静止したカメラのラベル映像</string>
+    <string name="scan_bench_default_title">インタラクティブ・ラベルベンチ</string>
+    <string name="scan_bench_empty_hint">下のサンプル商品をタップして、ライブARボックスを試してください。</string>
+    <string name="scan_bench_tap_hint">カラーARバッジまたは下のチップをタップして詳細を確認</string>
+    <string name="scan_tray_empty_prompt">カメラを原材料表示に向けるか、サンプルラベルを選んでください。</string>
+    <string name="scan_chip_status_may_contain">混入の可能性</string>
+    <string name="scan_chip_status_avoid">回避</string>
+    <string name="scan_chip_status_ambiguous">要確認</string>
+    <string name="scan_chip_status_safe">安全</string>
+    <string name="scan_chip_inspect_cd">%1$sを確認、判定：%2$s</string>
+    <string name="scan_barcode_format">バーコード: %1$s</string>
+    <string name="scan_btn_save_barcode">バーコード保存</string>
+    <string name="scan_btn_inspect_card">詳細カード</string>
+    <string name="scan_btn_pin_a">Aに固定</string>
+    <string name="scan_btn_pin_b">Bに固定</string>
+    <string name="scan_paste_default_sample">原材料名：強化小麦粉、砂糖、パーム油、ホエイパウダー、大豆レシチン、E471、E120。\n本製品製造工場では落花生を含む製品を生産しています。</string>
+    <string name="scan_paste_dialog_title">ラベルテキストを貼り付け・入力</string>
+    <string name="scan_paste_field_label">原材料名・栄養成分表示</string>
+    <string name="scan_paste_btn_analyze">オフライン解析</string>
+    <string name="scan_save_dialog_title">ラベルとバーコード記憶を保存</string>
+    <string name="scan_field_product_name">商品名</string>
+    <string name="scan_save_include_audit">パントリー一括監査に含める</string>
+    <string name="scan_barcode_dialog_title">ローカルバーコードを記憶</string>
+    <string name="scan_field_barcode_code">バーコード（EAN / UPC）</string>
+    <string name="scan_field_brand_optional">ブランド（任意）</string>
+    <string name="scan_btn_save_offline">オフライン保存</string>
+    <string name="scan_default_grocery_label">食料品ラベル</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">棚A/B比較</string>
+    <string name="compare_tab_history">履歴</string>
+    <string name="compare_tab_barcodes">バーコード</string>
+    <string name="compare_title">比較・パントリーラボ</string>
+    <string name="compare_empty_history_title">保存されたスキャンはまだありません</string>
+    <string name="compare_empty_history_subtitle">スキャン画面から商品を保存すると、オフラインのパントリー監査リストを作成できます。</string>
+    <string name="compare_empty_barcodes_title">ローカルバーコード履歴は空です</string>
+    <string name="compare_empty_barcodes_subtitle">バーコードをオフライン保存しておくと、次回の買い物でPB商品などもすぐ識別できます。</string>
+    <string name="compare_delete_scan_title">保存したスキャンを削除しますか？</string>
+    <string name="compare_delete_scan_body">「%1$s」をオフラインのスキャン履歴から削除しますか？</string>
+    <string name="compare_delete_barcode_title">保存したバーコードを削除しますか？</string>
+    <string name="compare_delete_barcode_body">ローカルバーコード %1$s（%2$s）を削除しますか？</string>
+    <string name="compare_pro_shelf_title">棚A/B 並列比較</string>
+    <string name="compare_pro_shelf_desc">売り場で2つの商品をピン留めして、隠れたアレルゲン、コンタミ表示、栄養成分の差分を並べて比較できます。</string>
+    <string name="compare_btn_load_demo_pair">サンプルA/Bペアを読み込む</string>
+    <string name="compare_btn_swap">入替</string>
+    <string name="compare_empty_shelf_title">比較する2つの商品をピン留め</string>
+    <string name="compare_empty_shelf_subtitle">スキャン画面で「Aに固定」「Bに固定」を使うか、上の「サンプルA/Bペアを読み込む」をタップしてください。</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">共通の該当成分</string>
+    <string name="compare_only_in_format">%1$s のみに含まれる成分</string>
+    <string name="compare_macro_deltas_title">栄養成分マクロ差分</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">スロット %1$s、%2$s：回避 %3$d件、要確認 %4$d件</string>
+    <string name="compare_slot_label">スロット %1$s</string>
+    <string name="compare_none">なし</string>
+    <string name="compare_pro_audit_title">パントリー一括監査エクスポート</string>
+    <string name="compare_pro_audit_desc">選択したパントリー商品をオフラインでMarkdown、CSVスプレッドシート、または印刷用PDFレポートとして出力します。</string>
+    <string name="compare_audit_summary_format">パントリー一括監査（選択 %1$d件 ／ 全 %2$d件）</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">印刷用PDF</string>
+    <string name="compare_scan_verdict_cd">%1$s：回避 %2$d件、要確認 %3$d件</string>
+    <string name="compare_btn_load_a">Aに読込</string>
+    <string name="compare_btn_load_b">Bに読込</string>
+    <string name="compare_chip_audit">監査対象</string>
+    <string name="compare_chip_audit_cd">%1$sをパントリー監査に含める</string>
+    <string name="compare_cd_delete_scan">保存したスキャンを削除：%1$s</string>
+    <string name="compare_cd_delete_barcode">保存したバーコードを削除：%1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">食事プロファイル</string>
+    <string name="profiles_tab_glossary">E番号・INCI辞典</string>
+    <string name="glossary_filter_all">すべて</string>
+    <string name="glossary_filter_e_numbers">E番号</string>
+    <string name="glossary_filter_allergens">アレルゲン</string>
+    <string name="glossary_filter_cosmetic">化粧品INCI</string>
+    <string name="glossary_filter_ambiguous">要確認</string>
+    <string name="profiles_title">プロファイル・添加物辞典</string>
+    <string name="profiles_remove_dialog_title">家族プロファイルを削除しますか？</string>
+    <string name="profiles_remove_dialog_body">「%1$s」とその食事制限プリセットをこの端末から削除しますか？</string>
+    <string name="profiles_pro_family_title">家族・INCIプロファイル無制限登録</string>
+    <string name="profiles_pro_family_desc">お子様のナッツ・乳アレルギー、親御様のハラール、敏感肌向けINCIなど個別のプロファイルを作成し、1回のスキャンで全員分の該当成分をハイライトします。</string>
+    <string name="profiles_family_sweep_title">家族一括チェック（ファミリースイープ）</string>
+    <string name="profiles_family_sweep_subtitle">1回のスキャンで有効なすべての家族プロファイルの該当成分を強調表示します。</string>
+    <string name="profiles_btn_add_member">家族メンバーを追加</string>
+    <string name="profiles_toggle_on">ON</string>
+    <string name="profiles_toggle_off">OFF</string>
+    <string name="profiles_sweep_state_on">オン</string>
+    <string name="profiles_sweep_state_off">オフ</string>
+    <string name="profiles_sweep_chip_cd">%1$s 家族一括チェックに含まれる：%2$s</string>
+    <string name="profiles_cd_delete_member">%1$sを削除</string>
+    <string name="profiles_editing_format">編集中：%1$s</string>
+    <string name="profiles_editing_hint">食事制限または化粧品INCIプリセットをタップすると、ライブARハイライトが有効になります。</string>
+    <string name="profiles_watchwords_title">個別の回避キーワード</string>
+    <string name="profiles_watchwords_hint">例：ステビア、アナトー色素、ナイアシンアミド</string>
+    <string name="profiles_cd_add_watchword">回避キーワードを追加</string>
+    <string name="profiles_cd_remove_watchword">回避キーワード「%1$s」を削除</string>
+    <string name="glossary_indexed_count_format">オフライン検索可能なE番号・アレルゲン・INCI別名：%1$d件</string>
+    <string name="glossary_search_placeholder">E471、カゼイン、コチニール、香料、ラノリンを検索...</string>
+    <string name="glossary_empty_title">一致するE番号・INCI用語がありません</string>
+    <string name="glossary_empty_query_format">「%1$s」に一致する項目は見つかりませんでした。スペルを確認するかフィルターを解除してください。</string>
+    <string name="glossary_empty_filter">現在のカテゴリフィルターに一致する項目はありません。</string>
+    <string name="glossary_btn_clear_search">検索をクリア</string>
+    <string name="profiles_new_member_title">新しい家族メンバープロファイル</string>
+    <string name="profiles_new_member_name_label">メンバー名（例：みお）</string>
+    <string name="profiles_new_member_extras_label">追加の回避キーワード（カンマ区切り）</string>
+    <string name="glossary_ambiguity_notes_format">確認メモ：%1$s</string>
+    <string name="glossary_synonyms_format">別名・同義語：%1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">アカウントなしで続行（オフラインモード）</string>
+    <string name="auth_cd_back">ラベルレイに戻る</string>
+    <string name="auth_top_title">アカウント・プロファイル同期</string>
+    <string name="auth_hero_cloud_title">家族プロファイルをバックアップ</string>
+    <string name="auth_hero_vault_title">端末内ボールトプロファイル</string>
+    <string name="auth_hero_cloud_desc">任意のクラウド同期により、機種変更時もアレルギー設定やINCIプリセットを安全に引き継げます。ライブカメラ解析は常にオフラインで動作します。</string>
+    <string name="auth_hero_vault_desc" formatted="false">このオープンソース版はトラッカーや外部通信を一切使わず、100%オフラインで動作します。</string>
+    <string name="auth_signing_in">サインイン中...</string>
+    <string name="auth_continue_google">Googleで続行</string>
+    <string name="auth_create_account">アカウントを作成</string>
+    <string name="auth_sign_in_email">メールアドレスでサインイン</string>
+    <string name="auth_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_or_with_email">またはメールアドレスで</string>
+    <string name="auth_sign_in">サインイン</string>
+    <string name="auth_label_display_name">表示名</string>
+    <string name="auth_label_email">メールアドレス</string>
+    <string name="auth_label_password">パスワード</string>
+    <string name="auth_cd_hide_password">パスワードを隠す</string>
+    <string name="auth_cd_show_password">パスワードを表示</string>
+    <string name="auth_reset_dialog_title">パスワードのリセット</string>
+    <string name="auth_reset_dialog_desc">パスワード再設定リンクを受け取る、ラベルレイアカウントのメールアドレスを入力してください。</string>
+    <string name="auth_btn_send_reset">再設定リンクを送信</string>
+    <string name="auth_default_vault_name">我が家のボールト</string>
+    <string name="auth_vault_card_title" formatted="false">100%オフライン ローカルボールト</string>
+    <string name="auth_vault_card_desc">このビルドではメールやクラウドアカウントを使用しません。PDFやMarkdownパントリー監査レポート用のローカルプロファイル名を任意で設定できます。</string>
+    <string name="auth_label_local_profile_name">ローカルプロファイル名</string>
+    <string name="auth_label_household_note">世帯メモ（任意）</string>
+    <string name="auth_btn_save_local_vault">ローカルボールトを保存</string>
+    <string name="auth_error_display_name_short">表示名を2文字以上で入力してください。</string>
+    <string name="auth_error_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_error_empty_password">パスワードを入力してください。</string>
+    <string name="auth_error_password_short">パスワードは6文字以上にしてください。</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">サブスクリプションを管理できるブラウザまたはPlayストアアプリが見つかりません。</string>
+    <string name="plans_choose_title">Proプランを選択</string>
+    <string name="plans_switch_active_preview">プレビューを切替（%1$s）</string>
+    <string name="plans_upgrade_with_plan">%1$sでアップグレード（%2$s）</string>
+    <string name="plans_top_title">サブスクリプション＆プラン</string>
+    <string name="plans_status_pro_title">ラベルレイ Pro 有効</string>
+    <string name="plans_status_free_title">ラベルレイ 無料プラン</string>
+    <string name="plans_status_pro_desc">家族一括チェック、棚A/B比較、構造化パーサー、パントリー監査エクスポートがすべて利用可能です。</string>
+    <string name="plans_status_free_desc">無制限のライブARスキャンと4,550語以上のオフライン辞典は永久無料です。家族向け機能が必要な場合はいつでもアップグレードできます。</string>
+    <string name="plans_free_forever_heading">永久無料</string>
+    <string name="plans_pro_heading">ラベルレイ Pro に含まれる機能</string>
+    <string name="plans_free_feature_1">ライブカメラARハイライト（▲ 回避、◆ 要確認、● 安全）</string>
+    <string name="plans_free_feature_2">4,550語以上のオフライン E100–E1521・アレルゲン・INCI辞典</string>
+    <string name="plans_free_feature_3">全9種類の食事・化粧品プリセット＋カスタム回避ワード</string>
+    <string name="plans_free_feature_4">ローカルバーコード記憶、クイック設定タイル＆共有ターゲット</string>
+    <string name="plans_pro_feature_1">多項目構造化ラベルパーサー＆コンタミ注意アラート</string>
+    <string name="plans_pro_feature_2">1回のスキャンで無制限の家族メンバー一括チェック</string>
+    <string name="plans_pro_feature_3">E番号の由来（動物・植物・発酵）＆別名のわかりやすい解説</string>
+    <string name="plans_pro_feature_4">棚A/B並列比較＋栄養成分マクロ差分</string>
+    <string name="plans_pro_feature_5">パントリー一括監査エクスポート（Markdown・CSV・印刷用PDF）</string>
+    <string name="plans_btn_restore">購入を復元</string>
+    <string name="plans_btn_manage">サブスクリプションを管理</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">設定</string>
+    <string name="settings_error_no_doc_saver">この端末にはドキュメント保存アプリがありません。</string>
+    <string name="settings_error_no_file_picker">この端末にはファイル選択アプリがありません。</string>
+    <string name="settings_error_no_store_browser">評価ページを開くアプリストアまたはブラウザがありません。</string>
+    <string name="settings_error_no_share_handler">この端末には共有シートに対応するアプリがありません。</string>
+    <string name="settings_error_no_email_app">メールアプリが設定されていません。support@appfactory.io までご連絡ください。</string>
+    <string name="settings_dev_title">開発者／プレビュー</string>
+    <string name="settings_dev_cd_collapse">開発者オプションを折りたたむ</string>
+    <string name="settings_dev_cd_expand">開発者オプションを展開する</string>
+    <string name="settings_dev_preview_title">プレビューモード（Free ↔ Pro）</string>
+    <string name="settings_dev_preview_subtitle">ストア課金が有効になる前に、FreeとProの機能をローカルでテストします。</string>
+    <string name="settings_dev_channel_format">チャネル: %1$s • 課金有効: %2$s • 取得元: %3$s</string>
+    <string name="settings_clear_cache_title">保存済みスキャンキャッシュを消去しますか？</string>
+    <string name="settings_clear_cache_body">ローカル履歴から保存済みのスキャン %1$d件をすべて削除しますか？食事プロファイルとバーコード記憶は保持されます。</string>
+    <string name="settings_clear_cache_confirm">スキャンを消去</string>
+    <string name="settings_account_cloud_title">アカウント＆クラウド同期</string>
+    <string name="settings_account_cloud_desc">Googleまたはメールで任意サインインすると、家族の食事プロファイルをバックアップできます。ライブスキャンは常にオフラインで動作します。</string>
+    <string name="settings_account_foss_desc" formatted="false">100%オフラインのオープンソース版です。プロファイルやスキャン履歴はすべて端末内のみに安全に保存されます。</string>
+    <string name="settings_btn_sign_in_create">サインイン／アカウント作成</string>
+    <string name="settings_btn_create_local_vault">ローカルボールトを作成</string>
+    <string name="settings_synced_profiles_format">同期済み %1$d件のプロファイル • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">同期待機中：%1$d件のプロファイル</string>
+    <string name="settings_syncing">同期中...</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_btn_delete_account">アカウントを削除</string>
+    <string name="settings_sub_title">サブスクリプション＆プラン</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">FREE</string>
+    <string name="settings_sub_pro_desc">ラベルレイ Pro 有効 — 構造化パーサー、家族一括チェック、棚A/B比較、監査エクスポートがすべて利用可能です。</string>
+    <string name="settings_sub_free_desc">無制限のライブARスキャンは常に無料です。複数人プロファイル、棚A/B比較、PDF/CSV出力を利用するにはProプランをご覧ください。</string>
+    <string name="settings_btn_manage_plan">プランと請求を管理</string>
+    <string name="settings_btn_compare_plans">プランを比較・アップグレード</string>
+    <string name="settings_prefs_title">アプリ設定</string>
+    <string name="settings_theme_label">テーマ</string>
+    <string name="settings_default_mode_label">デフォルトのスキャンモード</string>
+    <string name="settings_mode_food_labels">食品ラベル</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">壁紙の色をボタンに反映します。AR枠の赤・琥珀・緑の視認性は維持されます。</string>
+    <string name="settings_haptics_title">アレルゲン検出ハプティクス</string>
+    <string name="settings_haptics_subtitle">ライブスキャンで「回避」対象を捉えた際に、触覚フィードバックで知らせます。</string>
+    <string name="settings_autosave_title">履歴を自動保存</string>
+    <string name="settings_autosave_subtitle">バーコードスキャン時にオフラインのローカル履歴へ自動記録します。</string>
+    <string name="settings_data_privacy_title">データ＆プライバシー</string>
+    <string name="settings_btn_export_json">JSON書出し</string>
+    <string name="settings_btn_restore_json">JSON復元</string>
+    <string name="settings_btn_clear_scans_count">スキャン消去（%1$d）</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">ラベルレイは広告やトラッカーを一切含まず、100%端末内で動作します。成分判定は参考情報ですので、重度のアレルギーがある場合は必ず実物のパッケージをご確認ください。</string>
+    <string name="settings_about_title">ラベルレイについて</string>
+    <string name="settings_btn_rate_app">アプリを評価</string>
+    <string name="settings_btn_send_feedback">フィードバックを送信</string>
+    <string name="settings_version_format">バージョン %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_privacy_p1" formatted="false">端末内処理優先：カメラOCR、バーコード読み取り、成分照合、4,550語以上の辞典はすべて端末内で完結します。カメラ映像が外部へ送信されることはありません。</string>
+    <string name="legal_privacy_p2">広告ゼロ・トラッカーゼロ：ラベルレイには広告SDK、行動分析ツール、サードパーティの追跡ライブラリは一切含まれていません。</string>
+    <string name="legal_privacy_p3_foss">オープンソース完全オフライン：このFOSSビルドはインターネット権限を一切要求しません。保存されたスキャン、家族プロファイル、JSONバックアップは端末内ストレージのみに保存されます。</string>
+    <string name="legal_privacy_p3_play">任意のクラウド同期（Play版）：サインインは完全に任意です。Googleまたはメールでサインインした場合、食事用家族プロファイルのみが専用のラベルレイクラウド領域（データベース：label-ray）に同期されます。設定画面からいつでもログアウトまたはクラウドデータとアカウントの完全削除が可能です。</string>
+    <string name="legal_privacy_p4">ローカルデータ管理：設定画面からいつでもプロファイルや履歴のJSONエクスポート、キャッシュの消去、アカウント削除を行えます。</string>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_terms_p1">情報提供のみを目的としています：ラベルレイは利便性のための成分強調、E番号解説、食事管理補助ツールであり、医療機器、アレルギー診断、宗教上の公式認証サービスではありません。</string>
+    <string name="legal_terms_p2">確認の責任：OCR認識は照明、反射、曲面パッケージ、印刷品質の影響を受ける場合があり、メーカーによる原材料変更も起こり得ます。購入・摂取前には必ず実物の製品表示をご確認ください。</string>
+    <string name="legal_terms_p3">プランとライセンス：基本のスキャン、辞典検索、プリセットはログイン不要で無料でご利用いただけます。Pro機能は任意の便利ツールを解放します。ラベルレイのソースコードは Apache License 2.0 でライセンスされています。</string>
+    <string name="legal_licenses_title">オープンソースライセンス</string>
+    <string name="legal_licenses_p1">LabelRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore &amp; Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Plus Jakarta Sans &amp; JetBrains Mono フォント — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android &amp; tessdata_fast (eng) &amp; ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization &amp; Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">アカウントからログアウトしますか？</string>
+    <string name="settings_logout_body">保存されたスキャン、バーコード記憶、食事プロファイルは端末内に安全に保持されます。再度サインインするまでクラウド同期は一時停止されます。</string>
+    <string name="settings_delete_account_title_step1">アカウントを削除しますか？</string>
+    <string name="settings_delete_account_title_step2">完全削除の確認</string>
+    <string name="settings_delete_account_body_step1">アカウントを削除すると、ラベルレイのログイン情報と同期されたクラウド上の家族プロファイルがすべて完全に削除されます。端末内のローカルスキャン履歴は消去しない限り残ります。</string>
+    <string name="settings_delete_account_body_step2">この操作は取り消せません。クラウド上のプロファイルバックアップと認証情報が今すぐ完全に消去されます。</string>
+    <string name="settings_deleting">削除中...</string>
+    <string name="settings_delete_permanently">完全に削除</string>
+    <string name="settings_reauth_title">本人確認</string>
+    <string name="settings_reauth_account_format">アカウント: %1$s</string>
+    <string name="settings_reauth_current_password">現在のパスワード</string>
+    <string name="settings_reauth_verifying">確認中...</string>
+    <string name="settings_reauth_verify_google">Googleで確認</string>
+    <string name="settings_reauth_verify_delete">確認して削除</string>
+    <string name="share_app_text">ラベルレイで食品や化粧品の成分表示をオフラインでチェックしよう：%1$s</string>
+    <string name="share_app_subject">ラベルレイ 成分スキャナー</string>
+    <string name="share_app_chooser">ラベルレイを共有</string>
+    <string name="feedback_email_subject">ラベルレイ フィードバック (v%1$s)</string>
+</resources>

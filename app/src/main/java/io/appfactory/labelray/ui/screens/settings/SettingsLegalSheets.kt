@@ -23,32 +23,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.appfactory.labelray.BuildConfig
+import io.appfactory.labelray.R
 import io.appfactory.labelray.platform.DistributionInfo
 
 @Composable
 fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
     LegalInfoDialog(
-        title = "Privacy Policy",
+        title = stringResource(R.string.legal_privacy_title),
         paragraphs =
         listOf(
-            "On-Device Scanning First: Camera OCR, barcode decoding, ingredient matching, and the " +
-                "4,550+ term catalog run 100% on your device. Camera frames never leave your phone.",
-            "Zero Ads & Zero Trackers: LabelRay contains no advertising SDKs, no behavioral analytics, " +
-                "and no third-party tracking libraries.",
-            if (DistributionInfo.IS_FOSS) {
-                "Open-Source Offline Mode: This FOSS build declares zero internet permission. Saved scans, " +
-                    "family profiles, and JSON backups stay exclusively in local device storage."
-            } else {
-                "Optional Cloud Sync (Play Build): Account sign-in is strictly optional. If you sign in with " +
-                    "Google or Email, only your dietary family profiles are synced to your isolated LabelRay " +
-                    "cloud workspace (database: label-ray). You can log out or permanently delete your cloud " +
-                    "account and synced profile data anytime from Settings."
-            },
-            "Local Storage Control: You can export your local profiles and scan history as JSON, clear cached " +
-                "scan history, or delete your account directly from Settings.",
+            stringResource(R.string.legal_privacy_p1),
+            stringResource(R.string.legal_privacy_p2),
+            stringResource(
+                if (DistributionInfo.IS_FOSS) R.string.legal_privacy_p3_foss else R.string.legal_privacy_p3_play,
+            ),
+            stringResource(R.string.legal_privacy_p4),
         ),
         onDismiss = onDismiss,
     )
@@ -57,18 +50,12 @@ fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
 @Composable
 fun TermsOfServiceDialog(onDismiss: () -> Unit) {
     LegalInfoDialog(
-        title = "Terms of Service",
+        title = stringResource(R.string.legal_terms_title),
         paragraphs =
         listOf(
-            "Informational Use Only: LabelRay provides ingredient highlighting, E-number explanations, and " +
-                "dietary organization as convenience aids only. It is NOT a medical device, clinical allergy " +
-                "test, or religious certification service.",
-            "Verification Responsibility: OCR recognition can be affected by lighting, glare, curved " +
-                "packaging, or print quality, and manufacturers can change formulations at any time. Always " +
-                "inspect the physical product label before purchasing or consuming.",
-            "Plans & Licensing: Core scanning, glossary search, and presets are free to use without sign-in. " +
-                "Pro features unlock optional convenience tools. LabelRay's source code is licensed under " +
-                "Apache License 2.0.",
+            stringResource(R.string.legal_terms_p1),
+            stringResource(R.string.legal_terms_p2),
+            stringResource(R.string.legal_terms_p3),
         ),
         onDismiss = onDismiss,
     )
@@ -77,17 +64,15 @@ fun TermsOfServiceDialog(onDismiss: () -> Unit) {
 @Composable
 fun OpenSourceLicensesDialog(onDismiss: () -> Unit) {
     LegalInfoDialog(
-        title = "Open-Source Licenses",
+        title = stringResource(R.string.legal_licenses_title),
         paragraphs =
         listOf(
-            "LabelRay — Apache License 2.0",
-            "Jetpack Compose, Material 3, CameraX, Room, DataStore & Navigation — Apache License 2.0",
-            "Plus Jakarta Sans & JetBrains Mono Fonts — SIL Open Font License 1.1",
-            if (DistributionInfo.IS_FOSS) {
-                "Tesseract4Android & tessdata_fast (eng) & ZXing Core — Apache License 2.0"
-            } else {
-                "Kotlinx Serialization & Coroutines — Apache License 2.0"
-            },
+            stringResource(R.string.legal_licenses_p1),
+            stringResource(R.string.legal_licenses_p2),
+            stringResource(R.string.legal_licenses_p3),
+            stringResource(
+                if (DistributionInfo.IS_FOSS) R.string.legal_licenses_p4_foss else R.string.legal_licenses_p4_play,
+            ),
         ),
         onDismiss = onDismiss,
     )
@@ -114,7 +99,7 @@ private fun LegalInfoDialog(
         },
         confirmButton = {
             Button(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Close")
+                Text(stringResource(R.string.action_close))
             }
         },
     )
@@ -127,22 +112,21 @@ fun LogoutConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Out of Account?") },
+        title = { Text(stringResource(R.string.settings_logout_title)) },
         text = {
             Text(
-                "Your saved scans, local barcode memory, and dietary profiles stay safely on this device. " +
-                    "Cloud profile sync will pause until you sign back in.",
+                stringResource(R.string.settings_logout_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
             Button(onClick = onConfirmLogout, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Log Out")
+                Text(stringResource(R.string.settings_btn_log_out))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -159,18 +143,26 @@ fun DeleteAccountStepDialog(
     AlertDialog(
         onDismissRequest = { if (!isDeleting) onDismiss() },
         title = {
-            Text(if (step == 1) "Delete Account?" else "Confirm Permanent Deletion")
+            Text(
+                stringResource(
+                    if (step == 1) {
+                        R.string.settings_delete_account_title_step1
+                    } else {
+                        R.string.settings_delete_account_title_step2
+                    },
+                ),
+            )
         },
         text = {
             Text(
                 text =
-                if (step == 1) {
-                    "Deleting your account permanently removes your LabelRay login and all synced " +
-                        "cloud family profiles. Local on-device scans remain on your phone unless you clear them."
-                } else {
-                    "This action cannot be undone. Your cloud profile backup and authentication credentials " +
-                        "will be permanently erased right now."
-                },
+                stringResource(
+                    if (step == 1) {
+                        R.string.settings_delete_account_body_step1
+                    } else {
+                        R.string.settings_delete_account_body_step2
+                    },
+                ),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -185,7 +177,7 @@ fun DeleteAccountStepDialog(
                     ),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Continue")
+                    Text(stringResource(R.string.action_continue))
                 }
             } else {
                 Button(
@@ -198,7 +190,11 @@ fun DeleteAccountStepDialog(
                     ),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(if (isDeleting) "Deleting..." else "Delete Permanently")
+                    Text(
+                        stringResource(
+                            if (isDeleting) R.string.settings_deleting else R.string.settings_delete_permanently,
+                        ),
+                    )
                 }
             }
         },
@@ -208,7 +204,7 @@ fun DeleteAccountStepDialog(
                 enabled = !isDeleting,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -224,7 +220,7 @@ fun ReauthBeforeDeleteDialog(
     var password by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = { if (!reauth.isWorking) onDismiss() },
-        title = { Text("Verify Your Sign-In") },
+        title = { Text(stringResource(R.string.settings_reauth_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -233,7 +229,7 @@ fun ReauthBeforeDeleteDialog(
                 Text(reauth.message, style = MaterialTheme.typography.bodySmall)
                 reauth.email?.let { email ->
                     Text(
-                        text = "Account: $email",
+                        text = stringResource(R.string.settings_reauth_account_format, email),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -242,7 +238,7 @@ fun ReauthBeforeDeleteDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.settings_reauth_current_password)) },
                         visualTransformation = PasswordVisualTransformation(),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
@@ -271,11 +267,13 @@ fun ReauthBeforeDeleteDialog(
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(
-                    when {
-                        reauth.isWorking -> "Verifying..."
-                        reauth.isGoogleProvider -> "Verify with Google"
-                        else -> "Verify & Delete"
-                    },
+                    stringResource(
+                        when {
+                            reauth.isWorking -> R.string.settings_reauth_verifying
+                            reauth.isGoogleProvider -> R.string.settings_reauth_verify_google
+                            else -> R.string.settings_reauth_verify_delete
+                        },
+                    ),
                 )
             }
         },
@@ -285,7 +283,7 @@ fun ReauthBeforeDeleteDialog(
                 enabled = !reauth.isWorking,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -293,16 +291,15 @@ fun ReauthBeforeDeleteDialog(
 
 internal object SettingsExternalActions {
     fun shareApp(context: Context): Boolean {
-        val shareText =
-            "Check food & cosmetic ingredient labels offline with LabelRay: " +
-                "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
+        val storeUrl = "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
+        val shareText = context.getString(R.string.share_app_text, storeUrl)
         val intent =
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "LabelRay Ingredient Scanner")
+                putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_app_subject))
                 putExtra(Intent.EXTRA_TEXT, shareText)
             }
-        return launchSafely(context, Intent.createChooser(intent, "Share LabelRay"))
+        return launchSafely(context, Intent.createChooser(intent, context.getString(R.string.share_app_chooser)))
     }
 
     fun openRateApp(context: Context): Boolean {
@@ -316,9 +313,15 @@ internal object SettingsExternalActions {
             Intent(Intent.ACTION_SENDTO).apply {
                 data = Uri.parse("mailto:")
                 putExtra(Intent.EXTRA_EMAIL, arrayOf("support@appfactory.io"))
-                putExtra(Intent.EXTRA_SUBJECT, "LabelRay Feedback (v${BuildConfig.VERSION_NAME})")
+                putExtra(
+                    Intent.EXTRA_SUBJECT,
+                    context.getString(R.string.feedback_email_subject, BuildConfig.VERSION_NAME),
+                )
             }
-        return launchSafely(context, Intent.createChooser(intent, "Send Feedback"))
+        return launchSafely(
+            context,
+            Intent.createChooser(intent, context.getString(R.string.settings_btn_send_feedback)),
+        )
     }
 
     fun openManageSubscriptions(context: Context): Boolean = openUrl(

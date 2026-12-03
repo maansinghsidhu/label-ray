@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">लेबलरे</string>
+    <string name="tile_quick_label_check">त्वरित लेबल जांच</string>
+    <string name="shortcut_food_short">खाद्य स्कैन</string>
+    <string name="shortcut_food_long">खाद्य सामग्री लेबल स्कैन करें</string>
+    <string name="shortcut_cosmetic_short">INCI स्कैन</string>
+    <string name="shortcut_cosmetic_long">कॉस्मेटिक INCI लेबल स्कैन करें</string>
+    <string name="shortcut_profile_short">प्रोफ़ाइल बदलें</string>
+    <string name="shortcut_profile_long">आहार या पारिवारिक प्रोफ़ाइल बदलें</string>
+    <string name="disclaimer_non_medical">केवल जानकारी सहायता के लिए — चिकित्सीय सलाह नहीं। गंभीर एलर्जी के लिए हमेशा वास्तविक पैकेजिंग अवश्य जांचें।</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">स्कैन</string>
+    <string name="nav_compare">तुलना</string>
+    <string name="nav_profiles">प्रोफ़ाइल</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">ठीक है</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_remove">निकालें</string>
+    <string name="action_create">बनाएं</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="action_switch">बदलें</string>
+    <string name="cta_explore_pro">लेबलरे Pro देखें</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">केवल जानकारी के लिए लेबल सहायता — चिकित्सीय सलाह नहीं। हमेशा वास्तविक पैकेजिंग जांचें।</string>
+    <string name="disclaimer_tray">केवल जानकारी सहायता — चिकित्सीय सलाह नहीं। हमेशा वास्तविक पैकेजिंग जांचें।</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">सिस्टम के अनुसार</string>
+    <string name="theme_light">वॉर्म पार्चमेंट (लाइट)</string>
+    <string name="theme_dark">स्लेट-फ़ॉरेस्ट (डार्क)</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">पादप-आधारित</string>
+    <string name="origin_animal">पशु-आधारित</string>
+    <string name="origin_mineral">खनिज / अकार्बनिक</string>
+    <string name="origin_synthetic">सिंथेटिक / रासायनिक</string>
+    <string name="origin_microbial_fermentation">सूक्ष्मजीवी / किण्वन</string>
+    <string name="origin_mixed_source">मिश्रित / स्रोत-निर्भर</string>
+    <string name="origin_unknown">स्रोत अनिर्दिष्ट</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">खाद्य योज्य (Additive)</string>
+    <string name="category_allergen">एलर्जन / संवेदनशील घटक</string>
+    <string name="category_cosmetic_inci">कॉस्मेटिक INCI</string>
+    <string name="category_oil_fat">तेल और वसा</string>
+    <string name="category_sweetener">मिठास (स्वीटनर)</string>
+    <string name="category_colorant">रंग / डाई</string>
+    <string name="category_preservative">परिरक्षक (प्रिजर्वेटिव)</string>
+    <string name="category_emulsifier">इमल्सीफायर / स्टेबलाइज़र</string>
+    <string name="category_flavor_enhancer">स्वाद और मसाला</string>
+    <string name="category_other">सामान्य सामग्री</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">वीगन</string>
+    <string name="preset_vegan_short">वीगन</string>
+    <string name="preset_vegan_desc">पशु-आधारित सामग्री और संदिग्ध पशु/पादप योज्यों को चिह्नित करता है।</string>
+    <string name="preset_halal_name">हलाल-जांच</string>
+    <string name="preset_halal_short">हलाल</string>
+    <string name="preset_halal_desc">पोर्क/अल्कोहल व्युत्पन्न और संदिग्ध जिलेटिन, एंजाइम या E471/E472 को चिह्नित करता है।</string>
+    <string name="preset_gluten_name">ग्लूटेन-फ्री</string>
+    <string name="preset_gluten_short">ग्लूटेन</string>
+    <string name="preset_gluten_desc">गेहूं, जौ, राई, ट्रिटिकेल, माल्ट, स्पेल्ट और छिपे हुए ग्लूटेन बाइंडर को चिह्नित करता है।</string>
+    <string name="preset_nut_name">मूंगफली और ट्री नट्स</string>
+    <string name="preset_nut_short">नट्स</string>
+    <string name="preset_nut_desc">मूंगफली, मेवे, नट ऑयल, मार्ज़िपान और छिपे हुए नट व्युत्पन्नों को चिह्नित करता है।</string>
+    <string name="preset_dairy_name">डेयरी-फ्री</string>
+    <string name="preset_dairy_short">डेयरी</string>
+    <string name="preset_dairy_desc">दूध, कैसीन, व्हे, लैक्टोज़, बटरफैट, घी और सोडियम कैसिनेट को चिह्नित करता है।</string>
+    <string name="preset_soy_name">सोया-फ्री</string>
+    <string name="preset_soy_short">सोया</string>
+    <string name="preset_soy_desc">सोया, एडामेमे, टोफू, तमारी, हाइड्रोलाइज्ड सोया और सोया लेसिथिन की जांच करता है।</string>
+    <string name="preset_sesame_name">तिल-फ्री</string>
+    <string name="preset_sesame_short">तिल</string>
+    <string name="preset_sesame_desc">तिल के बीज, ताहिनी, जिंजली, बेने और तिल के तेल को चिह्नित करता है।</string>
+    <string name="preset_seed_oil_name">सीड-ऑयल फ्री</string>
+    <string name="preset_seed_oil_short">बीज तेल</string>
+    <string name="preset_seed_oil_desc">कैनोला/रेपसीड, सोयाबीन, मक्का, सूरजमुखी, कुसुम और बिनौला तेल को चिह्नित करता है।</string>
+    <string name="preset_fragrance_sulfate_name">सुगंध और सल्फेट-फ्री</string>
+    <string name="preset_fragrance_sulfate_short">सौम्य INCI</string>
+    <string name="preset_fragrance_sulfate_desc">परफ्यूम, सुगंध एलर्जन, SLS/SLES सल्फेट्स, पैराबेन्स और कठोर PEGs को चिह्नित करता है।</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">बचें — ट्रिगर घटक मिला</string>
+    <string name="verdict_check">जांचें — संदिग्ध घटक</string>
+    <string name="verdict_safe">प्रोफ़ाइल के लिए सुरक्षित</string>
+    <string name="verdict_neutral">जांचने के लिए लेबल स्कैन करें</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">आर्टिसन ओट और चोको कुकी</string>
+    <string name="demo_sample_cookie_subtitle">E471, व्हे, सोया लेसिथिन, सूरजमुखी तेल और नट्स चेतावनी की जांच करता है</string>
+    <string name="demo_sample_broth_title">स्वादिष्ट पैंट्री ब्रॉथ क्यूब</string>
+    <string name="demo_sample_broth_subtitle">हलाल/वीगन अस्पष्टता की जांच: E621, E631, जिलेटिन, माल्टोडेक्सट्रिन, कारमाइन</string>
+    <string name="demo_sample_clean_bar_title">ऑर्गेनिक ऑलिव और अंजीर ओट बार</string>
+    <string name="demo_sample_clean_bar_subtitle">शेल्फ़ A/B तुलना के लिए स्वच्छ विकल्प (न्यूनतम ट्रिगर)</string>
+    <string name="demo_sample_inci_title">बोटैनिकल बैरियर क्रीम INCI</string>
+    <string name="demo_sample_inci_subtitle">कॉस्मेटिक INCI जांच: नियासिनामाइड, स्क्वालेन, परफ्यूम, फेनोक्सीथेनॉल, लैनोलिन</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_cadence_monthly">प्रति माह</string>
+    <string name="plan_monthly_summary">सभी Pro लेबल टूल्स का लचीला मासिक एक्सेस।</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_cadence_yearly">प्रति वर्ष</string>
+    <string name="plan_yearly_badge" formatted="false">50% बचत</string>
+    <string name="plan_yearly_summary">साल भर किराने और स्किनकेयर की जांच के लिए सर्वोत्तम मूल्य।</string>
+    <string name="plan_lifetime_title">लाइफटाइम</string>
+    <string name="plan_cadence_lifetime">एक बार भुगतान</string>
+    <string name="plan_lifetime_badge">सर्वोत्तम डील</string>
+    <string name="plan_lifetime_summary">एक ही खरीदारी में हर Pro सुविधा को हमेशा के लिए अनलॉक करें।</string>
+
+    <string name="auth_provider_none">ऑफ़लाइन</string>
+    <string name="auth_provider_local_vault">ऑन-डिवाइस वॉल्ट</string>
+    <string name="auth_provider_local_preview">ऑफ़लाइन पूर्वावलोकन</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">ईमेल और पासवर्ड</string>
+
+    <string name="auth_mode_foss_local_only">ऑन-डिवाइस वॉल्ट</string>
+    <string name="auth_mode_play_cloud_sync">क्लाउड सिंक</string>
+    <string name="auth_mode_play_local_preview">ऑफ़लाइन पूर्वावलोकन</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s, स्थिति %2$s। जांचने के लिए दो बार टैप करें।</string>
+    <string name="ar_status_avoid">बचें</string>
+    <string name="ar_status_may_contain">हो सकता है</string>
+    <string name="ar_status_check">जांचें</string>
+    <string name="ar_status_safe">सुरक्षित</string>
+    <string name="badge_avoid">▲ बचें</string>
+    <string name="badge_avoid_cd">स्थिति बचें</string>
+    <string name="badge_may_contain">⚠ हो सकता है</string>
+    <string name="badge_may_contain_cd">चेतावनी: हो सकता है</string>
+    <string name="badge_check">◆ जांचें</string>
+    <string name="badge_check_cd">स्थिति जांचें</string>
+    <string name="badge_safe">● सुरक्षित</string>
+    <string name="badge_safe_cd">स्थिति सुरक्षित</string>
+    <string name="verdict_banner_cd">%1$s: %2$d बचें, %3$d जांचें, %4$d सुरक्षित</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">सरल भाषा में केमिकल और E-नंबर विवरण</string>
+    <string name="inspector_pro_explainer_desc">स्रोत-उत्पत्ति विश्लेषण (पशु बनाम पादप बनाम किण्वन), आहार संदिग्धता मार्गदर्शन और सभी छिपे हुए उपनाम अनलॉक करें।</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">प्रोफ़ाइल और पारिवारिक ट्रिगर्स</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">सरल रासायनिक व उत्पत्ति विवरण</string>
+    <string name="origin_label_format">स्रोत: %1$s</string>
+    <string name="inspector_ambiguity_title">अस्पष्टता और सत्यापन नोट</string>
+    <string name="inspector_synonyms_title">ज्ञात उपनाम / समानार्थी शब्द</string>
+    <string name="inspector_label_breakdown_title">लेबल विवरण</string>
+    <string name="inspector_structured_pro_title">बहु-फ़ील्ड संरचित लेबल पार्सर</string>
+    <string name="inspector_structured_pro_desc">सामग्री, \"इसमें हो सकता है\" क्रॉस-संपर्क चेतावनियों, सर्विंग आकार और पोषण मैक्रोज़ को स्वचालित रूप से एक साफ़ ऑफ़लाइन कार्ड में अलग करता है।</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ क्रॉस-संपर्क / संभावित उपस्थिति चेतावनी</string>
+    <string name="parsed_ingredients_count">विश्लेषित सामग्री (%1$d)</string>
+    <string name="parsed_ingredients_truncated">कुल %1$d विश्लेषित सामग्रियों में से पहली 80 दिखाई जा रही हैं।</string>
+    <string name="structured_serving_macros_title">संरचित सर्विंग और मैक्रोज़ (%1$s)</string>
+    <string name="serving_size_format">सर्विंग आकार: %1$s</string>
+    <string name="servings_per_container_format">प्रति पैक सर्विंग्स: %1$s</string>
+    <string name="matched_ingredients_count">मेल खाती सामग्री और ट्रिगर्स (%1$d)</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">साझा किया गया टेक्स्ट</string>
+    <string name="scan_mode_food">खाद्य</string>
+    <string name="scan_mode_cosmetic">कॉस्मेटिक INCI</string>
+    <string name="scan_cd_torch_off">फ़्लैशलाइट बंद करें</string>
+    <string name="scan_cd_torch_on">फ़्लैशलाइट चालू करें</string>
+    <string name="scan_cd_resume_live">लाइव स्कैन फिर शुरू करें</string>
+    <string name="scan_cd_freeze_frame">फ़्रेम स्थिर करें</string>
+    <string name="scan_cd_switch_camera">लाइव कैमरे पर जाएं</string>
+    <string name="scan_cd_open_bench">डेमो और फ़ोटो बेंच खोलें</string>
+    <string name="scan_family_sweep_members">परिवार स्वीप (%1$d सदस्य)</string>
+    <string name="scan_no_presets">कोई प्रीसेट नहीं</string>
+    <string name="scan_my_profile">मेरी प्रोफ़ाइल</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">तुरंत सैंपल लेबल (100% ऑफ़लाइन)</string>
+    <string name="scan_btn_enable_camera">लाइव कैमरा चालू करें</string>
+    <string name="scan_btn_scan_photo">फ़ोटो स्कैन करें</string>
+    <string name="scan_btn_paste_label">लेबल पेस्ट करें</string>
+    <string name="scan_cd_photo_preview">स्कैन की गई सामग्री लेबल फ़ोटो का पूर्वावलोकन</string>
+    <string name="scan_cd_frozen_frame">स्थिर किया गया कैमरा लेबल फ़्रेम</string>
+    <string name="scan_bench_default_title">इंटरैक्टिव लेबल बेंच</string>
+    <string name="scan_bench_empty_hint">लाइव AR बॉक्स टेस्ट करने के लिए नीचे किसी भी सैंपल उत्पाद पर टैप करें।</string>
+    <string name="scan_bench_tap_hint">विवरण देखने के लिए किसी भी रंगीन AR बैज या नीचे के चिप पर टैप करें</string>
+    <string name="scan_tray_empty_prompt">कैमरे को सामग्री सूची पर रखें या कोई सैंपल लेबल चुनें।</string>
+    <string name="scan_chip_status_may_contain">हो सकता है</string>
+    <string name="scan_chip_status_avoid">बचें</string>
+    <string name="scan_chip_status_ambiguous">अस्पष्ट</string>
+    <string name="scan_chip_status_safe">सुरक्षित</string>
+    <string name="scan_chip_inspect_cd">%1$s जांचें, स्थिति %2$s</string>
+    <string name="scan_barcode_format">बारकोड: %1$s</string>
+    <string name="scan_btn_save_barcode">बारकोड सहेजें</string>
+    <string name="scan_btn_inspect_card">कार्ड जांचें</string>
+    <string name="scan_btn_pin_a">A पिन करें</string>
+    <string name="scan_btn_pin_b">B पिन करें</string>
+    <string name="scan_paste_default_sample">सामग्री: संवर्धित गेहूं का आटा, चीनी, पाम तेल, व्हे पाउडर, सोया लेसिथिन, E471, E120।\nइसमें मूंगफली के अंश हो सकते हैं।</string>
+    <string name="scan_paste_dialog_title">लेबल टेक्स्ट पेस्ट या टाइप करें</string>
+    <string name="scan_paste_field_label">सामग्री पैराग्राफ और मैक्रोज़</string>
+    <string name="scan_paste_btn_analyze">ऑफ़लाइन विश्लेषण करें</string>
+    <string name="scan_save_dialog_title">लेबल और बारकोड मेमोरी सहेजें</string>
+    <string name="scan_field_product_name">उत्पाद का नाम</string>
+    <string name="scan_save_include_audit">बैच पैंट्री ऑडिट में शामिल करें</string>
+    <string name="scan_barcode_dialog_title">लोकल बारकोड याद रखें</string>
+    <string name="scan_field_barcode_code">बारकोड (EAN / UPC)</string>
+    <string name="scan_field_brand_optional">ब्रांड (वैकल्पिक)</string>
+    <string name="scan_btn_save_offline">ऑफ़लाइन सहेजें</string>
+    <string name="scan_default_grocery_label">किराना लेबल</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">शेल्फ़ A/B</string>
+    <string name="compare_tab_history">इतिहास</string>
+    <string name="compare_tab_barcodes">बारकोड</string>
+    <string name="compare_title">तुलना और पैंट्री लैब</string>
+    <string name="compare_empty_history_title">अभी तक कोई स्कैन सहेजा नहीं गया</string>
+    <string name="compare_empty_history_subtitle">अपना ऑफ़लाइन पैंट्री ऑडिट बनाने के लिए स्कैन स्क्रीन से किसी भी उत्पाद को सहेजें।</string>
+    <string name="compare_empty_barcodes_title">लोकल बारकोड मेमोरी खाली है</string>
+    <string name="compare_empty_barcodes_subtitle">अगली खरीदारी में स्टोर-ब्रांड आइटम तुरंत पहचानने के लिए बारकोड ऑफ़लाइन सहेजें।</string>
+    <string name="compare_delete_scan_title">सहेजा गया स्कैन हटाएं?</string>
+    <string name="compare_delete_scan_body">अपने ऑफ़लाइन स्कैन इतिहास से \"%1$s\" हटाएं?</string>
+    <string name="compare_delete_barcode_title">सहेजा गया बारकोड हटाएं?</string>
+    <string name="compare_delete_barcode_body">लोकल बारकोड %1$s (%2$s) को भूल जाएं?</string>
+    <string name="compare_pro_shelf_title">साथ-साथ शेल्फ़ A/B तुलना</string>
+    <string name="compare_pro_shelf_desc">किराने की गली में दो उत्पादों को पिन करें और छिपे एलर्जन, संभावित अंश चेतावनियों व पोषण मैक्रो अंतरों की साथ-साथ तुलना करें।</string>
+    <string name="compare_btn_load_demo_pair">सैंपल A/B जोड़ी लोड करें</string>
+    <string name="compare_btn_swap">अदला-बदली</string>
+    <string name="compare_empty_shelf_title">तुलना के लिए दो उत्पाद पिन करें</string>
+    <string name="compare_empty_shelf_subtitle">स्कैन स्क्रीन से \"A पिन करें\" और \"B पिन करें\" का उपयोग करें, या ऊपर \"सैंपल A/B जोड़ी लोड करें\" पर टैप करें।</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">साझा ट्रिगर्स</string>
+    <string name="compare_only_in_format">केवल %1$s में</string>
+    <string name="compare_macro_deltas_title">पोषण मैक्रो अंतर</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">स्लॉट %1$s, %2$s: %3$d बचें, %4$d जांचें</string>
+    <string name="compare_slot_label">स्लॉट %1$s</string>
+    <string name="compare_none">कोई नहीं</string>
+    <string name="compare_pro_audit_title">बैच पैंट्री ऑडिट निर्यात</string>
+    <string name="compare_pro_audit_desc">चयनित पैंट्री आइटम को ऑफ़लाइन Markdown, CSV स्प्रेडशीट या प्रिंट करने योग्य PDF रिपोर्ट में निर्यात करें।</string>
+    <string name="compare_audit_summary_format">बैच पैंट्री ऑडिट (%1$d चिह्नित / कुल %2$d)</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">प्रिंट योग्य PDF</string>
+    <string name="compare_scan_verdict_cd">%1$s: %2$d बचें, %3$d जांचें</string>
+    <string name="compare_btn_load_a">A लोड करें</string>
+    <string name="compare_btn_load_b">B लोड करें</string>
+    <string name="compare_chip_audit">ऑडिट</string>
+    <string name="compare_chip_audit_cd">%1$s को पैंट्री ऑडिट में शामिल करें</string>
+    <string name="compare_cd_delete_scan">सहेजा गया स्कैन हटाएं: %1$s</string>
+    <string name="compare_cd_delete_barcode">सहेजा गया बारकोड हटाएं: %1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">आहार प्रोफ़ाइल</string>
+    <string name="profiles_tab_glossary">E-नंबर और INCI</string>
+    <string name="glossary_filter_all">सभी</string>
+    <string name="glossary_filter_e_numbers">E-नंबर</string>
+    <string name="glossary_filter_allergens">एलर्जन</string>
+    <string name="glossary_filter_cosmetic">कॉस्मेटिक INCI</string>
+    <string name="glossary_filter_ambiguous">अस्पष्ट</string>
+    <string name="profiles_title">प्रोफ़ाइल और योज्य शब्दकोश</string>
+    <string name="profiles_remove_dialog_title">पारिवारिक प्रोफ़ाइल हटाएं?</string>
+    <string name="profiles_remove_dialog_body">इस डिवाइस से \"%1$s\" और इसके आहार प्रीसेट हटाएं?</string>
+    <string name="profiles_pro_family_title">असीमित बहु-सदस्य परिवार और INCI प्रोफ़ाइल</string>
+    <string name="profiles_pro_family_desc">अलग-अलग प्रोफ़ाइल जोड़ें (जैसे बच्चे के नट/डेयरी + माता-पिता के हलाल + संवेदनशील स्किनकेयर INCI) और एक ही कैमरा स्वीप में प्रत्येक सदस्य के ट्रिगर्स देखें।</string>
+    <string name="profiles_family_sweep_title">बहु-सदस्य परिवार स्वीप</string>
+    <string name="profiles_family_sweep_subtitle">एक ही स्कैन में सभी सक्रिय पारिवारिक प्रोफ़ाइलों के ट्रिगर्स चिह्नित करें।</string>
+    <string name="profiles_btn_add_member">परिवार सदस्य जोड़ें</string>
+    <string name="profiles_toggle_on">चालू</string>
+    <string name="profiles_toggle_off">बंद</string>
+    <string name="profiles_sweep_state_on">चालू</string>
+    <string name="profiles_sweep_state_off">बंद</string>
+    <string name="profiles_sweep_chip_cd">%1$s परिवार स्वीप में शामिल: %2$s</string>
+    <string name="profiles_cd_delete_member">%1$s हटाएं</string>
+    <string name="profiles_editing_format">संपादन: %1$s</string>
+    <string name="profiles_editing_hint">तुरंत AR हाइलाइट चालू करने के लिए किसी भी आहार या कॉस्मेटिक INCI प्रीसेट पर टैप करें।</string>
+    <string name="profiles_watchwords_title">व्यक्तिगत प्रतिबंधित शब्द</string>
+    <string name="profiles_watchwords_hint">जैसे: स्टीविया, एनाटो, नियासिनामाइड</string>
+    <string name="profiles_cd_add_watchword">प्रतिबंधित शब्द जोड़ें</string>
+    <string name="profiles_cd_remove_watchword">प्रतिबंधित शब्द %1$s हटाएं</string>
+    <string name="glossary_indexed_count_format">ऑफ़लाइन खोज योग्य %1$d E-नंबर, एलर्जन और INCI उपनाम</string>
+    <string name="glossary_search_placeholder">E471, कैसीन, कारमाइन, परफ्यूम, लैनोलिन खोजें...</string>
+    <string name="glossary_empty_title">कोई मेल खाता E-नंबर या INCI शब्द नहीं</string>
+    <string name="glossary_empty_query_format">\"%1$s\" से मेल खाने वाली कोई प्रविष्टि नहीं मिली। वर्तनी जांचें या फ़िल्टर रीसेट करें।</string>
+    <string name="glossary_empty_filter">सक्रिय श्रेणी फ़िल्टर से कोई प्रविष्टि मेल नहीं खाई।</string>
+    <string name="glossary_btn_clear_search">खोज साफ़ करें</string>
+    <string name="profiles_new_member_title">नई परिवार सदस्य प्रोफ़ाइल</string>
+    <string name="profiles_new_member_name_label">सदस्य का नाम (जैसे माया)</string>
+    <string name="profiles_new_member_extras_label">अतिरिक्त बचें कीवर्ड (कॉमा से अलग)</string>
+    <string name="glossary_ambiguity_notes_format">अस्पष्टता नोट्स: %1$s</string>
+    <string name="glossary_synonyms_format">समानार्थी शब्द: %1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">बिना खाते के जारी रखें (ऑफ़लाइन मोड)</string>
+    <string name="auth_cd_back">लेबलरे पर वापस जाएं</string>
+    <string name="auth_top_title">खाता और प्रोफ़ाइल सिंक</string>
+    <string name="auth_hero_cloud_title">परिवार प्रोफ़ाइल का बैकअप लें</string>
+    <string name="auth_hero_vault_title">ऑन-डिवाइस वॉल्ट प्रोफ़ाइल</string>
+    <string name="auth_hero_cloud_desc">वैकल्पिक क्लाउड सिंक फ़ोन बदलने पर भी आपके आहार एलर्जी और INCI प्रीसेट सुरक्षित रखता है। लाइव कैमरा स्कैनिंग हमेशा ऑफ़लाइन काम करती है।</string>
+    <string name="auth_hero_vault_desc" formatted="false">यह ओपन-सोर्स बिल्ड बिना किसी ट्रैकर या क्लाउड कनेक्शन के 100% ऑफ़लाइन चलता है।</string>
+    <string name="auth_signing_in">साइन इन हो रहा है...</string>
+    <string name="auth_continue_google">Google के साथ जारी रखें</string>
+    <string name="auth_create_account">खाता बनाएं</string>
+    <string name="auth_sign_in_email">ईमेल से साइन इन करें</string>
+    <string name="auth_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_or_with_email">या ईमेल से</string>
+    <string name="auth_sign_in">साइन इन करें</string>
+    <string name="auth_label_display_name">प्रदर्शित नाम</string>
+    <string name="auth_label_email">ईमेल पता</string>
+    <string name="auth_label_password">पासवर्ड</string>
+    <string name="auth_cd_hide_password">पासवर्ड छिपाएं</string>
+    <string name="auth_cd_show_password">पासवर्ड दिखाएं</string>
+    <string name="auth_reset_dialog_title">पासवर्ड रीसेट करें</string>
+    <string name="auth_reset_dialog_desc">पासवर्ड रीसेट लिंक प्राप्त करने के लिए अपने लेबलरे खाते का ईमेल पता दर्ज करें।</string>
+    <string name="auth_btn_send_reset">रीसेट लिंक भेजें</string>
+    <string name="auth_default_vault_name">पारिवारिक वॉल्ट</string>
+    <string name="auth_vault_card_title" formatted="false">100% ऑफ़लाइन लोकल वॉल्ट</string>
+    <string name="auth_vault_card_desc">इस बिल्ड में कोई ईमेल या क्लाउड खाता उपयोग नहीं होता। PDF और Markdown पैंट्री ऑडिट के लिए वैकल्पिक रूप से अपना लोकल प्रोफ़ाइल लेबल सेट करें।</string>
+    <string name="auth_label_local_profile_name">लोकल प्रोफ़ाइल नाम</string>
+    <string name="auth_label_household_note">घरेलू नोट (वैकल्पिक)</string>
+    <string name="auth_btn_save_local_vault">लोकल वॉल्ट प्रोफ़ाइल सहेजें</string>
+    <string name="auth_error_display_name_short">कृपया कम से कम 2 अक्षरों का प्रदर्शित नाम दर्ज करें।</string>
+    <string name="auth_error_invalid_email">कृपया एक मान्य ईमेल पता दर्ज करें।</string>
+    <string name="auth_error_empty_password">कृपया अपना पासवर्ड दर्ज करें।</string>
+    <string name="auth_error_password_short">पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">सदस्यता प्रबंधित करने के लिए कोई ब्राउज़र या Play Store ऐप उपलब्ध नहीं है।</string>
+    <string name="plans_choose_title">अपना Pro प्लान चुनें</string>
+    <string name="plans_switch_active_preview">सक्रिय पूर्वावलोकन बदलें (%1$s)</string>
+    <string name="plans_upgrade_with_plan">%1$s के साथ अपग्रेड करें (%2$s)</string>
+    <string name="plans_top_title">सदस्यता और प्लान</string>
+    <string name="plans_status_pro_title">लेबलरे Pro सक्रिय</string>
+    <string name="plans_status_free_title">लेबलरे निःशुल्क प्लान</string>
+    <string name="plans_status_pro_desc">सभी परिवार स्वीप प्रोफ़ाइल, शेल्फ़ A/B तुलना, संरचित पार्सर और पैंट्री ऑडिट निर्यात अनलॉक हैं।</string>
+    <string name="plans_status_free_desc">असीमित लाइव AR स्कैनिंग और 4,550+ ऑफ़लाइन शब्दकोश शब्द हमेशा निःशुल्क हैं। पारिवारिक टूल्स के लिए कभी भी अपग्रेड करें।</string>
+    <string name="plans_free_forever_heading">हमेशा के लिए निःशुल्क</string>
+    <string name="plans_pro_heading">लेबलरे Pro में शामिल</string>
+    <string name="plans_free_feature_1">लाइव कैमरा AR हाइलाइटिंग (▲ बचें, ◆ जांचें, ● सुरक्षित)</string>
+    <string name="plans_free_feature_2">4,550+ ऑफ़लाइन E100–E1521, एलर्जन और INCI शब्दकोश</string>
+    <string name="plans_free_feature_3">सभी 9 आहार व कॉस्मेटिक प्रीसेट + कस्टम प्रतिबंधित शब्द</string>
+    <string name="plans_free_feature_4">लोकल बारकोड मेमोरी, त्वरित सेटिंग टाइल और शेयर लक्ष्य</string>
+    <string name="plans_pro_feature_1">बहु-फ़ील्ड संरचित लेबल पार्सर और संभावित उपस्थिति अलर्ट</string>
+    <string name="plans_pro_feature_2">एक स्कैन में असीमित बहु-सदस्य परिवार स्वीप प्रोफ़ाइल</string>
+    <string name="plans_pro_feature_3">सरल भाषा में E-नंबर स्रोत और समानार्थी विवरण</string>
+    <string name="plans_pro_feature_4">साथ-साथ शेल्फ़ A/B तुलना + मैक्रो अंतर</string>
+    <string name="plans_pro_feature_5">बैच पैंट्री ऑडिट निर्यात (Markdown, CSV और प्रिंट योग्य PDF)</string>
+    <string name="plans_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="plans_btn_manage">सदस्यता प्रबंधित करें</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_error_no_doc_saver">इस डिवाइस पर कोई दस्तावेज़ सेवर उपलब्ध नहीं है।</string>
+    <string name="settings_error_no_file_picker">इस डिवाइस पर कोई फ़ाइल पिकर उपलब्ध नहीं है।</string>
+    <string name="settings_error_no_store_browser">रेटिंग पृष्ठ खोलने के लिए कोई ऐप स्टोर या ब्राउज़र उपलब्ध नहीं है।</string>
+    <string name="settings_error_no_share_handler">इस डिवाइस पर शेयर शीट संभालने वाला कोई ऐप उपलब्ध नहीं है।</string>
+    <string name="settings_error_no_email_app">कोई ईमेल ऐप कॉन्फ़िगर नहीं है। support@appfactory.io पर संपर्क करें।</string>
+    <string name="settings_dev_title">डेवलपर / पूर्वावलोकन</string>
+    <string name="settings_dev_cd_collapse">डेवलपर विकल्प समेटें</string>
+    <string name="settings_dev_cd_expand">डेवलपर विकल्प फैलाएं</string>
+    <string name="settings_dev_preview_title">पूर्वावलोकन मोड (Free ↔ Pro)</string>
+    <string name="settings_dev_preview_subtitle">स्टोर बिलिंग सक्रिय होने से पहले स्थानीय स्तर पर Free और Pro क्षमताओं का परीक्षण करें।</string>
+    <string name="settings_dev_channel_format">चैनल: %1$s • बिलिंग लाइव: %2$s • स्रोत: %3$s</string>
+    <string name="settings_clear_cache_title">सहेजा गया स्कैन कैश साफ़ करें?</string>
+    <string name="settings_clear_cache_body">लोकल इतिहास से सभी %1$d सहेजे गए स्कैन हटाएं? आपकी आहार प्रोफ़ाइल और बारकोड मेमोरी सुरक्षित रहेंगी।</string>
+    <string name="settings_clear_cache_confirm">स्कैन साफ़ करें</string>
+    <string name="settings_account_cloud_title">खाता और क्लाउड सिंक</string>
+    <string name="settings_account_cloud_desc">पारिवारिक आहार प्रोफ़ाइलों का बैकअप लेने के लिए वैकल्पिक रूप से Google या ईमेल से साइन इन करें। लाइव लेबल स्कैनिंग हमेशा ऑफ़लाइन काम करती है।</string>
+    <string name="settings_account_foss_desc" formatted="false">100% ऑफ़लाइन ओपन-सोर्स बिल्ड। प्रोफ़ाइल और स्कैन केवल आपके डिवाइस स्टोरेज में निजी रहते हैं।</string>
+    <string name="settings_btn_sign_in_create">साइन इन करें / खाता बनाएं</string>
+    <string name="settings_btn_create_local_vault">लोकल वॉल्ट प्रोफ़ाइल बनाएं</string>
+    <string name="settings_synced_profiles_format">%1$d प्रोफ़ाइल सिंक की गईं • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">सिंक के लिए तैयार: %1$d प्रोफ़ाइल</string>
+    <string name="settings_syncing">सिंक हो रहा है...</string>
+    <string name="settings_btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_btn_log_out">लॉग आउट</string>
+    <string name="settings_btn_delete_account">खाता हटाएं</string>
+    <string name="settings_sub_title">सदस्यता और प्लान</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">FREE</string>
+    <string name="settings_sub_pro_desc">लेबलरे Pro सक्रिय है — संरचित पार्सर, बहु-सदस्य परिवार स्वीप, शेल्फ़ A/B तुलना और ऑडिट निर्यात अनलॉक हैं।</string>
+    <string name="settings_sub_free_desc">असीमित लाइव AR स्कैनिंग हमेशा मुफ़्त है। बहु-सदस्य परिवार प्रोफ़ाइल, शेल्फ़ A/B तुलना और PDF/CSV निर्यात के लिए Pro प्लान की तुलना करें।</string>
+    <string name="settings_btn_manage_plan">प्लान और बिलिंग प्रबंधित करें</string>
+    <string name="settings_btn_compare_plans">प्लान की तुलना करें और अपग्रेड करें</string>
+    <string name="settings_prefs_title">ऐप प्राथमिकताएं</string>
+    <string name="settings_theme_label">थीम</string>
+    <string name="settings_default_mode_label">डिफ़ॉल्ट स्कैन मोड</string>
+    <string name="settings_mode_food_labels">खाद्य लेबल</string>
+    <string name="settings_dynamic_color_title">Material You डायनामिक रंग</string>
+    <string name="settings_dynamic_color_subtitle">बटनों के लिए वॉलपेपर टिंट का उपयोग करता है; लाल/अंबर/हरा AR बॉक्स सटीक रहते हैं।</string>
+    <string name="settings_haptics_title">एलर्जन लॉक हैप्टिक्स</string>
+    <string name="settings_haptics_subtitle">जब लाइव स्कैन किसी \"बचें\" ट्रिगर पर लॉक होता है तो स्पर्श कंपन फ़ीडबैक देता है।</string>
+    <string name="settings_autosave_title">इतिहास स्वतः सहेजें</string>
+    <string name="settings_autosave_subtitle">बारकोड स्कैन करते समय एक स्थानीय ऑफ़लाइन रिकॉर्ड रखें।</string>
+    <string name="settings_data_privacy_title">डेटा और गोपनीयता</string>
+    <string name="settings_btn_export_json">JSON निर्यात</string>
+    <string name="settings_btn_restore_json">JSON पुनर्स्थापित</string>
+    <string name="settings_btn_clear_scans_count">स्कैन साफ़ करें (%1$d)</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">लेबलरे बिना किसी विज्ञापन और बिना किसी ट्रैकर के 100% आपके डिवाइस पर चलता है। सामग्री वर्गीकरण केवल जानकारी के लिए हैं — गंभीर एलर्जी के लिए हमेशा वास्तविक पैकेजिंग जांचें।</string>
+    <string name="settings_about_title">लेबलरे के बारे में</string>
+    <string name="settings_btn_rate_app">ऐप को रेट करें</string>
+    <string name="settings_btn_send_feedback">प्रतिक्रिया भेजें</string>
+    <string name="settings_version_format">संस्करण %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">गोपनीयता नीति</string>
+    <string name="legal_privacy_p1" formatted="false">ऑन-डिवाइस स्कैनिंग प्राथमिकता: कैमरा OCR, बारकोड डिकोडिंग, सामग्री मिलान और 4,550+ शब्दों का कैटलॉग 100% आपके डिवाइस पर चलता है। कैमरा फ़्रेम कभी भी आपके फ़ोन से बाहर नहीं जाते।</string>
+    <string name="legal_privacy_p2">शून्य विज्ञापन और शून्य ट्रैकर्स: लेबलरे में कोई विज्ञापन SDK, व्यवहार विश्लेषण या तृतीय-पक्ष ट्रैकिंग लाइब्रेरी नहीं है।</string>
+    <string name="legal_privacy_p3_foss">ओपन-सोर्स ऑफ़लाइन मोड: यह FOSS बिल्ड शून्य इंटरनेट अनुमति घोषित करता है। सहेजे गए स्कैन, परिवार प्रोफ़ाइल और JSON बैकअप विशेष रूप से लोकल डिवाइस स्टोरेज में रहते हैं।</string>
+    <string name="legal_privacy_p3_play">वैकल्पिक क्लाउड सिंक (Play बिल्ड): खाता साइन-इन पूरी तरह से वैकल्पिक है। यदि आप Google या ईमेल से साइन इन करते हैं, तो केवल आपकी आहार परिवार प्रोफ़ाइलें आपके पृथक लेबलरे क्लाउड कार्यक्षेत्र (डेटाबेस: label-ray) में सिंक होती हैं। आप सेटिंग्स से कभी भी लॉग आउट कर सकते हैं या अपने क्लाउड खाते व सिंक डेटा को स्थायी रूप से हटा सकते हैं।</string>
+    <string name="legal_privacy_p4">लोकल स्टोरेज नियंत्रण: आप सीधे सेटिंग्स से अपनी लोकल प्रोफ़ाइल और स्कैन इतिहास को JSON के रूप में निर्यात कर सकते हैं, कैश्ड स्कैन इतिहास साफ़ कर सकते हैं या अपना खाता हटा सकते हैं।</string>
+    <string name="legal_terms_title">सेवा की शर्तें</string>
+    <string name="legal_terms_p1">केवल जानकारी के लिए उपयोग: लेबलरे केवल सुविधा सहायता के रूप में सामग्री हाइलाइटिंग, E-नंबर विवरण और आहार संगठन प्रदान करता है। यह कोई चिकित्सा उपकरण, नैदानिक एलर्जी परीक्षण या धार्मिक प्रमाणन सेवा नहीं है।</string>
+    <string name="legal_terms_p2">सत्यापन की जिम्मेदारी: OCR पहचान रोशनी, चमक, मुड़ी हुई पैकेजिंग या प्रिंट गुणवत्ता से प्रभावित हो सकती है, और निर्माता कभी भी फ़ॉर्मूलेशन बदल सकते हैं। खरीदने या उपभोग करने से पहले हमेशा वास्तविक उत्पाद लेबल की जांच करें।</string>
+    <string name="legal_terms_p3">प्लान और लाइसेंसिंग: मुख्य स्कैनिंग, शब्दकोश खोज और प्रीसेट बिना साइन-इन के उपयोग के लिए निःशुल्क हैं। Pro सुविधाएं वैकल्पिक सुविधा टूल्स अनलॉक करती हैं। लेबलरे का सोर्स कोड Apache License 2.0 के अंतर्गत लाइसेंस प्राप्त है।</string>
+    <string name="legal_licenses_title">ओपन-सोर्स लाइसेंस</string>
+    <string name="legal_licenses_p1">LabelRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore &amp; Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Plus Jakarta Sans और JetBrains Mono फ़ॉन्ट्स — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android और tessdata_fast (eng) और ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization और Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">खाते से लॉग आउट करें?</string>
+    <string name="settings_logout_body">आपके सहेजे गए स्कैन, लोकल बारकोड मेमोरी और आहार प्रोफ़ाइल इस डिवाइस पर सुरक्षित रहते हैं। जब तक आप दोबारा साइन इन नहीं करते, क्लाउड प्रोफ़ाइल सिंक रुक जाएगा।</string>
+    <string name="settings_delete_account_title_step1">खाता हटाएं?</string>
+    <string name="settings_delete_account_title_step2">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="settings_delete_account_body_step1">अपना खाता हटाने से आपका लेबलरे लॉगिन और सभी सिंक की गई क्लाउड पारिवारिक प्रोफ़ाइल स्थायी रूप से हट जाती हैं। जब तक आप उन्हें साफ़ नहीं करते, लोकल ऑन-डिवाइस स्कैन आपके फ़ोन पर बने रहते हैं।</string>
+    <string name="settings_delete_account_body_step2">यह क्रिया पूर्ववत नहीं की जा सकती। आपका क्लाउड प्रोफ़ाइल बैकअप और प्रमाणीकरण क्रेडेंशियल अभी स्थायी रूप से मिटा दिए जाएंगे।</string>
+    <string name="settings_deleting">हटाया जा रहा है...</string>
+    <string name="settings_delete_permanently">स्थायी रूप से हटाएं</string>
+    <string name="settings_reauth_title">अपना साइन-इन सत्यापित करें</string>
+    <string name="settings_reauth_account_format">खाता: %1$s</string>
+    <string name="settings_reauth_current_password">वर्तमान पासवर्ड</string>
+    <string name="settings_reauth_verifying">सत्यापन हो रहा है...</string>
+    <string name="settings_reauth_verify_google">Google से सत्यापित करें</string>
+    <string name="settings_reauth_verify_delete">सत्यापित करें और हटाएं</string>
+    <string name="share_app_text">लेबलरे के साथ खाद्य और कॉस्मेटिक सामग्री लेबल ऑफ़लाइन जांचें: %1$s</string>
+    <string name="share_app_subject">लेबलरे सामग्री स्कैनर</string>
+    <string name="share_app_chooser">लेबलरे शेयर करें</string>
+    <string name="feedback_email_subject">लेबलरे प्रतिक्रिया (v%1$s)</string>
+</resources>

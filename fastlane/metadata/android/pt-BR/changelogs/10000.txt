@@ -1,0 +1,6 @@
+Lançamento inicial do LabelRay!
+- Scanner AR offline de alimentos e cosméticos INCI com HUD ao vivo e comparação lado a lado.
+- Alertas de alérgenos, consulta de números E e perfis alimentares da família.
+- Exportação do histórico para Markdown, CSV ou PDF.
+- Sincronização opcional via Google/E-mail, Sair com um toque e Excluir Conta no app.
+- Gerenciamento de planos Grátis vs. Pro com alternador de prévia para desenvolvedores.

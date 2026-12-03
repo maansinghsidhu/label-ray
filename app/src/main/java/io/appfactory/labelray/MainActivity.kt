@@ -1,5 +1,6 @@
 package io.appfactory.labelray
 
+import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
@@ -15,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.labelray.data.preferences.UserSettings
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.ui.LabelRayApp
 import io.appfactory.labelray.ui.theme.ThemePreference
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +26,10 @@ class MainActivity : ComponentActivity() {
     private val launchModeSignal = MutableStateFlow<String?>(null)
     private val sharedImageUriSignal = MutableStateFlow<Uri?>(null)
     private val sharedTextSignal = MutableStateFlow<String?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {

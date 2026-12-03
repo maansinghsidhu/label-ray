@@ -1,0 +1,6 @@
+Rilis perdana LabelRay!
+- Pemindai AR offline untuk komposisi makanan & INCI kosmetik dengan HUD langsung dan mode perbandingan rak.
+- Peringatan alergen, pencarian kode E-number, dan profil diet keluarga.
+- Ekspor riwayat pindai ke Markdown, CSV, atau PDF.
+- Sinkronisasi Google/Email opsional, Keluar sekali ketuk, dan Hapus Akun di dalam aplikasi.
+- Manajemen paket Gratis vs Pro dilengkapi pengalih pratinjau pengembang.

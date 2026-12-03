@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EtiketRay</string>
+    <string name="tile_quick_label_check">Hızlı Etiket Kontrolü</string>
+    <string name="shortcut_food_short">Gıda Tara</string>
+    <string name="shortcut_food_long">Gıda İçerik Etiketini Tara</string>
+    <string name="shortcut_cosmetic_short">INCI Tara</string>
+    <string name="shortcut_cosmetic_long">Kozmetik INCI Etiketini Tara</string>
+    <string name="shortcut_profile_short">Profil Değiştir</string>
+    <string name="shortcut_profile_long">Beslenme veya Aile Profilini Değiştir</string>
+    <string name="disclaimer_non_medical">Yalnızca bilgilendirme amaçlıdır — tıbbi tavsiye değildir. Ciddi alerjilerde daima ürünün fiziksel ambalajını kontrol edin.</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Tara</string>
+    <string name="nav_compare">Karşılaştır</string>
+    <string name="nav_profiles">Profiller</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">Tamam</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_done">Bitti</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_remove">Kaldır</string>
+    <string name="action_create">Oluştur</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_continue">Devam Et</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_switch">Değiştir</string>
+    <string name="cta_explore_pro">EtiketRay Pro\'yu Keşfet</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">Yalnızca bilgilendirme amaçlıdır — tıbbi tavsiye değildir. Daima fiziksel ambalajı kontrol edin.</string>
+    <string name="disclaimer_tray">Yalnızca bilgilendirme amaçlıdır — tıbbi tavsiye değildir. Daima fiziksel ambalajı kontrol edin.</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Sistemle Aynı</string>
+    <string name="theme_light">Sıcak Parşömen (Açık)</string>
+    <string name="theme_dark">Arduvaz Orman (Koyu)</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">Bitkisel Kaynaklı</string>
+    <string name="origin_animal">Hayvansal Kaynaklı</string>
+    <string name="origin_mineral">Mineral / İnorganik</string>
+    <string name="origin_synthetic">Sentetik / Kimyasal</string>
+    <string name="origin_microbial_fermentation">Mikrobiyal / Fermantasyon</string>
+    <string name="origin_mixed_source">Karma / Kaynağa Bağlı</string>
+    <string name="origin_unknown">Kaynağı Belirtilmemiş</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">Gıda Katkı Maddesi</string>
+    <string name="category_allergen">Alerjen / Hassasiyet</string>
+    <string name="category_cosmetic_inci">Kozmetik INCI</string>
+    <string name="category_oil_fat">Yağ ve Katı Yağ</string>
+    <string name="category_sweetener">Tatlandırıcı</string>
+    <string name="category_colorant">Renklendirici / Boya</string>
+    <string name="category_preservative">Koruyucu</string>
+    <string name="category_emulsifier">Emülgatör / Stabilizatör</string>
+    <string name="category_flavor_enhancer">Aroma ve Çeşni</string>
+    <string name="category_other">Genel İçerik</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">Vegan</string>
+    <string name="preset_vegan_short">Vegan</string>
+    <string name="preset_vegan_desc">Hayvansal kaynaklı bileşenleri ve kaynağı belirsiz hayvansal/bitkisel katkıları işaretler.</string>
+    <string name="preset_halal_name">Helal Kontrolü</string>
+    <string name="preset_halal_short">Helal</string>
+    <string name="preset_halal_desc">Domuz/alkol türevlerini ve kaynağı belirsiz jelatin, enzim veya E471/E472 katkılarını işaretler.</string>
+    <string name="preset_gluten_name">Glutensiz</string>
+    <string name="preset_gluten_short">Gluten</string>
+    <string name="preset_gluten_desc">Buğday, arpa, çavdar, tritikale, malt, kaplıca buğdayı ve gizli gluten bağlayıcılarını işaretler.</string>
+    <string name="preset_nut_name">Yer Fıstığı ve Sert Kabuklu Yemiş</string>
+    <string name="preset_nut_short">Kuruyemiş</string>
+    <string name="preset_nut_desc">Yer fıstığı, ağaç yemişleri, fındık/badem yağları, marzipan ve gizli yemiş türevlerini işaretler.</string>
+    <string name="preset_dairy_name">Süt Ürünsüz</string>
+    <string name="preset_dairy_short">Süt Ürünü</string>
+    <string name="preset_dairy_desc">Süt, kazein, peynir altı suyu, laktoz, süt yağı, sade yağ (ghee) ve sodyum kazeinatı işaretler.</string>
+    <string name="preset_soy_name">Soyasız</string>
+    <string name="preset_soy_short">Soya</string>
+    <string name="preset_soy_desc">Soya, edamame, tofu, tamari, hidrolize soya proteini ve soya lesitinini işaretler.</string>
+    <string name="preset_sesame_name">Susamsız</string>
+    <string name="preset_sesame_short">Susam</string>
+    <string name="preset_sesame_desc">Susam tohumu, tahin ve susam yağını işaretler.</string>
+    <string name="preset_seed_oil_name">Tohum Yağsız</string>
+    <string name="preset_seed_oil_short">Tohum Yağı</string>
+    <string name="preset_seed_oil_desc">Kanola/kolza, soya, mısır, ayçiçeği, aspir ve pamuk tohumu yağlarını işaretler.</string>
+    <string name="preset_fragrance_sulfate_name">Parfüm ve Sülfatsız</string>
+    <string name="preset_fragrance_sulfate_short">Nazik INCI</string>
+    <string name="preset_fragrance_sulfate_desc">Parfum, koku alerjenleri, SLS/SLES sülfatlar, parabenler ve sert PEG bileşenlerini işaretler.</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">KAÇIN — UYARI TESPİT EDİLDİ</string>
+    <string name="verdict_check">KONTROL ET — BELİRSİZ İÇERİKLER</string>
+    <string name="verdict_safe">PROFİL İÇİN UYGUN</string>
+    <string name="verdict_neutral">İNCELEMEK İÇİN BİR ETİKET TARAYIN</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">Artizan Yulaflı ve Çikolatalı Kurabiye</string>
+    <string name="demo_sample_cookie_subtitle">E471, peynir altı suyu, soya lesitini, ayçiçek yağı ve Eser miktarda yemiş içerebilir test eder</string>
+    <string name="demo_sample_broth_title">Kiler Et/Sebze Bulyon Küpü</string>
+    <string name="demo_sample_broth_subtitle">Helal/Vegan belirsizliklerini test eder: E621, E631, jelatin, maltodekstrin, karmin</string>
+    <string name="demo_sample_clean_bar_title">Organik Zeytin ve İncirli Yulaf Barı</string>
+    <string name="demo_sample_clean_bar_subtitle">Raf A/B karşılaştırması için temiz alternatif (en az tetikleyici)</string>
+    <string name="demo_sample_inci_title">Botanik Bariyer Kremi INCI</string>
+    <string name="demo_sample_inci_subtitle">Kozmetik INCI test eder: niasinamid, skualan, parfum, fenoksietanol, lanolin</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_cadence_monthly">aylık</string>
+    <string name="plan_monthly_summary">Tüm Pro etiket araçlarına aydan aya esnek erişim.</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_cadence_yearly">yıllık</string>
+    <string name="plan_yearly_badge" formatted="false">%50 TASARRUF</string>
+    <string name="plan_yearly_summary">Yıl boyu market ve cilt bakımı kontrolleri için en iyi değer.</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_cadence_lifetime">tek seferlik</string>
+    <string name="plan_lifetime_badge">EN AVANTAJLI</string>
+    <string name="plan_lifetime_summary">Tek bir satın alımla tüm Pro özelliklerini kalıcı olarak açın.</string>
+
+    <string name="auth_provider_none">Çevrimdışı</string>
+    <string name="auth_provider_local_vault">Cihaz İçi Kasa</string>
+    <string name="auth_provider_local_preview">Çevrimdışı Önizleme</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-posta ve Şifre</string>
+
+    <string name="auth_mode_foss_local_only">Cihaz İçi Kasa</string>
+    <string name="auth_mode_play_cloud_sync">Bulut Senkronizasyonu</string>
+    <string name="auth_mode_play_local_preview">Çevrimdışı Önizleme</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s, durum %2$s. İncelemek için çift dokunun.</string>
+    <string name="ar_status_avoid">Kaçın</string>
+    <string name="ar_status_may_contain">İçerebilir</string>
+    <string name="ar_status_check">Kontrol Et</string>
+    <string name="ar_status_safe">Güvenli</string>
+    <string name="badge_avoid">▲ KAÇIN</string>
+    <string name="badge_avoid_cd">Durum Kaçın</string>
+    <string name="badge_may_contain">⚠ İÇEREBİLİR</string>
+    <string name="badge_may_contain_cd">Uyarı İçerebilir</string>
+    <string name="badge_check">◆ KONTROL ET</string>
+    <string name="badge_check_cd">Durum Kontrol Et</string>
+    <string name="badge_safe">● GÜVENLİ</string>
+    <string name="badge_safe_cd">Durum Güvenli</string>
+    <string name="verdict_banner_cd">%1$s: %2$d kaçın, %3$d kontrol et, %4$d güvenli</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">Anlaşılır Kimyasal ve E-Kodu Açıklayıcısı</string>
+    <string name="inspector_pro_explainer_desc">Kaynak kökeni dağılımını (Hayvansal, Bitkisel veya Fermantasyon), beslenme belirsizliği rehberliğini ve tüm gizli eş anlamlıları açın.</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">Profil ve Aile Uyarıları</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">Anlaşılır Köken ve Kimyasal Açıklayıcı</string>
+    <string name="origin_label_format">Köken: %1$s</string>
+    <string name="inspector_ambiguity_title">Belirsizlik ve Doğrulama Notu</string>
+    <string name="inspector_synonyms_title">Bilinen Takma Adlar / Eş Anlamlılar</string>
+    <string name="inspector_label_breakdown_title">Etiket Dökümü</string>
+    <string name="inspector_structured_pro_title">Çok Alanlı Yapılandırılmış Etiket Çözümleyici</string>
+    <string name="inspector_structured_pro_desc">İçindekileri, \"İçerebilir\" çapraz bulaşma uyarılarını, Porsiyon Boyutunu ve Besin Makrolarını temiz bir çevrimdışı karta ayırır.</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ Çapraz Bulaşma / İçerebilir Uyarıları</string>
+    <string name="parsed_ingredients_count">Çözümlenen İçerikler (%1$d)</string>
+    <string name="parsed_ingredients_truncated">Çözümlenen %1$d içeriğin ilk 80 tanesi gösteriliyor.</string>
+    <string name="structured_serving_macros_title">Yapılandırılmış Porsiyon ve Makrolar (%1$s)</string>
+    <string name="serving_size_format">Porsiyon Boyutu: %1$s</string>
+    <string name="servings_per_container_format">Paketteki Porsiyon Sayısı: %1$s</string>
+    <string name="matched_ingredients_count">Eşleşen İçerikler ve Uyarılar (%1$d)</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">Paylaşılan Metin</string>
+    <string name="scan_mode_food">Gıda</string>
+    <string name="scan_mode_cosmetic">Kozmetik INCI</string>
+    <string name="scan_cd_torch_off">Feneri kapat</string>
+    <string name="scan_cd_torch_on">Feneri aç</string>
+    <string name="scan_cd_resume_live">Canlı taramaya dön</string>
+    <string name="scan_cd_freeze_frame">Kareyi dondur</string>
+    <string name="scan_cd_switch_camera">Canlı kameraya geç</string>
+    <string name="scan_cd_open_bench">Demo ve fotoğraf tezgahını aç</string>
+    <string name="scan_family_sweep_members">Aile Taraması (%1$d üye)</string>
+    <string name="scan_no_presets">Hazır filtre yok</string>
+    <string name="scan_my_profile">Profilim</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">Anlık Örnek Etiketler (%100 Çevrimdışı)</string>
+    <string name="scan_btn_enable_camera">Canlı Kamerayı Aç</string>
+    <string name="scan_btn_scan_photo">Fotoğraf Tara</string>
+    <string name="scan_btn_paste_label">Etiket Yapıştır</string>
+    <string name="scan_cd_photo_preview">Taranan içerik etiketi fotoğraf önizlemesi</string>
+    <string name="scan_cd_frozen_frame">Dondurulmuş kamera etiketi karesi</string>
+    <string name="scan_bench_default_title">Etkileşimli Etiket Tezgahı</string>
+    <string name="scan_bench_empty_hint">Canlı AR kutularını test etmek için aşağıdan herhangi bir örnek ürüne dokunun.</string>
+    <string name="scan_bench_tap_hint">İncelemek için renkli bir AR rozetine veya aşağıdaki etikete dokunun</string>
+    <string name="scan_tray_empty_prompt">Kamerayı bir içindekiler listesine doğrultun veya örnek etiket seçin.</string>
+    <string name="scan_chip_status_may_contain">içerebilir</string>
+    <string name="scan_chip_status_avoid">kaçın</string>
+    <string name="scan_chip_status_ambiguous">belirsiz</string>
+    <string name="scan_chip_status_safe">güvenli</string>
+    <string name="scan_chip_inspect_cd">%1$s incele, durum %2$s</string>
+    <string name="scan_barcode_format">Barkod: %1$s</string>
+    <string name="scan_btn_save_barcode">Barkodu Kaydet</string>
+    <string name="scan_btn_inspect_card">Kartı İncele</string>
+    <string name="scan_btn_pin_a">Sabitle A</string>
+    <string name="scan_btn_pin_b">Sabitle B</string>
+    <string name="scan_paste_default_sample">İçindekiler: Zenginleştirilmiş buğday unu, şeker, palm yağı, peynir altı suyu tozu, soya lesitini, E471, E120.\nEser miktarda: yer fıstığı içerebilir.</string>
+    <string name="scan_paste_dialog_title">Etiket Metnini Yapıştır veya Yaz</string>
+    <string name="scan_paste_field_label">İçindekiler paragrafı ve makrolar</string>
+    <string name="scan_paste_btn_analyze">Çevrimdışı Analiz Et</string>
+    <string name="scan_save_dialog_title">Etiket ve Barkod Hafızasını Kaydet</string>
+    <string name="scan_field_product_name">Ürün Adı</string>
+    <string name="scan_save_include_audit">Toplu Kiler Denetimine Dahil Et</string>
+    <string name="scan_barcode_dialog_title">Yerel Barkodu Hatırla</string>
+    <string name="scan_field_barcode_code">Barkod (EAN / UPC)</string>
+    <string name="scan_field_brand_optional">Marka (İsteğe Bağlı)</string>
+    <string name="scan_btn_save_offline">Çevrimdışı Kaydet</string>
+    <string name="scan_default_grocery_label">Market Etiketi</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">Raf A/B</string>
+    <string name="compare_tab_history">Geçmiş</string>
+    <string name="compare_tab_barcodes">Barkodlar</string>
+    <string name="compare_title">Karşılaştır ve Kiler Labı</string>
+    <string name="compare_empty_history_title">Henüz Kayıtlı Tarama Yok</string>
+    <string name="compare_empty_history_subtitle">Çevrimdışı kiler denetiminizi oluşturmak için Tara ekranından herhangi bir ürünü kaydedin.</string>
+    <string name="compare_empty_barcodes_title">Yerel Barkod Hafızası Boş</string>
+    <string name="compare_empty_barcodes_subtitle">Bir sonraki alışverişte market markalı ürünleri tanımak için barkodları çevrimdışı kaydedin.</string>
+    <string name="compare_delete_scan_title">Kayıtlı Tarama Silinsin mi?</string>
+    <string name="compare_delete_scan_body">\"%1$s\" çevrimdışı tarama geçmişinizden kaldırılsın mı?</string>
+    <string name="compare_delete_barcode_title">Kayıtlı Barkod Kaldırılsın mı?</string>
+    <string name="compare_delete_barcode_body">%1$s (%2$s) yerel barkodu unutulsun mu?</string>
+    <string name="compare_pro_shelf_title">Yan Yana Raf A/B Karşılaştırması</string>
+    <string name="compare_pro_shelf_desc">Gizli alerjenleri, \"İçerebilir\" uyarılarını ve besin makro farklarını yan yana görmek için reyonda iki ürünü sabitleyin.</string>
+    <string name="compare_btn_load_demo_pair">Örnek A/B Çifti Yükle</string>
+    <string name="compare_btn_swap">Değiş Tokuş</string>
+    <string name="compare_empty_shelf_title">Karşılaştırmak İçin İki Ürün Sabitleyin</string>
+    <string name="compare_empty_shelf_subtitle">Tara ekranında \"Sabitle A\" ve \"Sabitle B\" düğmelerini kullanın veya yukarıdan Örnek A/B Çifti Yükle\'ye dokunun.</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">Ortak Uyarılar</string>
+    <string name="compare_only_in_format">Yalnızca %1$s içinde</string>
+    <string name="compare_macro_deltas_title">Besin Makro Farkları</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">Yuva %1$s, %2$s: %3$d kaçın, %4$d kontrol et</string>
+    <string name="compare_slot_label">Yuva %1$s</string>
+    <string name="compare_none">Yok</string>
+    <string name="compare_pro_audit_title">Toplu Kiler Denetimi Dışa Aktarma</string>
+    <string name="compare_pro_audit_desc">Seçili kiler ürünlerini çevrimdışı olarak Markdown, CSV tablosu veya yazdırılabilir PDF raporu olarak dışa aktarın.</string>
+    <string name="compare_audit_summary_format">Toplu Kiler Denetimi (%1$d işaretli / %2$d toplam)</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">Yazdırılabilir PDF</string>
+    <string name="compare_scan_verdict_cd">%1$s: %2$d kaçın, %3$d kontrol et</string>
+    <string name="compare_btn_load_a">A\'ya Yükle</string>
+    <string name="compare_btn_load_b">B\'ye Yükle</string>
+    <string name="compare_chip_audit">Denetim</string>
+    <string name="compare_chip_audit_cd">%1$s ürününü Kiler Denetimine dahil et</string>
+    <string name="compare_cd_delete_scan">Kayıtlı taramayı sil: %1$s</string>
+    <string name="compare_cd_delete_barcode">Kayıtlı barkodu sil: %1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">Beslenme Profilleri</string>
+    <string name="profiles_tab_glossary">E-Kodları ve INCI</string>
+    <string name="glossary_filter_all">Tümü</string>
+    <string name="glossary_filter_e_numbers">E-Kodları</string>
+    <string name="glossary_filter_allergens">Alerjenler</string>
+    <string name="glossary_filter_cosmetic">Kozmetik INCI</string>
+    <string name="glossary_filter_ambiguous">Belirsiz</string>
+    <string name="profiles_title">Profiller ve Katkı Sözlüğü</string>
+    <string name="profiles_remove_dialog_title">Aile Profili Kaldırılsın mı?</string>
+    <string name="profiles_remove_dialog_body">\"%1$s\" ve beslenme filtreleri bu cihazdan kaldırılsın mı?</string>
+    <string name="profiles_pro_family_title">Sınırsız Çok Üyeli Aile ve INCI Profilleri</string>
+    <string name="profiles_pro_family_desc">Ayrı profiller ekleyin (ör. Çocuk Kuruyemiş/Süt + Ebeveyn Helal + Hassas Cilt INCI) ve tek kamera taramasında kişi bazlı uyarıları vurgulayın.</string>
+    <string name="profiles_family_sweep_title">Çok Üyeli Aile Taraması</string>
+    <string name="profiles_family_sweep_subtitle">Tek taramada tüm aktif aile profilleri için uyarıları işaretleyin.</string>
+    <string name="profiles_btn_add_member">Aile Üyesi Ekle</string>
+    <string name="profiles_toggle_on">AÇIK</string>
+    <string name="profiles_toggle_off">KAPALI</string>
+    <string name="profiles_sweep_state_on">açık</string>
+    <string name="profiles_sweep_state_off">kapalı</string>
+    <string name="profiles_sweep_chip_cd">%1$s Aile Taramasına dahil: %2$s</string>
+    <string name="profiles_cd_delete_member">%1$s profilini sil</string>
+    <string name="profiles_editing_format">Düzenlenen: %1$s</string>
+    <string name="profiles_editing_hint">Anında AR vurgularını açmak için herhangi bir beslenme veya kozmetik INCI filtresine dokunun.</string>
+    <string name="profiles_watchwords_title">Kişisel Kaçınılacak Kelimeler</string>
+    <string name="profiles_watchwords_hint">ör. stevia, annatto, niasinamid</string>
+    <string name="profiles_cd_add_watchword">Anahtar kelime ekle</string>
+    <string name="profiles_cd_remove_watchword">%1$s anahtar kelimesini kaldır</string>
+    <string name="glossary_indexed_count_format">Çevrimdışı aranabilir %1$d E-kodu, alerjen ve INCI eş anlamlısı</string>
+    <string name="glossary_search_placeholder">E471, kazein, karmin, parfum, lanolin ara...</string>
+    <string name="glossary_empty_title">Eşleşen E-Kodu veya INCI Terimi Yok</string>
+    <string name="glossary_empty_query_format">\"%1$s\" ile eşleşen katalog kaydı bulunamadı. Yazımı kontrol edin veya filtreleri sıfırlayın.</string>
+    <string name="glossary_empty_filter">Etkin kategori filtresiyle eşleşen katalog kaydı yok.</string>
+    <string name="glossary_btn_clear_search">Aramayı temizle</string>
+    <string name="profiles_new_member_title">Yeni Aile Üyesi Profili</string>
+    <string name="profiles_new_member_name_label">Üye Adı (ör. Zeynep)</string>
+    <string name="profiles_new_member_extras_label">Ek kaçınılacak kelimeler (virgülle ayrılmış)</string>
+    <string name="glossary_ambiguity_notes_format">Belirsizlik Notları: %1$s</string>
+    <string name="glossary_synonyms_format">Eş Anlamlılar: %1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">Hesapsız Devam Et (Çevrimdışı Mod)</string>
+    <string name="auth_cd_back">EtiketRay\'e Dön</string>
+    <string name="auth_top_title">Hesap ve Profil Senkronizasyonu</string>
+    <string name="auth_hero_cloud_title">Aile Profillerini Yedekle</string>
+    <string name="auth_hero_vault_title">Cihaz İçi Kasa Profili</string>
+    <string name="auth_hero_cloud_desc">İsteğe bağlı bulut senkronizasyonu, alerji ve INCI ayarlarınızı telefonlar arasında güvende tutar. Canlı kamera taraması her zaman çevrimdışı çalışır.</string>
+    <string name="auth_hero_vault_desc" formatted="false">Bu açık kaynak derlemesi izleyici veya bulut bağlantısı olmadan %100 çevrimdışı çalışır.</string>
+    <string name="auth_signing_in">Oturum Açılıyor...</string>
+    <string name="auth_continue_google">Google ile Devam Et</string>
+    <string name="auth_create_account">Hesap Oluştur</string>
+    <string name="auth_sign_in_email">E-posta ile Giriş Yap</string>
+    <string name="auth_forgot_password">Şifremi Unuttum?</string>
+    <string name="auth_or_with_email">veya e-posta ile</string>
+    <string name="auth_sign_in">Giriş Yap</string>
+    <string name="auth_label_display_name">Görünen Ad</string>
+    <string name="auth_label_email">E-posta Adresi</string>
+    <string name="auth_label_password">Şifre</string>
+    <string name="auth_cd_hide_password">Şifreyi gizle</string>
+    <string name="auth_cd_show_password">Şifreyi göster</string>
+    <string name="auth_reset_dialog_title">Şifreyi Sıfırla</string>
+    <string name="auth_reset_dialog_desc">Şifre sıfırlama bağlantısı almak için EtiketRay hesabınızın e-posta adresini girin.</string>
+    <string name="auth_btn_send_reset">Sıfırlama Bağlantısı Gönder</string>
+    <string name="auth_default_vault_name">Ev Kasası</string>
+    <string name="auth_vault_card_title" formatted="false">%100 Çevrimdışı Yerel Kasa</string>
+    <string name="auth_vault_card_desc">Bu sürümde e-posta veya bulut hesabı kullanılmaz. İsterseniz PDF ve Markdown Kiler Denetimleri için yerel profil etiketinizi özelleştirin.</string>
+    <string name="auth_label_local_profile_name">Yerel Profil Adı</string>
+    <string name="auth_label_household_note">Ev Notu (İsteğe Bağlı)</string>
+    <string name="auth_btn_save_local_vault">Yerel Kasa Profilini Kaydet</string>
+    <string name="auth_error_display_name_short">Lütfen görünen adınızı girin (en az 2 karakter).</string>
+    <string name="auth_error_invalid_email">Lütfen geçerli bir e-posta adresi girin.</string>
+    <string name="auth_error_empty_password">Lütfen şifrenizi girin.</string>
+    <string name="auth_error_password_short">Şifre en az 6 karakter olmalıdır.</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">Abonelikleri yönetmek için kullanılabilir tarayıcı veya Play Store uygulaması yok.</string>
+    <string name="plans_choose_title">Pro Planınızı Seçin</string>
+    <string name="plans_switch_active_preview">Etkin Önizlemeyi Değiştir (%1$s)</string>
+    <string name="plans_upgrade_with_plan">%1$s ile Yükselt (%2$s)</string>
+    <string name="plans_top_title">Abonelik ve Planlar</string>
+    <string name="plans_status_pro_title">EtiketRay Pro Etkin</string>
+    <string name="plans_status_free_title">EtiketRay Ücretsiz Plan</string>
+    <string name="plans_status_pro_desc">Tüm aile tarama profilleri, Raf A/B karşılaştırması, yapılandırılmış çözümleyici ve kiler denetimi dışa aktarımları açık.</string>
+    <string name="plans_status_free_desc">Sınırsız canlı AR tarama ve 4.550+ çevrimdışı sözlük terimi her zaman ücretsizdir. Aile araçları için istediğiniz zaman yükseltin.</string>
+    <string name="plans_free_forever_heading">Sonsuza Kadar Ücretsiz</string>
+    <string name="plans_pro_heading">EtiketRay Pro\'ya Dahil</string>
+    <string name="plans_free_feature_1">Canlı kamera AR vurgulama (▲ KAÇIN, ◆ KONTROL ET, ● GÜVENLİ)</string>
+    <string name="plans_free_feature_2">4.550+ çevrimdışı E100–E1521, alerjen ve INCI sözlüğü</string>
+    <string name="plans_free_feature_3">Tüm 9 beslenme ve kozmetik filtresi + özel anahtar kelimeler</string>
+    <string name="plans_free_feature_4">Yerel barkod hafızası, Hızlı Ayarlar Karesi ve Paylaşım Hedefi</string>
+    <string name="plans_pro_feature_1">Çok alanlı Yapılandırılmış Etiket Çözümleyici ve \"İçerebilir\" uyarıları</string>
+    <string name="plans_pro_feature_2">Tek taramada sınırsız Çok Üyeli Aile Taraması profilleri</string>
+    <string name="plans_pro_feature_3">Anlaşılır E-kodu kökeni ve eş anlamlı açıklayıcı</string>
+    <string name="plans_pro_feature_4">Yan yana Raf A/B karşılaştırması + makro farkları</string>
+    <string name="plans_pro_feature_5">Toplu Kiler Denetimi dışa aktarma (Markdown, CSV ve Yazdırılabilir PDF)</string>
+    <string name="plans_btn_restore">Satın Alımları Geri Yükle</string>
+    <string name="plans_btn_manage">Aboneliği Yönet</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_error_no_doc_saver">Bu cihazda belge kaydetme aracı bulunmuyor.</string>
+    <string name="settings_error_no_file_picker">Bu cihazda dosya seçici bulunmuyor.</string>
+    <string name="settings_error_no_store_browser">Puanlama sayfasını açmak için uygulama mağazası veya tarayıcı bulunamadı.</string>
+    <string name="settings_error_no_share_handler">Bu cihazda paylaşım aracı bulunmuyor.</string>
+    <string name="settings_error_no_email_app">Yapılandırılmış e-posta uygulaması yok. Bize support@appfactory.io adresinden ulaşın.</string>
+    <string name="settings_dev_title">Geliştirici / Önizleme</string>
+    <string name="settings_dev_cd_collapse">Geliştirici seçeneklerini daralt</string>
+    <string name="settings_dev_cd_expand">Geliştirici seçeneklerini genişlet</string>
+    <string name="settings_dev_preview_title">Önizleme Modu (Ücretsiz ↔ Pro)</string>
+    <string name="settings_dev_preview_subtitle">Mağaza faturalandırması etkinleştirilmeden önce Ücretsiz ve Pro özelliklerini yerel olarak test edin.</string>
+    <string name="settings_dev_channel_format">Kanal: %1$s • Faturalandırma Aktif: %2$s • Kaynak: %3$s</string>
+    <string name="settings_clear_cache_title">Kayıtlı Tarama Önbelleği Temizlensin mi?</string>
+    <string name="settings_clear_cache_body">Yerel geçmişten kayıtlı %1$d tarama kaydı kaldırılsın mı? Beslenme profilleriniz ve barkod hafızanız korunur.</string>
+    <string name="settings_clear_cache_confirm">Taramaları Temizle</string>
+    <string name="settings_account_cloud_title">Hesap ve Bulut Senkronizasyonu</string>
+    <string name="settings_account_cloud_desc">Aile beslenme profillerini yedeklemek için isteğe bağlı olarak Google veya E-posta ile giriş yapın. Canlı etiket tarama her zaman çevrimdışı çalışır.</string>
+    <string name="settings_account_foss_desc" formatted="false">%100 çevrimdışı açık kaynak derlemesi. Profiller ve taramalar cihaz içi depolamada gizli kalır.</string>
+    <string name="settings_btn_sign_in_create">Giriş Yap / Hesap Oluştur</string>
+    <string name="settings_btn_create_local_vault">Yerel Kasa Profili Oluştur</string>
+    <string name="settings_synced_profiles_format">%1$d profil senkronize edildi • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">%1$d profil senkronize edilmeye hazır</string>
+    <string name="settings_syncing">Senkronize ediliyor...</string>
+    <string name="settings_btn_sync_now">Şimdi Senkronize Et</string>
+    <string name="settings_btn_log_out">Çıkış Yap</string>
+    <string name="settings_btn_delete_account">Hesabı Sil</string>
+    <string name="settings_sub_title">Abonelik ve Plan</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">ÜCRETSİZ</string>
+    <string name="settings_sub_pro_desc">EtiketRay Pro etkin — Yapılandırılmış Çözümleyici, Çok Üyeli Aile Taraması, Raf A/B Karşılaştırması ve Denetim Dışa Aktarımları açık.</string>
+    <string name="settings_sub_free_desc">Sınırsız canlı AR tarama her zaman ücretsizdir. Çok üyeli aile profilleri, Raf A/B karşılaştırması ve PDF/CSV dışa aktarımları için Pro planlarını karşılaştırın.</string>
+    <string name="settings_btn_manage_plan">Plan ve Faturalandırmayı Yönet</string>
+    <string name="settings_btn_compare_plans">Planları Karşılaştır ve Yükselt</string>
+    <string name="settings_prefs_title">Uygulama Tercihleri</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_mode_label">Varsayılan Tarama Modu</string>
+    <string name="settings_mode_food_labels">Gıda Etiketleri</string>
+    <string name="settings_dynamic_color_title">Material You Görünümü</string>
+    <string name="settings_dynamic_color_subtitle">Düğmeler için duvar kağıdı tonunu kullanır; Kırmızı/Kehribar/Zümrüt AR kutuları kalibreli kalır.</string>
+    <string name="settings_haptics_title">Alerjen Kilidi Dokunsal Geri Bildirimi</string>
+    <string name="settings_haptics_subtitle">Canlı tarama bir Kaçın tetikleyicisine kilitlendiğinde belirgin titreşim geri bildirimi.</string>
+    <string name="settings_autosave_title">Geçmişi Otomatik Kaydet</string>
+    <string name="settings_autosave_subtitle">Barkod tararken yerel çevrimdışı kayıt tutar.</string>
+    <string name="settings_data_privacy_title">Veri ve Gizlilik</string>
+    <string name="settings_btn_export_json">JSON Dışa Aktar</string>
+    <string name="settings_btn_restore_json">JSON Geri Yükle</string>
+    <string name="settings_btn_clear_scans_count">Taramaları Temizle (%1$d)</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">EtiketRay reklamsız ve izleyicisiz olarak %100 cihaz üzerinde çalışır. İçerik sınıflandırmaları yalnızca bilgilendirme amaçlıdır — ciddi alerjilerde daima fiziksel ambalajı kontrol edin.</string>
+    <string name="settings_about_title">EtiketRay Hakkında</string>
+    <string name="settings_btn_rate_app">Uygulamayı Puanla</string>
+    <string name="settings_btn_send_feedback">Geri Bildirim Gönder</string>
+    <string name="settings_version_format">Sürüm %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">Gizlilik Politikası</string>
+    <string name="legal_privacy_p1" formatted="false">Önce Cihaz İçi Tarama: Kamera OCR, barkod çözme, içerik eşleştirme ve 4.550+ terimlik katalog %100 cihazınızda çalışır. Kamera kareleri telefonunuzdan asla çıkmaz.</string>
+    <string name="legal_privacy_p2">Sıfır Reklam ve Sıfır İzleyici: EtiketRay hiçbir reklam SDK\'sı, davranışsal analiz veya üçüncü taraf izleme kütüphanesi içermez.</string>
+    <string name="legal_privacy_p3_foss">Açık Kaynak Çevrimdışı Mod: Bu FOSS derlemesi internet izni beyan etmez. Kayıtlı taramalar, aile profilleri ve JSON yedekleri yalnızca yerel cihaz depolamasında kalır.</string>
+    <string name="legal_privacy_p3_play">İsteğe Bağlı Bulut Senkronizasyonu (Play Derlemesi): Hesap girişi tamamen isteğe bağlıdır. Google veya E-posta ile giriş yaparsanız yalnızca aile beslenme profilleriniz izole EtiketRay bulut alanınıza (veritabanı: label-ray) senkronize edilir. Ayarlar\'dan istediğiniz zaman çıkış yapabilir veya bulut hesabınızı ve senkronize profil verilerinizi kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_privacy_p4">Yerel Depolama Kontrolü: Yerel profillerinizi ve tarama geçmişinizi JSON olarak dışa aktarabilir, önbellekteki tarama geçmişini temizleyebilir veya hesabınızı doğrudan Ayarlar\'dan silebilirsiniz.</string>
+    <string name="legal_terms_title">Kullanım Koşulları</string>
+    <string name="legal_terms_p1">Yalnızca Bilgilendirme Amaçlıdır: EtiketRay, içerik vurgulama, E-kodu açıklamaları ve beslenme düzenlemesini yalnızca kolaylık sağlayan yardımcılar olarak sunar. Tıbbi cihaz, klinik alerji testi veya dini sertifikasyon hizmeti DEĞİLDİR.</string>
+    <string name="legal_terms_p2">Doğrulama Sorumluluğu: OCR tanıma ışık, parlama, kavisli ambalaj veya baskı kalitesinden etkilenebilir ve üreticiler formülleri istedikleri zaman değiştirebilir. Satın almadan veya tüketmeden önce daima fiziksel ürün etiketini inceleyin.</string>
+    <string name="legal_terms_p3">Planlar ve Lisans: Temel tarama, sözlük arama ve hazır filtreler giriş yapmadan ücretsiz kullanılabilir. Pro özellikler isteğe bağlı kolaylık araçlarını açar. EtiketRay\'in kaynak kodu Apache License 2.0 altında lisanslanmıştır.</string>
+    <string name="legal_licenses_title">Açık Kaynak Lisansları</string>
+    <string name="legal_licenses_p1">EtiketRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore ve Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Plus Jakarta Sans ve JetBrains Mono Yazı Tipleri — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android, tessdata_fast (eng) ve ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization ve Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">Hesaptan Çıkış Yapılsın mı?</string>
+    <string name="settings_logout_body">Kayıtlı taramalarınız, yerel barkod hafızanız ve beslenme profilleriniz bu cihazda güvende kalır. Tekrar giriş yapana kadar bulut profil senkronizasyonu duraklatılır.</string>
+    <string name="settings_delete_account_title_step1">Hesap Silinsin mi?</string>
+    <string name="settings_delete_account_title_step2">Kalıcı Silmeyi Onayla</string>
+    <string name="settings_delete_account_body_step1">Hesabınızı silmek EtiketRay girişinizi ve tüm senkronize bulut aile profillerinizi kalıcı olarak kaldırır. Cihaz içi yerel taramalar siz temizlemedikçe telefonunuzda kalır.</string>
+    <string name="settings_delete_account_body_step2">Bu işlem geri alınamaz. Bulut profil yedeğiniz ve kimlik doğrulama bilgileriniz hemen şimdi kalıcı olarak silinecektir.</string>
+    <string name="settings_deleting">Siliniyor...</string>
+    <string name="settings_delete_permanently">Kalıcı Olarak Sil</string>
+    <string name="settings_reauth_title">Girişinizi Doğrulayın</string>
+    <string name="settings_reauth_account_format">Hesap: %1$s</string>
+    <string name="settings_reauth_current_password">Mevcut Şifre</string>
+    <string name="settings_reauth_verifying">Doğrulanıyor...</string>
+    <string name="settings_reauth_verify_google">Google ile Doğrula</string>
+    <string name="settings_reauth_verify_delete">Doğrula ve Sil</string>
+    <string name="share_app_text">EtiketRay ile gıda ve kozmetik içerik etiketlerini çevrimdışı kontrol edin: %1$s</string>
+    <string name="share_app_subject">EtiketRay İçerik Tarayıcısı</string>
+    <string name="share_app_chooser">EtiketRay\'i Paylaş</string>
+    <string name="feedback_email_subject">EtiketRay Geri Bildirimi (v%1$s)</string>
+</resources>

@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LabelRay</string>
+    <string name="tile_quick_label_check">Cek Label Cepat</string>
+    <string name="shortcut_food_short">Pindai Makanan</string>
+    <string name="shortcut_food_long">Pindai Label Komposisi Makanan</string>
+    <string name="shortcut_cosmetic_short">Pindai INCI</string>
+    <string name="shortcut_cosmetic_long">Pindai Label INCI Kosmetik</string>
+    <string name="shortcut_profile_short">Ganti Profil</string>
+    <string name="shortcut_profile_long">Ganti Profil Diet atau Keluarga</string>
+    <string name="disclaimer_non_medical">Hanya alat bantu informasi label — bukan saran medis. Selalu periksa kemasan fisik untuk alergi berat.</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Pindai</string>
+    <string name="nav_compare">Bandingkan</string>
+    <string name="nav_profiles">Profil</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_remove">Singkirkan</string>
+    <string name="action_create">Buat</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_switch">Ganti</string>
+    <string name="cta_explore_pro">Jelajahi LabelRay Pro</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">Hanya alat bantu informasi label — bukan saran medis. Selalu periksa kemasan fisik.</string>
+    <string name="disclaimer_tray">Hanya alat bantu informasi — bukan saran medis. Selalu periksa kemasan fisik.</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Ikuti Sistem</string>
+    <string name="theme_light">Perkamen Hangat (Terang)</string>
+    <string name="theme_dark">Batu Sabak-Hutan (Gelap)</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">Berasal dari Tumbuhan</string>
+    <string name="origin_animal">Berasal dari Hewan</string>
+    <string name="origin_mineral">Mineral / Anorganik</string>
+    <string name="origin_synthetic">Sintetis / Kimia</string>
+    <string name="origin_microbial_fermentation">Mikroba / Fermentasi</string>
+    <string name="origin_mixed_source">Campuran / Tergantung Sumber</string>
+    <string name="origin_unknown">Sumber Tidak Disebutkan</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">Bahan Tambahan Pangan</string>
+    <string name="category_allergen">Alergen / Sensitivitas</string>
+    <string name="category_cosmetic_inci">INCI Kosmetik</string>
+    <string name="category_oil_fat">Minyak &amp; Lemak</string>
+    <string name="category_sweetener">Pemanis</string>
+    <string name="category_colorant">Pewarna</string>
+    <string name="category_preservative">Pengawet</string>
+    <string name="category_emulsifier">Pengemulsi / Penstabil</string>
+    <string name="category_flavor_enhancer">Perisa &amp; Bumbu</string>
+    <string name="category_other">Bahan Umum</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">Vegan</string>
+    <string name="preset_vegan_short">Vegan</string>
+    <string name="preset_vegan_desc">Menandai bahan hewani dan zat aditif yang sumber hewan/tumbuhannya ambigu.</string>
+    <string name="preset_halal_name">Cek Halal</string>
+    <string name="preset_halal_short">Halal</string>
+    <string name="preset_halal_desc">Menandai turunan babi/alkohol serta gelatin, enzim, atau E471/E472 yang perlu dipastikan sumbernya.</string>
+    <string name="preset_gluten_name">Bebas Gluten</string>
+    <string name="preset_gluten_short">Gluten</string>
+    <string name="preset_gluten_desc">Menandai gandum, jelai, gandum hitam, triticale, malt, spelt, dan pengikat gluten tersembunyi.</string>
+    <string name="preset_nut_name">Kacang Tanah &amp; Kacang Pohon</string>
+    <string name="preset_nut_short">Kacang</string>
+    <string name="preset_nut_desc">Menandai kacang tanah, kacang pohon, minyak kacang, marzipan, dan turunan kacang tersembunyi.</string>
+    <string name="preset_dairy_name">Bebas Susu</string>
+    <string name="preset_dairy_short">Susu</string>
+    <string name="preset_dairy_desc">Menandai susu, kasein, whey, laktosa, lemak susu, ghee, dan natrium kaseinat.</string>
+    <string name="preset_soy_name">Bebas Kedelai</string>
+    <string name="preset_soy_short">Kedelai</string>
+    <string name="preset_soy_desc">Menandai kedelai, edamame, tahu, tamari, kedelai terhidrolisis, dan lesitin kedelai.</string>
+    <string name="preset_sesame_name">Bebas Wijen</string>
+    <string name="preset_sesame_short">Wijen</string>
+    <string name="preset_sesame_desc">Menandai biji wijen, tahini, gingelly, benne, dan minyak wijen.</string>
+    <string name="preset_seed_oil_name">Bebas Minyak Biji</string>
+    <string name="preset_seed_oil_short">Minyak Biji</string>
+    <string name="preset_seed_oil_desc">Menandai minyak kanola/rapeseed, kedelai, jagung, bunga matahari, safflower, dan biji kapas.</string>
+    <string name="preset_fragrance_sulfate_name">Bebas Pewangi &amp; Sulfat</string>
+    <string name="preset_fragrance_sulfate_short">INCI Lembut</string>
+    <string name="preset_fragrance_sulfate_desc">Menandai parfum, alergen pewangi, sulfat SLS/SLES, paraben, dan PEG yang keras.</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">HINDARI — PEMICU DITEMUKAN</string>
+    <string name="verdict_check">PERIKSA — BAHAN AMBIGU</string>
+    <string name="verdict_safe">AMAN UNTUK PROFIL</string>
+    <string name="verdict_neutral">PINDAI LABEL UNTUK MEMERIKSA</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">Kue Oat &amp; Cokelat Artisan</string>
+    <string name="demo_sample_cookie_subtitle">Menguji E471, whey, lesitin kedelai, minyak bunga matahari &amp; peringatan Mungkin Mengandung kacang</string>
+    <string name="demo_sample_broth_title">Kaldu Blok Gurih Dapur</string>
+    <string name="demo_sample_broth_subtitle">Menguji ambiguitas Halal/Vegan: E621, E631, gelatin, maltodekstrin, karmin</string>
+    <string name="demo_sample_clean_bar_title">Oat Bar Zaitun &amp; Ara Organik</string>
+    <string name="demo_sample_clean_bar_subtitle">Alternatif bersih untuk perbandingan Rak A/B (pemicu minimal)</string>
+    <string name="demo_sample_inci_title">Krim Pelindung Botani INCI</string>
+    <string name="demo_sample_inci_subtitle">Menguji INCI Kosmetik: niacinamide, squalane, parfum, phenoxyethanol, lanolin</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">Bulanan</string>
+    <string name="plan_cadence_monthly">per bulan</string>
+    <string name="plan_monthly_summary">Akses bulanan fleksibel ke semua alat label Pro.</string>
+    <string name="plan_yearly_title">Tahunan</string>
+    <string name="plan_cadence_yearly">per tahun</string>
+    <string name="plan_yearly_badge" formatted="false">HEMAT 50%</string>
+    <string name="plan_yearly_summary">Nilai terbaik sepanjang tahun untuk pemeriksaan belanja &amp; perawatan kulit.</string>
+    <string name="plan_lifetime_title">Seumur Hidup</string>
+    <string name="plan_cadence_lifetime">sekali bayar</string>
+    <string name="plan_lifetime_badge">NILAI TERBAIK</string>
+    <string name="plan_lifetime_summary">Buka semua fitur Pro secara permanen dengan satu kali pembelian.</string>
+
+    <string name="auth_provider_none">Offline</string>
+    <string name="auth_provider_local_vault">Brankas di Perangkat</string>
+    <string name="auth_provider_local_preview">Pratinjau Offline</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Email &amp; Kata Sandi</string>
+
+    <string name="auth_mode_foss_local_only">Brankas di Perangkat</string>
+    <string name="auth_mode_play_cloud_sync">Sinkronisasi Cloud</string>
+    <string name="auth_mode_play_local_preview">Pratinjau Offline</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s, status %2$s. Ketuk dua kali untuk memeriksa.</string>
+    <string name="ar_status_avoid">Hindari</string>
+    <string name="ar_status_may_contain">Mungkin mengandung</string>
+    <string name="ar_status_check">Periksa</string>
+    <string name="ar_status_safe">Aman</string>
+    <string name="badge_avoid">▲ HINDARI</string>
+    <string name="badge_avoid_cd">Status Hindari</string>
+    <string name="badge_may_contain">⚠ MUNGKIN MENGANDUNG</string>
+    <string name="badge_may_contain_cd">Peringatan Mungkin Mengandung</string>
+    <string name="badge_check">◆ PERIKSA</string>
+    <string name="badge_check_cd">Status Periksa</string>
+    <string name="badge_safe">● AMAN</string>
+    <string name="badge_safe_cd">Status Aman</string>
+    <string name="verdict_banner_cd">%1$s: %2$d hindari, %3$d periksa, %4$d aman</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">Penjelasan Kimia &amp; Kode E Bahasa Sederhana</string>
+    <string name="inspector_pro_explainer_desc">Buka rincian asal sumber (Hewan vs Tumbuhan vs Fermentasi), panduan ambiguitas diet, dan daftar lengkap nama lain tersembunyi.</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">Pemicu Profil &amp; Keluarga</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">Penjelasan Kimia &amp; Asal Usul Sederhana</string>
+    <string name="origin_label_format">Asal: %1$s</string>
+    <string name="inspector_ambiguity_title">Catatan Ambiguitas &amp; Verifikasi</string>
+    <string name="inspector_synonyms_title">Alias / Sinonim Diketahui</string>
+    <string name="inspector_label_breakdown_title">Rincian Label</string>
+    <string name="inspector_structured_pro_title">Pengurai Label Terstruktur Multi-Bidang</string>
+    <string name="inspector_structured_pro_desc">Memisahkan Komposisi, peringatan kontak silang \"Mungkin Mengandung\", Takaran Saji, dan Makro Gizi secara otomatis menjadi kartu offline yang rapi.</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ Peringatan Kontak Silang / Mungkin Mengandung</string>
+    <string name="parsed_ingredients_count">Komposisi Terurai (%1$d)</string>
+    <string name="parsed_ingredients_truncated">Menampilkan 80 pertama dari %1$d komposisi terurai.</string>
+    <string name="structured_serving_macros_title">Takaran Saji &amp; Makro Terstruktur (%1$s)</string>
+    <string name="serving_size_format">Takaran Saji: %1$s</string>
+    <string name="servings_per_container_format">Sajian per Kemasan: %1$s</string>
+    <string name="matched_ingredients_count">Komposisi &amp; Pemicu yang Cocok (%1$d)</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">Teks Dibagikan</string>
+    <string name="scan_mode_food">Makanan</string>
+    <string name="scan_mode_cosmetic">INCI Kosmetik</string>
+    <string name="scan_cd_torch_off">Matikan lampu kilat</string>
+    <string name="scan_cd_torch_on">Nyalakan lampu kilat</string>
+    <string name="scan_cd_resume_live">Lanjutkan pindai langsung</string>
+    <string name="scan_cd_freeze_frame">Bekukan bingkai</string>
+    <string name="scan_cd_switch_camera">Beralih ke kamera langsung</string>
+    <string name="scan_cd_open_bench">Buka bangku demo dan foto</string>
+    <string name="scan_family_sweep_members">Pindai Keluarga (%1$d anggota)</string>
+    <string name="scan_no_presets">Tanpa preset</string>
+    <string name="scan_my_profile">Profil Saya</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">Label Sampel Instan (100% Offline)</string>
+    <string name="scan_btn_enable_camera">Aktifkan Kamera Langsung</string>
+    <string name="scan_btn_scan_photo">Pindai Foto</string>
+    <string name="scan_btn_paste_label">Tempel Label</string>
+    <string name="scan_cd_photo_preview">Pratinjau foto label komposisi yang dipindai</string>
+    <string name="scan_cd_frozen_frame">Bingkai label kamera yang dibekukan</string>
+    <string name="scan_bench_default_title">Bangku Label Interaktif</string>
+    <string name="scan_bench_empty_hint">Ketuk produk sampel mana saja di bawah ini untuk menguji kotak AR langsung.</string>
+    <string name="scan_bench_tap_hint">Ketuk lencana AR berwarna atau chip di bawah untuk memeriksa</string>
+    <string name="scan_tray_empty_prompt">Arahkan kamera ke daftar komposisi atau pilih label sampel.</string>
+    <string name="scan_chip_status_may_contain">mungkin mengandung</string>
+    <string name="scan_chip_status_avoid">hindari</string>
+    <string name="scan_chip_status_ambiguous">ambigu</string>
+    <string name="scan_chip_status_safe">aman</string>
+    <string name="scan_chip_inspect_cd">Periksa %1$s, status %2$s</string>
+    <string name="scan_barcode_format">Kode Batang: %1$s</string>
+    <string name="scan_btn_save_barcode">Simpan Kode Batang</string>
+    <string name="scan_btn_inspect_card">Kartu Detail</string>
+    <string name="scan_btn_pin_a">Sematkan A</string>
+    <string name="scan_btn_pin_b">Sematkan B</string>
+    <string name="scan_paste_default_sample">Komposisi: Tepung terigu diperkaya, gula, minyak sawit, bubuk whey, lesitin kedelai, E471, E120.\nMungkin mengandung: kacang tanah.</string>
+    <string name="scan_paste_dialog_title">Tempel atau Ketik Teks Label</string>
+    <string name="scan_paste_field_label">Paragraf komposisi &amp; informasi nilai gizi</string>
+    <string name="scan_paste_btn_analyze">Analisis Offline</string>
+    <string name="scan_save_dialog_title">Simpan Label &amp; Memori Kode Batang</string>
+    <string name="scan_field_product_name">Nama Produk</string>
+    <string name="scan_save_include_audit">Sertakan dalam Audit Dapur Massal</string>
+    <string name="scan_barcode_dialog_title">Ingat Kode Batang Lokal</string>
+    <string name="scan_field_barcode_code">Kode Batang (EAN / UPC)</string>
+    <string name="scan_field_brand_optional">Merek (Opsional)</string>
+    <string name="scan_btn_save_offline">Simpan Offline</string>
+    <string name="scan_default_grocery_label">Label Belanjaan</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">Rak A/B</string>
+    <string name="compare_tab_history">Riwayat</string>
+    <string name="compare_tab_barcodes">Kode Batang</string>
+    <string name="compare_title">Bandingkan &amp; Lab Dapur</string>
+    <string name="compare_empty_history_title">Belum Ada Pindaian Tersimpan</string>
+    <string name="compare_empty_history_subtitle">Simpan produk apa pun dari layar Pindai untuk membangun audit dapur offline Anda.</string>
+    <string name="compare_empty_barcodes_title">Memori Kode Batang Lokal Kosong</string>
+    <string name="compare_empty_barcodes_subtitle">Simpan kode batang secara offline untuk mengenali produk merek toko pada belanja berikutnya.</string>
+    <string name="compare_delete_scan_title">Hapus Pindaian Tersimpan?</string>
+    <string name="compare_delete_scan_body">Hapus \"%1$s\" dari riwayat pindaian offline Anda?</string>
+    <string name="compare_delete_barcode_title">Hapus Kode Batang Tersimpan?</string>
+    <string name="compare_delete_barcode_body">Lupakan kode batang lokal %1$s (%2$s)?</string>
+    <string name="compare_pro_shelf_title">Perbandingan Rak A/B Berdampingan</string>
+    <string name="compare_pro_shelf_desc">Sematkan dua produk di lorong supermarket untuk membandingkan alergen tersembunyi, catatan Mungkin Mengandung, dan selisih makro gizi secara berdampingan.</string>
+    <string name="compare_btn_load_demo_pair">Muat Pasangan Sampel A/B</string>
+    <string name="compare_btn_swap">Tukar</string>
+    <string name="compare_empty_shelf_title">Sematkan Dua Produk untuk Dibandingkan</string>
+    <string name="compare_empty_shelf_subtitle">Gunakan \"Sematkan A\" dan \"Sematkan B\" dari layar Pindai, atau ketuk Muat Pasangan Sampel A/B di atas.</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">Pemicu yang Sama</string>
+    <string name="compare_only_in_format">Hanya di %1$s</string>
+    <string name="compare_macro_deltas_title">Selisih Makro Gizi</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">Slot %1$s, %2$s: %3$d hindari, %4$d periksa</string>
+    <string name="compare_slot_label">Slot %1$s</string>
+    <string name="compare_none">Tidak ada</string>
+    <string name="compare_pro_audit_title">Ekspor Audit Dapur Massal</string>
+    <string name="compare_pro_audit_desc">Ekspor item dapur terpilih secara offline ke Markdown, lembar sebar CSV, atau laporan PDF siap cetak.</string>
+    <string name="compare_audit_summary_format">Audit Dapur Massal (%1$d ditandai / %2$d total)</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">PDF Siap Cetak</string>
+    <string name="compare_scan_verdict_cd">%1$s: %2$d hindari, %3$d periksa</string>
+    <string name="compare_btn_load_a">Muat A</string>
+    <string name="compare_btn_load_b">Muat B</string>
+    <string name="compare_chip_audit">Audit</string>
+    <string name="compare_chip_audit_cd">Sertakan %1$s dalam Audit Dapur</string>
+    <string name="compare_cd_delete_scan">Hapus pindaian tersimpan: %1$s</string>
+    <string name="compare_cd_delete_barcode">Hapus kode batang tersimpan: %1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">Profil Diet</string>
+    <string name="profiles_tab_glossary">Kode E &amp; INCI</string>
+    <string name="glossary_filter_all">Semua</string>
+    <string name="glossary_filter_e_numbers">Kode E</string>
+    <string name="glossary_filter_allergens">Alergen</string>
+    <string name="glossary_filter_cosmetic">INCI Kosmetik</string>
+    <string name="glossary_filter_ambiguous">Ambigu</string>
+    <string name="profiles_title">Profil &amp; Glosarium Aditif</string>
+    <string name="profiles_remove_dialog_title">Hapus Profil Keluarga?</string>
+    <string name="profiles_remove_dialog_body">Hapus \"%1$s\" beserta preset dietnya dari perangkat ini?</string>
+    <string name="profiles_pro_family_title">Profil Keluarga &amp; INCI Multi-Anggota Tanpa Batas</string>
+    <string name="profiles_pro_family_desc">Tambahkan profil terpisah (misalnya Kacang/Susu Anak + Halal Orang Tua + INCI Kulit Sensitif) dan sorot pemicu tiap anggota keluarga dalam sekali pindai kamera.</string>
+    <string name="profiles_family_sweep_title">Pindai Keluarga Multi-Anggota</string>
+    <string name="profiles_family_sweep_subtitle">Tandai pemicu untuk semua profil keluarga yang aktif dalam satu kali pindai.</string>
+    <string name="profiles_btn_add_member">Tambah Anggota Keluarga</string>
+    <string name="profiles_toggle_on">AKTIF</string>
+    <string name="profiles_toggle_off">MATI</string>
+    <string name="profiles_sweep_state_on">aktif</string>
+    <string name="profiles_sweep_state_off">mati</string>
+    <string name="profiles_sweep_chip_cd">%1$s disertakan dalam Pindai Keluarga: %2$s</string>
+    <string name="profiles_cd_delete_member">Hapus %1$s</string>
+    <string name="profiles_editing_format">Mengedit: %1$s</string>
+    <string name="profiles_editing_hint">Ketuk preset diet atau INCI kosmetik mana saja untuk mengaktifkan sorotan AR instan.</string>
+    <string name="profiles_watchwords_title">Kata Pantangan Pribadi</string>
+    <string name="profiles_watchwords_hint">mis. stevia, annatto, niacinamide</string>
+    <string name="profiles_cd_add_watchword">Tambah kata pantangan</string>
+    <string name="profiles_cd_remove_watchword">Hapus kata pantangan %1$s</string>
+    <string name="glossary_indexed_count_format">%1$d kode E, alergen &amp; sinonim INCI tersedia offline</string>
+    <string name="glossary_search_placeholder">Cari E471, kasein, karmin, parfum, lanolin...</string>
+    <string name="glossary_empty_title">Tidak Ada Kode E atau Istilah INCI yang Cocok</string>
+    <string name="glossary_empty_query_format">Tidak ada entri katalog yang cocok dengan \"%1$s\". Periksa ejaan atau atur ulang filter.</string>
+    <string name="glossary_empty_filter">Tidak ada entri katalog yang cocok dengan filter kategori aktif.</string>
+    <string name="glossary_btn_clear_search">Hapus pencarian</string>
+    <string name="profiles_new_member_title">Profil Anggota Keluarga Baru</string>
+    <string name="profiles_new_member_name_label">Nama Anggota (mis. Maya)</string>
+    <string name="profiles_new_member_extras_label">Kata kunci hindari tambahan (pisahkan dengan koma)</string>
+    <string name="glossary_ambiguity_notes_format">Catatan Ambiguitas: %1$s</string>
+    <string name="glossary_synonyms_format">Sinonim: %1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">Lanjutkan Tanpa Akun (Mode Offline)</string>
+    <string name="auth_cd_back">Kembali ke LabelRay</string>
+    <string name="auth_top_title">Akun &amp; Sinkronisasi Profil</string>
+    <string name="auth_hero_cloud_title">Cadangkan Profil Keluarga</string>
+    <string name="auth_hero_vault_title">Profil Brankas di Perangkat</string>
+    <string name="auth_hero_cloud_desc">Sinkronisasi cloud opsional menjaga daftar alergi diet &amp; preset INCI tetap aman saat berganti ponsel. Pemindaian kamera langsung selalu bekerja offline.</string>
+    <string name="auth_hero_vault_desc" formatted="false">Versi sumber terbuka ini berjalan 100% offline tanpa pelacak atau koneksi cloud.</string>
+    <string name="auth_signing_in">Sedang Masuk...</string>
+    <string name="auth_continue_google">Lanjutkan dengan Google</string>
+    <string name="auth_create_account">Buat Akun</string>
+    <string name="auth_sign_in_email">Masuk dengan Email</string>
+    <string name="auth_forgot_password">Lupa Kata Sandi?</string>
+    <string name="auth_or_with_email">atau dengan email</string>
+    <string name="auth_sign_in">Masuk</string>
+    <string name="auth_label_display_name">Nama Tampilan</string>
+    <string name="auth_label_email">Alamat Email</string>
+    <string name="auth_label_password">Kata Sandi</string>
+    <string name="auth_cd_hide_password">Sembunyikan kata sandi</string>
+    <string name="auth_cd_show_password">Tampilkan kata sandi</string>
+    <string name="auth_reset_dialog_title">Atur Ulang Kata Sandi</string>
+    <string name="auth_reset_dialog_desc">Masukkan alamat email akun LabelRay Anda untuk menerima tautan pengaturan ulang kata sandi.</string>
+    <string name="auth_btn_send_reset">Kirim Tautan Reset</string>
+    <string name="auth_default_vault_name">Brankas Rumah Tangga</string>
+    <string name="auth_vault_card_title" formatted="false">Brankas Lokal 100% Offline</string>
+    <string name="auth_vault_card_desc">Tidak ada email atau akun cloud yang digunakan dalam versi ini. Anda dapat menyesuaikan label profil lokal secara opsional untuk Audit Dapur PDF dan Markdown.</string>
+    <string name="auth_label_local_profile_name">Nama Profil Lokal</string>
+    <string name="auth_label_household_note">Catatan Rumah Tangga (Opsional)</string>
+    <string name="auth_btn_save_local_vault">Simpan Profil Brankas Lokal</string>
+    <string name="auth_error_display_name_short">Masukkan nama tampilan Anda (minimal 2 karakter).</string>
+    <string name="auth_error_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="auth_error_empty_password">Masukkan kata sandi Anda.</string>
+    <string name="auth_error_password_short">Kata sandi harus terdiri dari minimal 6 karakter.</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">Tidak ada peramban atau aplikasi Play Store yang tersedia untuk mengelola langganan.</string>
+    <string name="plans_choose_title">Pilih Paket Pro Anda</string>
+    <string name="plans_switch_active_preview">Ganti Pratinjau Aktif (%1$s)</string>
+    <string name="plans_upgrade_with_plan">Tingkatkan ke %1$s (%2$s)</string>
+    <string name="plans_top_title">Langganan &amp; Paket</string>
+    <string name="plans_status_pro_title">LabelRay Pro Aktif</string>
+    <string name="plans_status_free_title">Paket Gratis LabelRay</string>
+    <string name="plans_status_pro_desc">Semua profil pindai keluarga, perbandingan Rak A/B, pengurai terstruktur, dan ekspor audit dapur telah terbuka.</string>
+    <string name="plans_status_free_desc">Pemindaian AR langsung tanpa batas dan 4.550+ istilah glosarium offline selalu gratis. Tingkatkan kapan saja untuk alat keluarga.</string>
+    <string name="plans_free_forever_heading">Gratis Selamanya</string>
+    <string name="plans_pro_heading">Termasuk dalam LabelRay Pro</string>
+    <string name="plans_free_feature_1">Sorotan AR kamera langsung (▲ HINDARI, ◆ PERIKSA, ● AMAN)</string>
+    <string name="plans_free_feature_2">4.550+ glosarium offline E100–E1521, alergen &amp; INCI</string>
+    <string name="plans_free_feature_3">Semua 9 preset diet &amp; kosmetik + kata pantangan kustom</string>
+    <string name="plans_free_feature_4">Memori kode batang lokal, Ubin Pengaturan Cepat &amp; Target Berbagi</string>
+    <string name="plans_pro_feature_1">Pengurai Label Terstruktur multi-bidang &amp; peringatan Mungkin Mengandung</string>
+    <string name="plans_pro_feature_2">Profil Pindai Keluarga Multi-Anggota tanpa batas dalam satu pindaian</string>
+    <string name="plans_pro_feature_3">Penjelasan asal kode E &amp; sinonim dalam bahasa sederhana</string>
+    <string name="plans_pro_feature_4">Perbandingan Rak A/B berdampingan + selisih makro</string>
+    <string name="plans_pro_feature_5">Ekspor Audit Dapur Massal (Markdown, CSV &amp; PDF Siap Cetak)</string>
+    <string name="plans_btn_restore">Pulihkan Pembelian</string>
+    <string name="plans_btn_manage">Kelola Langganan</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_error_no_doc_saver">Tidak ada penyimpan dokumen yang tersedia di perangkat ini.</string>
+    <string name="settings_error_no_file_picker">Tidak ada pemilih file yang tersedia di perangkat ini.</string>
+    <string name="settings_error_no_store_browser">Tidak ada toko aplikasi atau peramban yang tersedia untuk membuka halaman penilaian.</string>
+    <string name="settings_error_no_share_handler">Tidak ada penangan lembar berbagi yang tersedia di perangkat ini.</string>
+    <string name="settings_error_no_email_app">Tidak ada aplikasi email yang dikonfigurasi. Hubungi kami di support@appfactory.io.</string>
+    <string name="settings_dev_title">Pengembang / Pratinjau</string>
+    <string name="settings_dev_cd_collapse">Ciutkan opsi pengembang</string>
+    <string name="settings_dev_cd_expand">Luaskan opsi pengembang</string>
+    <string name="settings_dev_preview_title">Mode Pratinjau (Free ↔ Pro)</string>
+    <string name="settings_dev_preview_subtitle">Uji kemampuan Free dan Pro secara lokal sebelum penagihan toko diaktifkan.</string>
+    <string name="settings_dev_channel_format">Saluran: %1$s • Penagihan Aktif: %2$s • Sumber: %3$s</string>
+    <string name="settings_clear_cache_title">Hapus Cache Pindaian Tersimpan?</string>
+    <string name="settings_clear_cache_body">Hapus semua %1$d entri pindaian tersimpan dari riwayat lokal? Profil diet dan memori kode batang Anda tetap utuh.</string>
+    <string name="settings_clear_cache_confirm">Hapus Pindaian</string>
+    <string name="settings_account_cloud_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="settings_account_cloud_desc">Masuk secara opsional dengan Google atau Email untuk mencadangkan profil diet keluarga. Pemindaian label langsung selalu bekerja offline.</string>
+    <string name="settings_account_foss_desc" formatted="false">Versi sumber terbuka 100% offline. Profil dan pindaian tetap tersimpan secara pribadi di penyimpanan perangkat.</string>
+    <string name="settings_btn_sign_in_create">Masuk / Buat Akun</string>
+    <string name="settings_btn_create_local_vault">Buat Profil Brankas Lokal</string>
+    <string name="settings_synced_profiles_format">%1$d profil tersinkron • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">Siap menyinkronkan %1$d profil</string>
+    <string name="settings_syncing">Menyinkronkan...</string>
+    <string name="settings_btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_btn_delete_account">Hapus Akun</string>
+    <string name="settings_sub_title">Langganan &amp; Paket</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">GRATIS</string>
+    <string name="settings_sub_pro_desc">LabelRay Pro aktif — Pengurai Terstruktur, Pindai Keluarga Multi-Anggota, Bandingkan Rak A/B, dan Ekspor Audit terbuka.</string>
+    <string name="settings_sub_free_desc">Pemindaian AR langsung tanpa batas selalu gratis. Bandingkan paket Pro untuk profil keluarga multi-anggota, perbandingan Rak A/B, dan ekspor PDF/CSV.</string>
+    <string name="settings_btn_manage_plan">Kelola Paket &amp; Tagihan</string>
+    <string name="settings_btn_compare_plans">Bandingkan Paket &amp; Tingkatkan</string>
+    <string name="settings_prefs_title">Preferensi Aplikasi</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_mode_label">Mode Pindai Default</string>
+    <string name="settings_mode_food_labels">Label Makanan</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Menggunakan warna wallpaper untuk tombol; kotak AR Merah/Kuning/Hijau tetap terkalibrasi.</string>
+    <string name="settings_haptics_title">Haptik Kunci Alergen</string>
+    <string name="settings_haptics_subtitle">Umpan balik getaran taktil saat pemindaian langsung mengunci pemicu Hindari.</string>
+    <string name="settings_autosave_title">Simpan Otomatis Riwayat</string>
+    <string name="settings_autosave_subtitle">Simpan catatan offline lokal saat memindai kode batang.</string>
+    <string name="settings_data_privacy_title">Data &amp; Privasi</string>
+    <string name="settings_btn_export_json">Ekspor JSON</string>
+    <string name="settings_btn_restore_json">Pulihkan JSON</string>
+    <string name="settings_btn_clear_scans_count">Hapus Pindaian (%1$d)</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">LabelRay berjalan 100% di perangkat tanpa iklan dan tanpa pelacak. Klasifikasi bahan hanya sebagai alat bantu informasi — selalu periksa kemasan fisik untuk alergi berat.</string>
+    <string name="settings_about_title">Tentang LabelRay</string>
+    <string name="settings_btn_rate_app">Beri Nilai Aplikasi</string>
+    <string name="settings_btn_send_feedback">Kirim Masukan</string>
+    <string name="settings_version_format">Versi %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">Kebijakan Privasi</string>
+    <string name="legal_privacy_p1" formatted="false">Pemindaian di Perangkat Pertama: OCR Kamera, dekode kode batang, pencocokan komposisi, dan katalog 4.550+ istilah berjalan 100% di perangkat Anda. Bingkai kamera tidak pernah meninggalkan ponsel Anda.</string>
+    <string name="legal_privacy_p2">Tanpa Iklan &amp; Tanpa Pelacak: LabelRay tidak mengandung SDK periklanan, analitik perilaku, maupun pustaka pelacakan pihak ketiga.</string>
+    <string name="legal_privacy_p3_foss">Mode Offline Sumber Terbuka: Build FOSS ini tidak mendeklarasikan izin internet sama sekali. Pindaian tersimpan, profil keluarga, dan cadangan JSON tetap berada secara eksklusif di penyimpanan perangkat lokal.</string>
+    <string name="legal_privacy_p3_play">Sinkronisasi Cloud Opsional (Build Play): Masuk akun sepenuhnya opsional. Jika Anda masuk dengan Google atau Email, hanya profil keluarga diet Anda yang disinkronkan ke ruang kerja cloud LabelRay Anda yang terisolasi (database: label-ray). Anda dapat keluar atau menghapus akun cloud dan data profil yang tersinkronisasi secara permanen kapan saja dari Pengaturan.</string>
+    <string name="legal_privacy_p4">Kontrol Penyimpanan Lokal: Anda dapat mengekspor profil lokal dan riwayat pindaian sebagai JSON, menghapus riwayat pindaian yang di-cache, atau menghapus akun Anda langsung dari Pengaturan.</string>
+    <string name="legal_terms_title">Ketentuan Layanan</string>
+    <string name="legal_terms_p1">Hanya Penggunaan Informasi: LabelRay menyediakan penyorotan komposisi, penjelasan kode E, dan pengaturan diet hanya sebagai alat bantu kenyamanan. Ini BUKAN perangkat medis, tes alergi klinis, atau layanan sertifikasi keagamaan.</string>
+    <string name="legal_terms_p2">Tanggung Jawab Verifikasi: Pengenalan OCR dapat dipengaruhi oleh pencahayaan, pantulan, kemasan melengkung, atau kualitas cetak, dan produsen dapat mengubah formulasi kapan saja. Selalu periksa label produk fisik sebelum membeli atau mengonsumsi.</string>
+    <string name="legal_terms_p3">Paket &amp; Lisensi: Pemindaian inti, pencarian glosarium, dan preset gratis digunakan tanpa masuk akun. Fitur Pro membuka alat bantu opsional. Kode sumber LabelRay dilisensikan di bawah Apache License 2.0.</string>
+    <string name="legal_licenses_title">Lisensi Sumber Terbuka</string>
+    <string name="legal_licenses_p1">LabelRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore &amp; Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Font Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android &amp; tessdata_fast (eng) &amp; ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization &amp; Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">Keluar dari Akun?</string>
+    <string name="settings_logout_body">Pindaian tersimpan, memori kode batang lokal, dan profil diet Anda tetap tersimpan aman di perangkat ini. Sinkronisasi profil cloud akan dijeda hingga Anda masuk kembali.</string>
+    <string name="settings_delete_account_title_step1">Hapus Akun?</string>
+    <string name="settings_delete_account_title_step2">Konfirmasi Penghapusan Permanen</string>
+    <string name="settings_delete_account_body_step1">Menghapus akun Anda akan menghapus login LabelRay dan semua profil keluarga cloud yang disinkronkan secara permanen. Pindaian lokal di perangkat tetap berada di ponsel Anda kecuali Anda menghapusnya.</string>
+    <string name="settings_delete_account_body_step2">Tindakan ini tidak dapat dibatalkan. Cadangan profil cloud dan kredensial autentikasi Anda akan dihapus secara permanen sekarang.</string>
+    <string name="settings_deleting">Menghapus...</string>
+    <string name="settings_delete_permanently">Hapus Permanen</string>
+    <string name="settings_reauth_title">Verifikasi Masuk Anda</string>
+    <string name="settings_reauth_account_format">Akun: %1$s</string>
+    <string name="settings_reauth_current_password">Kata Sandi Saat Ini</string>
+    <string name="settings_reauth_verifying">Memverifikasi...</string>
+    <string name="settings_reauth_verify_google">Verifikasi dengan Google</string>
+    <string name="settings_reauth_verify_delete">Verifikasi &amp; Hapus</string>
+    <string name="share_app_text">Periksa label komposisi makanan &amp; kosmetik secara offline dengan LabelRay: %1$s</string>
+    <string name="share_app_subject">Pemindai Komposisi LabelRay</string>
+    <string name="share_app_chooser">Bagikan LabelRay</string>
+    <string name="feedback_email_subject">Masukan LabelRay (v%1$s)</string>
+</resources>

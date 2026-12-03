@@ -1,5 +1,7 @@
 package io.appfactory.labelray.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.labelray.R
 import kotlinx.serialization.Serializable
 
 enum class ScanMode {
@@ -13,27 +15,33 @@ enum class IngredientSeverity {
     SAFE,
 }
 
-enum class IngredientOrigin(val displayLabel: String) {
-    PLANT("Plant-Derived"),
-    ANIMAL("Animal-Derived"),
-    MINERAL("Mineral / Inorganic"),
-    SYNTHETIC("Synthetic / Chemical"),
-    MICROBIAL_FERMENTATION("Microbial / Fermentation"),
-    MIXED_SOURCE("Mixed / Source-Dependent"),
-    UNKNOWN("Source Unspecified"),
+enum class IngredientOrigin(
+    val displayLabel: String,
+    @StringRes val labelRes: Int,
+) {
+    PLANT("Plant-Derived", R.string.origin_plant),
+    ANIMAL("Animal-Derived", R.string.origin_animal),
+    MINERAL("Mineral / Inorganic", R.string.origin_mineral),
+    SYNTHETIC("Synthetic / Chemical", R.string.origin_synthetic),
+    MICROBIAL_FERMENTATION("Microbial / Fermentation", R.string.origin_microbial_fermentation),
+    MIXED_SOURCE("Mixed / Source-Dependent", R.string.origin_mixed_source),
+    UNKNOWN("Source Unspecified", R.string.origin_unknown),
 }
 
-enum class IngredientCategory(val displayLabel: String) {
-    ADDITIVE("Food Additive"),
-    ALLERGEN("Allergen / Sensitivity"),
-    COSMETIC_INCI("Cosmetic INCI"),
-    OIL_FAT("Oil & Fat"),
-    SWEETENER("Sweetener"),
-    COLORANT("Colorant / Dye"),
-    PRESERVATIVE("Preservative"),
-    EMULSIFIER("Emulsifier / Stabilizer"),
-    FLAVOR_ENHANCER("Flavor & Seasoning"),
-    OTHER("General Ingredient"),
+enum class IngredientCategory(
+    val displayLabel: String,
+    @StringRes val labelRes: Int,
+) {
+    ADDITIVE("Food Additive", R.string.category_additive),
+    ALLERGEN("Allergen / Sensitivity", R.string.category_allergen),
+    COSMETIC_INCI("Cosmetic INCI", R.string.category_cosmetic_inci),
+    OIL_FAT("Oil & Fat", R.string.category_oil_fat),
+    SWEETENER("Sweetener", R.string.category_sweetener),
+    COLORANT("Colorant / Dye", R.string.category_colorant),
+    PRESERVATIVE("Preservative", R.string.category_preservative),
+    EMULSIFIER("Emulsifier / Stabilizer", R.string.category_emulsifier),
+    FLAVOR_ENHANCER("Flavor & Seasoning", R.string.category_flavor_enhancer),
+    OTHER("General Ingredient", R.string.category_other),
 }
 
 enum class DietaryPreset(
@@ -106,6 +114,52 @@ enum class DietaryPreset(
         scope = ScanMode.COSMETIC_INCI,
         description = "Flags parfum, fragrance allergens, SLS/SLES sulfates, parabens, and harsh PEGs.",
     ),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                VEGAN -> R.string.preset_vegan_name
+                HALAL_CHECK -> R.string.preset_halal_name
+                GLUTEN_FREE -> R.string.preset_gluten_name
+                NUT_ALLERGY -> R.string.preset_nut_name
+                DAIRY_FREE -> R.string.preset_dairy_name
+                SOY_FREE -> R.string.preset_soy_name
+                SESAME_FREE -> R.string.preset_sesame_name
+                SEED_OIL_FREE -> R.string.preset_seed_oil_name
+                FRAGRANCE_SULFATE_FREE -> R.string.preset_fragrance_sulfate_name
+            }
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() =
+            when (this) {
+                VEGAN -> R.string.preset_vegan_short
+                HALAL_CHECK -> R.string.preset_halal_short
+                GLUTEN_FREE -> R.string.preset_gluten_short
+                NUT_ALLERGY -> R.string.preset_nut_short
+                DAIRY_FREE -> R.string.preset_dairy_short
+                SOY_FREE -> R.string.preset_soy_short
+                SESAME_FREE -> R.string.preset_sesame_short
+                SEED_OIL_FREE -> R.string.preset_seed_oil_short
+                FRAGRANCE_SULFATE_FREE -> R.string.preset_fragrance_sulfate_short
+            }
+
+    @get:StringRes
+    val descriptionRes: Int
+        get() =
+            when (this) {
+                VEGAN -> R.string.preset_vegan_desc
+                HALAL_CHECK -> R.string.preset_halal_desc
+                GLUTEN_FREE -> R.string.preset_gluten_desc
+                NUT_ALLERGY -> R.string.preset_nut_desc
+                DAIRY_FREE -> R.string.preset_dairy_desc
+                SOY_FREE -> R.string.preset_soy_desc
+                SESAME_FREE -> R.string.preset_sesame_desc
+                SEED_OIL_FREE -> R.string.preset_seed_oil_desc
+                FRAGRANCE_SULFATE_FREE -> R.string.preset_fragrance_sulfate_desc
+            }
 }
 
 @Serializable
@@ -203,11 +257,15 @@ data class StructuredLabelFields(
     val parserEngineName: String = "On-Device Layout Parser",
 )
 
-enum class OverallVerdict(val label: String, val glyph: String) {
-    AVOID("AVOID — TRIGGER FOUND", "▲"),
-    CHECK("CHECK — AMBIGUOUS ITEMS", "◆"),
-    SAFE("SAFE FOR PROFILE", "●"),
-    NEUTRAL("SCAN A LABEL TO INSPECT", "○"),
+enum class OverallVerdict(
+    val label: String,
+    @StringRes val labelRes: Int,
+    val glyph: String,
+) {
+    AVOID("AVOID — TRIGGER FOUND", R.string.verdict_avoid, "▲"),
+    CHECK("CHECK — AMBIGUOUS ITEMS", R.string.verdict_check, "◆"),
+    SAFE("SAFE FOR PROFILE", R.string.verdict_safe, "●"),
+    NEUTRAL("SCAN A LABEL TO INSPECT", R.string.verdict_neutral, "○"),
 }
 
 data class LabelScanAnalysis(

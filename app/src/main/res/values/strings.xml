@@ -9,4 +9,443 @@
     <string name="shortcut_profile_short">Switch Profile</string>
     <string name="shortcut_profile_long">Switch Dietary or Family Profile</string>
     <string name="disclaimer_non_medical">Informational label aid only — not medical advice. Always verify physical packaging for severe allergies.</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Scan</string>
+    <string name="nav_compare">Compare</string>
+    <string name="nav_profiles">Profiles</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_done">Done</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_share">Share</string>
+    <string name="action_switch">Switch</string>
+    <string name="cta_explore_pro">Explore LabelRay Pro</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">Informational label aid only — not medical advice. Always verify physical packaging.</string>
+    <string name="disclaimer_tray">Informational aid only — not medical advice. Always verify physical packaging.</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Follow System</string>
+    <string name="theme_light">Warm Parchment (Light)</string>
+    <string name="theme_dark">Slate-Forest (Dark)</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">Plant-Derived</string>
+    <string name="origin_animal">Animal-Derived</string>
+    <string name="origin_mineral">Mineral / Inorganic</string>
+    <string name="origin_synthetic">Synthetic / Chemical</string>
+    <string name="origin_microbial_fermentation">Microbial / Fermentation</string>
+    <string name="origin_mixed_source">Mixed / Source-Dependent</string>
+    <string name="origin_unknown">Source Unspecified</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">Food Additive</string>
+    <string name="category_allergen">Allergen / Sensitivity</string>
+    <string name="category_cosmetic_inci">Cosmetic INCI</string>
+    <string name="category_oil_fat">Oil &amp; Fat</string>
+    <string name="category_sweetener">Sweetener</string>
+    <string name="category_colorant">Colorant / Dye</string>
+    <string name="category_preservative">Preservative</string>
+    <string name="category_emulsifier">Emulsifier / Stabilizer</string>
+    <string name="category_flavor_enhancer">Flavor &amp; Seasoning</string>
+    <string name="category_other">General Ingredient</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">Vegan</string>
+    <string name="preset_vegan_short">Vegan</string>
+    <string name="preset_vegan_desc">Flags animal-derived ingredients and ambiguous animal/plant additives.</string>
+    <string name="preset_halal_name">Halal-Check</string>
+    <string name="preset_halal_short">Halal</string>
+    <string name="preset_halal_desc">Flags pork/alcohol derivatives and ambiguous gelatin, enzymes, or E471/E472.</string>
+    <string name="preset_gluten_name">Gluten-Free</string>
+    <string name="preset_gluten_short">Gluten</string>
+    <string name="preset_gluten_desc">Flags wheat, barley, rye, triticale, malt, spelt, and hidden gluten binders.</string>
+    <string name="preset_nut_name">Peanut &amp; Tree Nut</string>
+    <string name="preset_nut_short">Nuts</string>
+    <string name="preset_nut_desc">Flags peanuts, tree nuts, nut oils, marzipan, and hidden nut derivatives.</string>
+    <string name="preset_dairy_name">Dairy-Free</string>
+    <string name="preset_dairy_short">Dairy</string>
+    <string name="preset_dairy_desc">Flags milk, casein, whey, lactose, butterfat, ghee, and sodium caseinate.</string>
+    <string name="preset_soy_name">Soy-Free</string>
+    <string name="preset_soy_short">Soy</string>
+    <string name="preset_soy_desc">Flags soy, edamame, tofu, tamari, hydrolyzed soy, and soy lecithin checks.</string>
+    <string name="preset_sesame_name">Sesame-Free</string>
+    <string name="preset_sesame_short">Sesame</string>
+    <string name="preset_sesame_desc">Flags sesame seed, tahini, gingelly, benne, and sesame oil.</string>
+    <string name="preset_seed_oil_name">Seed-Oil Free</string>
+    <string name="preset_seed_oil_short">Seed Oils</string>
+    <string name="preset_seed_oil_desc">Flags canola/rapeseed, soybean, corn, sunflower, safflower, and cottonseed oils.</string>
+    <string name="preset_fragrance_sulfate_name">Fragrance &amp; Sulfate-Free</string>
+    <string name="preset_fragrance_sulfate_short">INCI Gentle</string>
+    <string name="preset_fragrance_sulfate_desc">Flags parfum, fragrance allergens, SLS/SLES sulfates, parabens, and harsh PEGs.</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">AVOID — TRIGGER FOUND</string>
+    <string name="verdict_check">CHECK — AMBIGUOUS ITEMS</string>
+    <string name="verdict_safe">SAFE FOR PROFILE</string>
+    <string name="verdict_neutral">SCAN A LABEL TO INSPECT</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">Artisan Oat &amp; Choco Cookie</string>
+    <string name="demo_sample_cookie_subtitle">Tests E471, whey, soy lecithin, sunflower oil &amp; May Contain nuts</string>
+    <string name="demo_sample_broth_title">Savory Pantry Broth Cube</string>
+    <string name="demo_sample_broth_subtitle">Tests Halal/Vegan ambiguities: E621, E631, gelatin, maltodextrin, carmine</string>
+    <string name="demo_sample_clean_bar_title">Organic Olive &amp; Fig Oat Bar</string>
+    <string name="demo_sample_clean_bar_subtitle">Clean alternative for Shelf A/B comparison (minimal triggers)</string>
+    <string name="demo_sample_inci_title">Botanical Barrier Cream INCI</string>
+    <string name="demo_sample_inci_subtitle">Tests Cosmetic INCI: niacinamide, squalane, parfum, phenoxyethanol, lanolin</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">Monthly</string>
+    <string name="plan_cadence_monthly">per month</string>
+    <string name="plan_monthly_summary">Flexible month-to-month access to all Pro label tools.</string>
+    <string name="plan_yearly_title">Yearly</string>
+    <string name="plan_cadence_yearly">per year</string>
+    <string name="plan_yearly_badge" formatted="false">SAVE 50%</string>
+    <string name="plan_yearly_summary">Best ongoing value for year-round grocery &amp; skincare checks.</string>
+    <string name="plan_lifetime_title">Lifetime</string>
+    <string name="plan_cadence_lifetime">one-time</string>
+    <string name="plan_lifetime_badge">BEST VALUE</string>
+    <string name="plan_lifetime_summary">Unlock every Pro capability permanently with a single purchase.</string>
+
+    <string name="auth_provider_none">Offline</string>
+    <string name="auth_provider_local_vault">On-Device Vault</string>
+    <string name="auth_provider_local_preview">Offline Preview</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Email &amp; Password</string>
+
+    <string name="auth_mode_foss_local_only">On-Device Vault</string>
+    <string name="auth_mode_play_cloud_sync">Cloud Sync</string>
+    <string name="auth_mode_play_local_preview">Offline Preview</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s, status %2$s. Double tap to inspect.</string>
+    <string name="ar_status_avoid">Avoid</string>
+    <string name="ar_status_may_contain">May contain</string>
+    <string name="ar_status_check">Check</string>
+    <string name="ar_status_safe">Safe</string>
+    <string name="badge_avoid">▲ AVOID</string>
+    <string name="badge_avoid_cd">Status Avoid</string>
+    <string name="badge_may_contain">⚠ MAY CONTAIN</string>
+    <string name="badge_may_contain_cd">Warning May Contain</string>
+    <string name="badge_check">◆ CHECK</string>
+    <string name="badge_check_cd">Status Check</string>
+    <string name="badge_safe">● SAFE</string>
+    <string name="badge_safe_cd">Status Safe</string>
+    <string name="verdict_banner_cd">%1$s: %2$d avoid, %3$d check, %4$d safe</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">Plain-English Chemical &amp; E-Number Explainer</string>
+    <string name="inspector_pro_explainer_desc">Unlock source-origin breakdowns (Animal vs Plant vs Fermentation), dietary ambiguity guidance, and full hidden-synonym aliases.</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">Profile &amp; Family Triggers</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">Plain-English Chemical &amp; Origin Explainer</string>
+    <string name="origin_label_format">Origin: %1$s</string>
+    <string name="inspector_ambiguity_title">Ambiguity &amp; Verification Note</string>
+    <string name="inspector_synonyms_title">Known Aliases / Synonyms</string>
+    <string name="inspector_label_breakdown_title">Label Breakdown</string>
+    <string name="inspector_structured_pro_title">Multi-Field Structured Label Parser</string>
+    <string name="inspector_structured_pro_desc">Automatically separates Ingredients, \"May Contain\" cross-contact notices, Serving Size, and Nutrition Macros into a clean offline card.</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ Cross-Contact / May Contain Warnings</string>
+    <string name="parsed_ingredients_count">Parsed Ingredients (%1$d)</string>
+    <string name="parsed_ingredients_truncated">Showing first 80 of %1$d parsed ingredients.</string>
+    <string name="structured_serving_macros_title">Structured Serving &amp; Macros (%1$s)</string>
+    <string name="serving_size_format">Serving Size: %1$s</string>
+    <string name="servings_per_container_format">Servings Per Container: %1$s</string>
+    <string name="matched_ingredients_count">Matched Ingredients &amp; Triggers (%1$d)</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">Shared Text</string>
+    <string name="scan_mode_food">Food</string>
+    <string name="scan_mode_cosmetic">Cosmetic INCI</string>
+    <string name="scan_cd_torch_off">Turn off torch</string>
+    <string name="scan_cd_torch_on">Turn on torch</string>
+    <string name="scan_cd_resume_live">Resume live scan</string>
+    <string name="scan_cd_freeze_frame">Freeze frame</string>
+    <string name="scan_cd_switch_camera">Switch to live camera</string>
+    <string name="scan_cd_open_bench">Open demo and photo bench</string>
+    <string name="scan_family_sweep_members">Family Sweep (%1$d members)</string>
+    <string name="scan_no_presets">No presets</string>
+    <string name="scan_my_profile">My Profile</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">Instant Sample Labels (100% Offline)</string>
+    <string name="scan_btn_enable_camera">Enable Live Camera</string>
+    <string name="scan_btn_scan_photo">Scan Photo</string>
+    <string name="scan_btn_paste_label">Paste Label</string>
+    <string name="scan_cd_photo_preview">Scanned ingredient label photo preview</string>
+    <string name="scan_cd_frozen_frame">Frozen camera label frame</string>
+    <string name="scan_bench_default_title">Interactive Label Bench</string>
+    <string name="scan_bench_empty_hint">Tap any sample product below to test live AR boxes.</string>
+    <string name="scan_bench_tap_hint">Tap any colored AR badge or match chip below to inspect</string>
+    <string name="scan_tray_empty_prompt">Point camera at an ingredient list or pick a sample label.</string>
+    <string name="scan_chip_status_may_contain">may contain</string>
+    <string name="scan_chip_status_avoid">avoid</string>
+    <string name="scan_chip_status_ambiguous">ambiguous</string>
+    <string name="scan_chip_status_safe">safe</string>
+    <string name="scan_chip_inspect_cd">Inspect %1$s, status %2$s</string>
+    <string name="scan_barcode_format">Barcode: %1$s</string>
+    <string name="scan_btn_save_barcode">Save Barcode</string>
+    <string name="scan_btn_inspect_card">Inspect Card</string>
+    <string name="scan_btn_pin_a">Pin A</string>
+    <string name="scan_btn_pin_b">Pin B</string>
+    <string name="scan_paste_default_sample">Ingredients: Enriched wheat flour, sugar, palm oil, whey powder, soy lecithin, E471, E120.\nMay contain: peanuts.</string>
+    <string name="scan_paste_dialog_title">Paste or Type Label Text</string>
+    <string name="scan_paste_field_label">Ingredient paragraph &amp; macros</string>
+    <string name="scan_paste_btn_analyze">Analyze Offline</string>
+    <string name="scan_save_dialog_title">Save Label &amp; Barcode Memory</string>
+    <string name="scan_field_product_name">Product Name</string>
+    <string name="scan_save_include_audit">Include in Batch Pantry Audit</string>
+    <string name="scan_barcode_dialog_title">Remember Local Barcode</string>
+    <string name="scan_field_barcode_code">Barcode (EAN / UPC)</string>
+    <string name="scan_field_brand_optional">Brand (Optional)</string>
+    <string name="scan_btn_save_offline">Save Offline</string>
+    <string name="scan_default_grocery_label">Grocery Label</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">Shelf A/B</string>
+    <string name="compare_tab_history">History</string>
+    <string name="compare_tab_barcodes">Barcodes</string>
+    <string name="compare_title">Compare &amp; Pantry Lab</string>
+    <string name="compare_empty_history_title">No Saved Scans Yet</string>
+    <string name="compare_empty_history_subtitle">Save any scanned product from Scan to build your offline pantry audit.</string>
+    <string name="compare_empty_barcodes_title">Local Barcode Memory Empty</string>
+    <string name="compare_empty_barcodes_subtitle">Save barcodes offline to recognize store-brand items next trip.</string>
+    <string name="compare_delete_scan_title">Delete Saved Scan?</string>
+    <string name="compare_delete_scan_body">Remove \"%1$s\" from your offline scan history?</string>
+    <string name="compare_delete_barcode_title">Remove Saved Barcode?</string>
+    <string name="compare_delete_barcode_body">Forget local barcode %1$s (%2$s)?</string>
+    <string name="compare_pro_shelf_title">Side-by-Side Shelf A/B Comparison</string>
+    <string name="compare_pro_shelf_desc">Pin two products in the grocery aisle to diff hidden allergens, May Contain notices, and nutrition macro deltas side by side.</string>
+    <string name="compare_btn_load_demo_pair">Load Sample A/B Pair</string>
+    <string name="compare_btn_swap">Swap</string>
+    <string name="compare_empty_shelf_title">Pin Two Products to Compare</string>
+    <string name="compare_empty_shelf_subtitle">Use \"Pin A\" and \"Pin B\" from the Scan screen, or tap Load Sample A/B Pair above.</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">Shared Triggers</string>
+    <string name="compare_only_in_format">Only in %1$s</string>
+    <string name="compare_macro_deltas_title">Nutrition Macro Deltas</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">Slot %1$s, %2$s: %3$d avoid, %4$d check</string>
+    <string name="compare_slot_label">Slot %1$s</string>
+    <string name="compare_none">None</string>
+    <string name="compare_pro_audit_title">Batch Pantry Audit Export</string>
+    <string name="compare_pro_audit_desc">Export selected pantry items offline to Markdown, CSV spreadsheets, or printable PDF reports.</string>
+    <string name="compare_audit_summary_format">Batch Pantry Audit (%1$d marked / %2$d total)</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">Printable PDF</string>
+    <string name="compare_scan_verdict_cd">%1$s: %2$d avoid, %3$d check</string>
+    <string name="compare_btn_load_a">Load A</string>
+    <string name="compare_btn_load_b">Load B</string>
+    <string name="compare_chip_audit">Audit</string>
+    <string name="compare_chip_audit_cd">Include %1$s in Pantry Audit</string>
+    <string name="compare_cd_delete_scan">Delete saved scan: %1$s</string>
+    <string name="compare_cd_delete_barcode">Delete saved barcode: %1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">Dietary Profiles</string>
+    <string name="profiles_tab_glossary">E-Numbers &amp; INCI</string>
+    <string name="glossary_filter_all">All</string>
+    <string name="glossary_filter_e_numbers">E-Numbers</string>
+    <string name="glossary_filter_allergens">Allergens</string>
+    <string name="glossary_filter_cosmetic">Cosmetic INCI</string>
+    <string name="glossary_filter_ambiguous">Ambiguous</string>
+    <string name="profiles_title">Profiles &amp; Additive Glossary</string>
+    <string name="profiles_remove_dialog_title">Remove Family Profile?</string>
+    <string name="profiles_remove_dialog_body">Remove \"%1$s\" and its dietary presets from this device?</string>
+    <string name="profiles_pro_family_title">Unlimited Multi-Member Family &amp; INCI Profiles</string>
+    <string name="profiles_pro_family_desc">Add separate profiles (e.g., Kid Nut/Dairy + Parent Halal + Sensitive Skincare INCI) and highlight triggers per family member in one camera sweep.</string>
+    <string name="profiles_family_sweep_title">Multi-Member Family Sweep</string>
+    <string name="profiles_family_sweep_subtitle">Flag triggers for all active family profiles in one scan.</string>
+    <string name="profiles_btn_add_member">Add Family Member</string>
+    <string name="profiles_toggle_on">ON</string>
+    <string name="profiles_toggle_off">OFF</string>
+    <string name="profiles_sweep_state_on">on</string>
+    <string name="profiles_sweep_state_off">off</string>
+    <string name="profiles_sweep_chip_cd">%1$s included in Family Sweep: %2$s</string>
+    <string name="profiles_cd_delete_member">Delete %1$s</string>
+    <string name="profiles_editing_format">Editing: %1$s</string>
+    <string name="profiles_editing_hint">Tap any dietary or cosmetic INCI preset to enable instant AR highlights.</string>
+    <string name="profiles_watchwords_title">Personal Avoid Watchwords</string>
+    <string name="profiles_watchwords_hint">e.g. stevia, annatto, niacinamide</string>
+    <string name="profiles_cd_add_watchword">Add watchword</string>
+    <string name="profiles_cd_remove_watchword">Remove watchword %1$s</string>
+    <string name="glossary_indexed_count_format">%1$d searchable E-numbers, allergens &amp; INCI synonyms offline</string>
+    <string name="glossary_search_placeholder">Search E471, casein, carmine, parfum, lanolin...</string>
+    <string name="glossary_empty_title">No Matching E-Numbers or INCI Terms</string>
+    <string name="glossary_empty_query_format">No catalog entries matched \"%1$s\". Check spelling or reset filters.</string>
+    <string name="glossary_empty_filter">No catalog entries matched the active category filter.</string>
+    <string name="glossary_btn_clear_search">Clear search</string>
+    <string name="profiles_new_member_title">New Family Member Profile</string>
+    <string name="profiles_new_member_name_label">Member Name (e.g. Maya)</string>
+    <string name="profiles_new_member_extras_label">Extra avoid keywords (comma-separated)</string>
+    <string name="glossary_ambiguity_notes_format">Ambiguity Notes: %1$s</string>
+    <string name="glossary_synonyms_format">Synonyms: %1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">Continue Without Account (Offline Mode)</string>
+    <string name="auth_cd_back">Back to LabelRay</string>
+    <string name="auth_top_title">Account &amp; Profile Sync</string>
+    <string name="auth_hero_cloud_title">Back Up Family Profiles</string>
+    <string name="auth_hero_vault_title">On-Device Vault Profile</string>
+    <string name="auth_hero_cloud_desc">Optional cloud sync keeps dietary allergies &amp; INCI presets safe across phones. Live camera scanning always works offline.</string>
+    <string name="auth_hero_vault_desc" formatted="false">This open-source build runs 100% offline with zero trackers or cloud connections.</string>
+    <string name="auth_signing_in">Signing In...</string>
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="auth_create_account">Create Account</string>
+    <string name="auth_sign_in_email">Sign In with Email</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_or_with_email">or with email</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_label_display_name">Display Name</string>
+    <string name="auth_label_email">Email Address</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_cd_hide_password">Hide password</string>
+    <string name="auth_cd_show_password">Show password</string>
+    <string name="auth_reset_dialog_title">Reset Password</string>
+    <string name="auth_reset_dialog_desc">Enter the email address for your LabelRay account to receive a password reset link.</string>
+    <string name="auth_btn_send_reset">Send Reset Link</string>
+    <string name="auth_default_vault_name">Household Vault</string>
+    <string name="auth_vault_card_title" formatted="false">100% Offline Local Vault</string>
+    <string name="auth_vault_card_desc">No email or cloud account is used in this build. Optionally personalize your local profile label for PDF and Markdown Pantry Audits.</string>
+    <string name="auth_label_local_profile_name">Local Profile Name</string>
+    <string name="auth_label_household_note">Household Note (Optional)</string>
+    <string name="auth_btn_save_local_vault">Save Local Vault Profile</string>
+    <string name="auth_error_display_name_short">Please enter your display name (at least 2 characters).</string>
+    <string name="auth_error_invalid_email">Please enter a valid email address.</string>
+    <string name="auth_error_empty_password">Please enter your password.</string>
+    <string name="auth_error_password_short">Password must be at least 6 characters.</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">No browser or Play Store app available to manage subscriptions.</string>
+    <string name="plans_choose_title">Choose Your Pro Plan</string>
+    <string name="plans_switch_active_preview">Switch Active Preview (%1$s)</string>
+    <string name="plans_upgrade_with_plan">Upgrade with %1$s (%2$s)</string>
+    <string name="plans_top_title">Subscription &amp; Plans</string>
+    <string name="plans_status_pro_title">LabelRay Pro Active</string>
+    <string name="plans_status_free_title">LabelRay Free Plan</string>
+    <string name="plans_status_pro_desc">All family sweep profiles, Shelf A/B comparison, structured parser, and pantry audit exports are unlocked.</string>
+    <string name="plans_status_free_desc">Unlimited live AR scanning and 4,550+ offline glossary terms are always free. Upgrade anytime for family tools.</string>
+    <string name="plans_free_forever_heading">Free Forever</string>
+    <string name="plans_pro_heading">Included in LabelRay Pro</string>
+    <string name="plans_free_feature_1">Live camera AR highlighting (▲ AVOID, ◆ CHECK, ● SAFE)</string>
+    <string name="plans_free_feature_2">4,550+ offline E100–E1521, allergen &amp; INCI glossary</string>
+    <string name="plans_free_feature_3">All 9 dietary &amp; cosmetic presets + custom watchwords</string>
+    <string name="plans_free_feature_4">Local barcode memory, Quick Settings Tile &amp; Share Target</string>
+    <string name="plans_pro_feature_1">Multi-field Structured Label Parser &amp; May Contain alerts</string>
+    <string name="plans_pro_feature_2">Unlimited Multi-Member Family Sweep profiles in one scan</string>
+    <string name="plans_pro_feature_3">Plain-English E-number origin &amp; synonym explainer</string>
+    <string name="plans_pro_feature_4">Side-by-side Shelf A/B comparison + macro deltas</string>
+    <string name="plans_pro_feature_5">Batch Pantry Audit export (Markdown, CSV &amp; Printable PDF)</string>
+    <string name="plans_btn_restore">Restore Purchases</string>
+    <string name="plans_btn_manage">Manage Subscription</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_error_no_doc_saver">No document saver available on this device.</string>
+    <string name="settings_error_no_file_picker">No file picker available on this device.</string>
+    <string name="settings_error_no_store_browser">No app store or browser available to open rating page.</string>
+    <string name="settings_error_no_share_handler">No share sheet handler available on this device.</string>
+    <string name="settings_error_no_email_app">No email app configured. Reach us at support@appfactory.io.</string>
+    <string name="settings_dev_title">Developer / Preview</string>
+    <string name="settings_dev_cd_collapse">Collapse developer options</string>
+    <string name="settings_dev_cd_expand">Expand developer options</string>
+    <string name="settings_dev_preview_title">Preview Mode (Free ↔ Pro)</string>
+    <string name="settings_dev_preview_subtitle">Test Free and Pro capabilities locally before store billing is enabled.</string>
+    <string name="settings_dev_channel_format">Channel: %1$s • Billing Live: %2$s • Source: %3$s</string>
+    <string name="settings_clear_cache_title">Clear Saved Scan Cache?</string>
+    <string name="settings_clear_cache_body">Remove all %1$d saved scan entries from local history? Your dietary profiles and barcode memory stay intact.</string>
+    <string name="settings_clear_cache_confirm">Clear Scans</string>
+    <string name="settings_account_cloud_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_cloud_desc">Sign in optionally with Google or Email to back up family dietary profiles. Live label scanning always works offline.</string>
+    <string name="settings_account_foss_desc" formatted="false">100% offline open-source build. Profiles and scans stay privately in on-device storage.</string>
+    <string name="settings_btn_sign_in_create">Sign In / Create Account</string>
+    <string name="settings_btn_create_local_vault">Create Local Vault Profile</string>
+    <string name="settings_synced_profiles_format">Synced %1$d profile(s) • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">Ready to sync %1$d profile(s)</string>
+    <string name="settings_syncing">Syncing...</string>
+    <string name="settings_btn_sync_now">Sync Now</string>
+    <string name="settings_btn_log_out">Log Out</string>
+    <string name="settings_btn_delete_account">Delete Account</string>
+    <string name="settings_sub_title">Subscription &amp; Plan</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">FREE</string>
+    <string name="settings_sub_pro_desc">LabelRay Pro is active — Structured Parser, Multi-Member Family Sweep, Shelf A/B Compare, and Audit Exports are unlocked.</string>
+    <string name="settings_sub_free_desc">Unlimited live AR scanning is always free. Compare Pro plans for multi-member family profiles, Shelf A/B compare, and PDF/CSV exports.</string>
+    <string name="settings_btn_manage_plan">Manage Plan &amp; Billing</string>
+    <string name="settings_btn_compare_plans">Compare Plans &amp; Upgrade</string>
+    <string name="settings_prefs_title">App Preferences</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_default_mode_label">Default Scan Mode</string>
+    <string name="settings_mode_food_labels">Food Labels</string>
+    <string name="settings_dynamic_color_title">Material You Chrome</string>
+    <string name="settings_dynamic_color_subtitle">Uses wallpaper tint for buttons; Red/Amber/Emerald AR boxes stay calibrated.</string>
+    <string name="settings_haptics_title">Allergen Lock Haptics</string>
+    <string name="settings_haptics_subtitle">Tactile detent feedback when a live scan locks onto an Avoid trigger.</string>
+    <string name="settings_autosave_title">Auto-Save History</string>
+    <string name="settings_autosave_subtitle">Keep a local offline record when scanning barcodes.</string>
+    <string name="settings_data_privacy_title">Data &amp; Privacy</string>
+    <string name="settings_btn_export_json">Export JSON</string>
+    <string name="settings_btn_restore_json">Restore JSON</string>
+    <string name="settings_btn_clear_scans_count">Clear Scans (%1$d)</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">LabelRay runs 100% on-device with zero ads and zero trackers. Ingredient classifications are informational aids only — always verify physical packaging for severe allergies.</string>
+    <string name="settings_about_title">About LabelRay</string>
+    <string name="settings_btn_rate_app">Rate App</string>
+    <string name="settings_btn_send_feedback">Send Feedback</string>
+    <string name="settings_version_format">Version %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">Privacy Policy</string>
+    <string name="legal_privacy_p1" formatted="false">On-Device Scanning First: Camera OCR, barcode decoding, ingredient matching, and the 4,550+ term catalog run 100% on your device. Camera frames never leave your phone.</string>
+    <string name="legal_privacy_p2">Zero Ads &amp; Zero Trackers: LabelRay contains no advertising SDKs, no behavioral analytics, and no third-party tracking libraries.</string>
+    <string name="legal_privacy_p3_foss">Open-Source Offline Mode: This FOSS build declares zero internet permission. Saved scans, family profiles, and JSON backups stay exclusively in local device storage.</string>
+    <string name="legal_privacy_p3_play">Optional Cloud Sync (Play Build): Account sign-in is strictly optional. If you sign in with Google or Email, only your dietary family profiles are synced to your isolated LabelRay cloud workspace (database: label-ray). You can log out or permanently delete your cloud account and synced profile data anytime from Settings.</string>
+    <string name="legal_privacy_p4">Local Storage Control: You can export your local profiles and scan history as JSON, clear cached scan history, or delete your account directly from Settings.</string>
+    <string name="legal_terms_title">Terms of Service</string>
+    <string name="legal_terms_p1">Informational Use Only: LabelRay provides ingredient highlighting, E-number explanations, and dietary organization as convenience aids only. It is NOT a medical device, clinical allergy test, or religious certification service.</string>
+    <string name="legal_terms_p2">Verification Responsibility: OCR recognition can be affected by lighting, glare, curved packaging, or print quality, and manufacturers can change formulations at any time. Always inspect the physical product label before purchasing or consuming.</string>
+    <string name="legal_terms_p3">Plans &amp; Licensing: Core scanning, glossary search, and presets are free to use without sign-in. Pro features unlock optional convenience tools. LabelRay\'s source code is licensed under Apache License 2.0.</string>
+    <string name="legal_licenses_title">Open-Source Licenses</string>
+    <string name="legal_licenses_p1">LabelRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore &amp; Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Plus Jakarta Sans &amp; JetBrains Mono Fonts — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android &amp; tessdata_fast (eng) &amp; ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization &amp; Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">Log Out of Account?</string>
+    <string name="settings_logout_body">Your saved scans, local barcode memory, and dietary profiles stay safely on this device. Cloud profile sync will pause until you sign back in.</string>
+    <string name="settings_delete_account_title_step1">Delete Account?</string>
+    <string name="settings_delete_account_title_step2">Confirm Permanent Deletion</string>
+    <string name="settings_delete_account_body_step1">Deleting your account permanently removes your LabelRay login and all synced cloud family profiles. Local on-device scans remain on your phone unless you clear them.</string>
+    <string name="settings_delete_account_body_step2">This action cannot be undone. Your cloud profile backup and authentication credentials will be permanently erased right now.</string>
+    <string name="settings_deleting">Deleting...</string>
+    <string name="settings_delete_permanently">Delete Permanently</string>
+    <string name="settings_reauth_title">Verify Your Sign-In</string>
+    <string name="settings_reauth_account_format">Account: %1$s</string>
+    <string name="settings_reauth_current_password">Current Password</string>
+    <string name="settings_reauth_verifying">Verifying...</string>
+    <string name="settings_reauth_verify_google">Verify with Google</string>
+    <string name="settings_reauth_verify_delete">Verify &amp; Delete</string>
+    <string name="share_app_text">Check food &amp; cosmetic ingredient labels offline with LabelRay: %1$s</string>
+    <string name="share_app_subject">LabelRay Ingredient Scanner</string>
+    <string name="share_app_chooser">Share LabelRay</string>
+    <string name="feedback_email_subject">LabelRay Feedback (v%1$s)</string>
 </resources>

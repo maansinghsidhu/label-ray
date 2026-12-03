@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ليبل راي</string>
+    <string name="tile_quick_label_check">فحص سريع للملصق</string>
+    <string name="shortcut_food_short">مسح الغذاء</string>
+    <string name="shortcut_food_long">مسح ملصق مكونات الغذاء</string>
+    <string name="shortcut_cosmetic_short">مسح INCI</string>
+    <string name="shortcut_cosmetic_long">مسح ملصق مكونات التجميل INCI</string>
+    <string name="shortcut_profile_short">تبديل الملف</string>
+    <string name="shortcut_profile_long">تبديل الملف الغذائي أو العائلي</string>
+    <string name="disclaimer_non_medical">أداة مساعدة معلوماتية للملصقات فقط — وليست نصيحة طبية. تحقّق دائمًا من العبوة الفعلية في حالات الحساسية الشديدة.</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">مسح</string>
+    <string name="nav_compare">مقارنة</string>
+    <string name="nav_profiles">الملفات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">موافق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_done">تم</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_remove">إزالة</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_switch">تبديل</string>
+    <string name="cta_explore_pro">استكشف ليبل راي Pro</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">أداة مساعدة معلوماتية للملصقات فقط — وليست نصيحة طبية. تحقّق دائمًا من العبوة الفعلية.</string>
+    <string name="disclaimer_tray">أداة معلوماتية فقط — وليست نصيحة طبية. تحقّق دائمًا من العبوة الفعلية.</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">اتباع النظام</string>
+    <string name="theme_light">الرقّ الدافئ (فاتح)</string>
+    <string name="theme_dark">الغابة الداكنة (داكن)</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">لغة النظام الافتراضية</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">أصل نباتي</string>
+    <string name="origin_animal">أصل حيواني</string>
+    <string name="origin_mineral">معدني / غير عضوي</string>
+    <string name="origin_synthetic">صناعي / كيميائي</string>
+    <string name="origin_microbial_fermentation">ميكروبي / بالتخمير</string>
+    <string name="origin_mixed_source">مختلط / يعتمد على المصدر</string>
+    <string name="origin_unknown">مصدر غير محدد</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">مضاف غذائي</string>
+    <string name="category_allergen">مسبّب حساسية / تحسس</string>
+    <string name="category_cosmetic_inci">مكونات تجميل INCI</string>
+    <string name="category_oil_fat">زيوت ودهون</string>
+    <string name="category_sweetener">محلّي</string>
+    <string name="category_colorant">ملوّن / صبغة</string>
+    <string name="category_preservative">مادة حافظة</string>
+    <string name="category_emulsifier">مستحلب / مثبّت</string>
+    <string name="category_flavor_enhancer">منكّهات وتوابل</string>
+    <string name="category_other">مكوّن عام</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">نباتي صرف (فيغان)</string>
+    <string name="preset_vegan_short">نباتي صرف</string>
+    <string name="preset_vegan_desc">يرصد المكونات الحيوانية والمضافات ذات المصدر الحيواني أو النباتي الملتبس.</string>
+    <string name="preset_halal_name">فحص الحلال</string>
+    <string name="preset_halal_short">حلال</string>
+    <string name="preset_halal_desc">يرصد مشتقات الخنزير والكحول والجيلاتين والإنزيمات المشتبه بمصدرها أو E471/E472.</string>
+    <string name="preset_gluten_name">خالي من الغلوتين</string>
+    <string name="preset_gluten_short">الغلوتين</string>
+    <string name="preset_gluten_desc">يرصد القمح والشعير والشيلم والتريتيكال والمالت والحنطة والروابط الغلوتينية المخفية.</string>
+    <string name="preset_nut_name">الفول السوداني والمكسرات</string>
+    <string name="preset_nut_short">المكسرات</string>
+    <string name="preset_nut_desc">يرصد الفول السوداني والمكسرات الشجرية وزيوتها والمرصبان ومشتقات المكسرات المخفية.</string>
+    <string name="preset_dairy_name">خالي من الألبان</string>
+    <string name="preset_dairy_short">الألبان</string>
+    <string name="preset_dairy_desc">يرصد الحليب والكازين ومصل اللبن واللاكتوز ودهن الزبدة والسمن وكازينات الصوديوم.</string>
+    <string name="preset_soy_name">خالي من الصويا</string>
+    <string name="preset_soy_short">الصويا</string>
+    <string name="preset_soy_desc">يرصد الصويا والإدامامي والتوفو وصلصة التاماري وبروتين الصويا المتحلل وفحص ليسيثين الصويا.</string>
+    <string name="preset_sesame_name">خالي من السمسم</string>
+    <string name="preset_sesame_short">السمسم</string>
+    <string name="preset_sesame_desc">يرصد بذور السمسم والطحينة وزيت السمسم ومشتقاته.</string>
+    <string name="preset_seed_oil_name">خالي من زيوت البذور</string>
+    <string name="preset_seed_oil_short">زيوت البذور</string>
+    <string name="preset_seed_oil_desc">يرصد زيت الكانولا وبذور اللفت وفول الصويا والذرة وعباد الشمس والقرطم وبذرة القطن.</string>
+    <string name="preset_fragrance_sulfate_name">خالي من العطور والكبريتات</string>
+    <string name="preset_fragrance_sulfate_short">INCI لطيف</string>
+    <string name="preset_fragrance_sulfate_desc">يرصد العطور (parfum) ومسببات التحسس العطرية وكبريتات SLS/SLES والبارابين ومركبات PEG القاسية.</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">تجنّب — تم العثور على محفّز</string>
+    <string name="verdict_check">تحقّق — مكونات ملتبسة</string>
+    <string name="verdict_safe">آمن للملف</string>
+    <string name="verdict_neutral">امسح ملصقًا للفحص</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">بسكويت الشوفان والشوكولاتة الحرفي</string>
+    <string name="demo_sample_cookie_subtitle">يختبر E471 ومصل اللبن وليسيثين الصويا وزيت عباد الشمس وتنبيه «قد يحتوي على مكسرات»</string>
+    <string name="demo_sample_broth_title">مكعب مرق المطبخ اللذيذ</string>
+    <string name="demo_sample_broth_subtitle">يختبر التباسات الحلال والنباتي الصرف: E621 وE631 والجيلاتين والمالتوديكسترين والكارمين</string>
+    <string name="demo_sample_clean_bar_title">لوح الشوفان العضوي بالزيتون والتين</string>
+    <string name="demo_sample_clean_bar_subtitle">بديل نظيف لمقارنة الرف أ/ب (محفزات بالحد الأدنى)</string>
+    <string name="demo_sample_inci_title">كريم الحاجز النباتي INCI</string>
+    <string name="demo_sample_inci_subtitle">يختبر مكونات التجميل INCI: نياسيناميد، سكوالان، عطر، فينوكسي إيثانول، لانولين</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_cadence_monthly">شهريًا</string>
+    <string name="plan_monthly_summary">وصول شهري مرن إلى جميع أدوات Pro لفحص الملصقات.</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_cadence_yearly">سنويًا</string>
+    <string name="plan_yearly_badge" formatted="false">وفّر 50%</string>
+    <string name="plan_yearly_summary">أفضل قيمة مستمرة لفحص البقالة ومنتجات العناية طوال العام.</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_cadence_lifetime">دفعة واحدة</string>
+    <string name="plan_lifetime_badge">أفضل قيمة</string>
+    <string name="plan_lifetime_summary">افتح جميع قدرات Pro بشكل دائم عبر عملية شراء واحدة.</string>
+
+    <string name="auth_provider_none">دون اتصال</string>
+    <string name="auth_provider_local_vault">خزنة على الجهاز</string>
+    <string name="auth_provider_local_preview">معاينة دون اتصال</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">البريد الإلكتروني وكلمة المرور</string>
+
+    <string name="auth_mode_foss_local_only">خزنة على الجهاز</string>
+    <string name="auth_mode_play_cloud_sync">مزامنة سحابية</string>
+    <string name="auth_mode_play_local_preview">معاينة دون اتصال</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s، الحالة %2$s. انقر مرتين للفحص.</string>
+    <string name="ar_status_avoid">تجنّب</string>
+    <string name="ar_status_may_contain">قد يحتوي على</string>
+    <string name="ar_status_check">تحقّق</string>
+    <string name="ar_status_safe">آمن</string>
+    <string name="badge_avoid">▲ تجنّب</string>
+    <string name="badge_avoid_cd">الحالة: تجنّب</string>
+    <string name="badge_may_contain">⚠ قد يحتوي على</string>
+    <string name="badge_may_contain_cd">تحذير: قد يحتوي على</string>
+    <string name="badge_check">◆ تحقّق</string>
+    <string name="badge_check_cd">الحالة: تحقّق</string>
+    <string name="badge_safe">● آمن</string>
+    <string name="badge_safe_cd">الحالة: آمن</string>
+    <string name="verdict_banner_cd">%1$s: %2$d تجنّب، %3$d تحقّق، %4$d آمن</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">شرح المواد الكيميائية وأرقام E بلغة واضحة</string>
+    <string name="inspector_pro_explainer_desc">افتح تفاصيل المصدر (حيواني أم نباتي أم بالتخمير)، وإرشادات الالتباس الغذائي، وقائمة المرادفات المخفية الكاملة.</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">محفزات الملف والعائلة</string>
+    <string name="member_triggers_row_format">%1$s: %2$s</string>
+    <string name="inspector_origin_explainer_title">شرح المادة الكيميائية والمصدر بلغة واضحة</string>
+    <string name="origin_label_format">المصدر: %1$s</string>
+    <string name="inspector_ambiguity_title">ملاحظة الالتباس والتحقق</string>
+    <string name="inspector_synonyms_title">الأسماء البديلة / المرادفات المعروفة</string>
+    <string name="inspector_label_breakdown_title">تفصيل الملصق</string>
+    <string name="inspector_structured_pro_title">محلل الملصقات المهيكل متعدد الحقول</string>
+    <string name="inspector_structured_pro_desc">يفصل تلقائيًا المكونات، وتنبيهات التلامس التبادلي «قد يحتوي على»، وحجم الحصة، والقيم الغذائية الكبرى في بطاقة منظمة دون اتصال.</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ تحذيرات التلامس التبادلي / قد يحتوي على</string>
+    <string name="parsed_ingredients_count">المكونات المحللة (%1$d)</string>
+    <string name="parsed_ingredients_truncated">عرض أول 80 من أصل %1$d مكوّنًا محللاً.</string>
+    <string name="structured_serving_macros_title">الحصة والقيم الغذائية المهيكلة (%1$s)</string>
+    <string name="serving_size_format">حجم الحصة: %1$s</string>
+    <string name="servings_per_container_format">عدد الحصص بالعبوة: %1$s</string>
+    <string name="matched_ingredients_count">المكونات والمحفزات المطابقة (%1$d)</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">نص مشارَك</string>
+    <string name="scan_mode_food">غذاء</string>
+    <string name="scan_mode_cosmetic">تجميل INCI</string>
+    <string name="scan_cd_torch_off">إيقاف الفلاش</string>
+    <string name="scan_cd_torch_on">تشغيل الفلاش</string>
+    <string name="scan_cd_resume_live">استئناف المسح المباشر</string>
+    <string name="scan_cd_freeze_frame">تجميد الإطار</string>
+    <string name="scan_cd_switch_camera">التبديل إلى الكاميرا المباشرة</string>
+    <string name="scan_cd_open_bench">فتح منصة التجربة والصور</string>
+    <string name="scan_family_sweep_members">مسح العائلة (%1$d أفراد)</string>
+    <string name="scan_no_presets">بلا قوائم محددة</string>
+    <string name="scan_my_profile">ملفي الشخصي</string>
+    <string name="scan_profile_strip_format">%1$s: %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">ملصقات تجريبية فورية (دون اتصال 100%)</string>
+    <string name="scan_btn_enable_camera">تفعيل الكاميرا المباشرة</string>
+    <string name="scan_btn_scan_photo">مسح صورة</string>
+    <string name="scan_btn_paste_label">لصق ملصق</string>
+    <string name="scan_cd_photo_preview">معاينة صورة ملصق المكونات الممسوحة</string>
+    <string name="scan_cd_frozen_frame">إطار ملصق الكاميرا المجمّد</string>
+    <string name="scan_bench_default_title">منصة الملصقات التفاعلية</string>
+    <string name="scan_bench_empty_hint">انقر على أي منتج تجريبي أدناه لاختبار مربعات الواقع المعزز المباشرة.</string>
+    <string name="scan_bench_tap_hint">انقر على أي شارة واقع معزز ملوّنة أو شريحة أدناه للفحص</string>
+    <string name="scan_tray_empty_prompt">وجّه الكاميرا نحو قائمة المكونات أو اختر ملصقًا تجريبيًا.</string>
+    <string name="scan_chip_status_may_contain">قد يحتوي على</string>
+    <string name="scan_chip_status_avoid">تجنّب</string>
+    <string name="scan_chip_status_ambiguous">ملتبس</string>
+    <string name="scan_chip_status_safe">آمن</string>
+    <string name="scan_chip_inspect_cd">فحص %1$s، الحالة %2$s</string>
+    <string name="scan_barcode_format">الباركود: %1$s</string>
+    <string name="scan_btn_save_barcode">حفظ الباركود</string>
+    <string name="scan_btn_inspect_card">فحص البطاقة</string>
+    <string name="scan_btn_pin_a">تثبيت أ</string>
+    <string name="scan_btn_pin_b">تثبيت ب</string>
+    <string name="scan_paste_default_sample">المكونات: دقيق قمح مدعّم، سكر، زيت نخيل، مسحوق مصل اللبن، ليسيثين الصويا، E471، E120.\nقد يحتوي على: فول سوداني.</string>
+    <string name="scan_paste_dialog_title">لصق أو كتابة نص الملصق</string>
+    <string name="scan_paste_field_label">فقرة المكونات والقيم الغذائية</string>
+    <string name="scan_paste_btn_analyze">تحليل دون اتصال</string>
+    <string name="scan_save_dialog_title">حفظ الملصق وذاكرة الباركود</string>
+    <string name="scan_field_product_name">اسم المنتج</string>
+    <string name="scan_save_include_audit">تضمين في جرد المخزن الدفعي</string>
+    <string name="scan_barcode_dialog_title">حفظ الباركود محليًا</string>
+    <string name="scan_field_barcode_code">الباركود (EAN / UPC)</string>
+    <string name="scan_field_brand_optional">العلامة التجارية (اختياري)</string>
+    <string name="scan_btn_save_offline">حفظ دون اتصال</string>
+    <string name="scan_default_grocery_label">ملصق بقالة</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">الرف أ/ب</string>
+    <string name="compare_tab_history">السجل</string>
+    <string name="compare_tab_barcodes">الباركود</string>
+    <string name="compare_title">المقارنة ومختبر المخزن</string>
+    <string name="compare_empty_history_title">لا توجد عمليات مسح محفوظة بعد</string>
+    <string name="compare_empty_history_subtitle">احفظ أي منتج ممسوح من شاشة المسح لبناء جرد المخزن دون اتصال.</string>
+    <string name="compare_empty_barcodes_title">ذاكرة الباركود المحلية فارغة</string>
+    <string name="compare_empty_barcodes_subtitle">احفظ رموز الباركود دون اتصال للتعرّف على منتجات المتجر في زيارتك القادمة.</string>
+    <string name="compare_delete_scan_title">حذف المسح المحفوظ؟</string>
+    <string name="compare_delete_scan_body">هل تريد إزالة \"%1$s\" من سجل المسح دون اتصال؟</string>
+    <string name="compare_delete_barcode_title">إزالة الباركود المحفوظ؟</string>
+    <string name="compare_delete_barcode_body">هل تريد نسيان الباركود المحلي %1$s (%2$s)؟</string>
+    <string name="compare_pro_shelf_title">مقارنة الرف أ/ب جنبًا إلى جنب</string>
+    <string name="compare_pro_shelf_desc">ثبّت منتجين في ممر البقالة لمقارنة مسببات الحساسية المخفية وتنبيهات «قد يحتوي على» وفوارق القيم الغذائية جنبًا إلى جنب.</string>
+    <string name="compare_btn_load_demo_pair">تحميل زوج تجريبي أ/ب</string>
+    <string name="compare_btn_swap">تبديل</string>
+    <string name="compare_empty_shelf_title">ثبّت منتجين للمقارنة</string>
+    <string name="compare_empty_shelf_subtitle">استخدم «تثبيت أ» و«تثبيت ب» من شاشة المسح، أو انقر على «تحميل زوج تجريبي أ/ب» أعلاه.</string>
+    <string name="compare_slot_a">أ</string>
+    <string name="compare_slot_b">ب</string>
+    <string name="compare_shared_triggers">محفزات مشتركة</string>
+    <string name="compare_only_in_format">فقط في %1$s</string>
+    <string name="compare_macro_deltas_title">فوارق القيم الغذائية الكبرى</string>
+    <string name="compare_macro_delta_format">%1$s ← %2$s (%3$s)</string>
+    <string name="compare_slot_cd">الخانة %1$s، %2$s: %3$d تجنّب، %4$d تحقّق</string>
+    <string name="compare_slot_label">الخانة %1$s</string>
+    <string name="compare_none">لا شيء</string>
+    <string name="compare_pro_audit_title">تصدير جرد المخزن الدفعي</string>
+    <string name="compare_pro_audit_desc">صدّر عناصر المخزن المحددة دون اتصال إلى Markdown أو جداول CSV أو تقارير PDF قابلة للطباعة.</string>
+    <string name="compare_audit_summary_format">جرد المخزن الدفعي (%1$d محدّد / %2$d إجمالي)</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">PDF قابل للطباعة</string>
+    <string name="compare_scan_verdict_cd">%1$s: %2$d تجنّب، %3$d تحقّق</string>
+    <string name="compare_btn_load_a">تحميل أ</string>
+    <string name="compare_btn_load_b">تحميل ب</string>
+    <string name="compare_chip_audit">جرد</string>
+    <string name="compare_chip_audit_cd">تضمين %1$s في جرد المخزن</string>
+    <string name="compare_cd_delete_scan">حذف المسح المحفوظ: %1$s</string>
+    <string name="compare_cd_delete_barcode">حذف الباركود المحفوظ: %1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">الملفات الغذائية</string>
+    <string name="profiles_tab_glossary">أرقام E و INCI</string>
+    <string name="glossary_filter_all">الكل</string>
+    <string name="glossary_filter_e_numbers">أرقام E</string>
+    <string name="glossary_filter_allergens">مسببات الحساسية</string>
+    <string name="glossary_filter_cosmetic">تجميل INCI</string>
+    <string name="glossary_filter_ambiguous">ملتبس</string>
+    <string name="profiles_title">الملفات ومعجم المضافات</string>
+    <string name="profiles_remove_dialog_title">إزالة ملف العائلة؟</string>
+    <string name="profiles_remove_dialog_body">هل تريد إزالة \"%1$s\" وقوائمه الغذائية المحددة من هذا الجهاز؟</string>
+    <string name="profiles_pro_family_title">ملفات عائلة و INCI متعددة غير محدودة</string>
+    <string name="profiles_pro_family_desc">أضف ملفات مستقلة (مثل حساسية المكسرات/الألبان للطفل + حلال للوالدين + INCI للبشرة الحساسة) وميّز محفزات كل فرد في مسحة كاميرا واحدة.</string>
+    <string name="profiles_family_sweep_title">مسح العائلة متعدد الأفراد</string>
+    <string name="profiles_family_sweep_subtitle">رصد المحفزات لجميع ملفات العائلة النشطة في مسحة واحدة.</string>
+    <string name="profiles_btn_add_member">إضافة فرد عائلة</string>
+    <string name="profiles_toggle_on">تشغيل</string>
+    <string name="profiles_toggle_off">إيقاف</string>
+    <string name="profiles_sweep_state_on">مفعّل</string>
+    <string name="profiles_sweep_state_off">معطّل</string>
+    <string name="profiles_sweep_chip_cd">%1$s مشمول في مسح العائلة: %2$s</string>
+    <string name="profiles_cd_delete_member">حذف %1$s</string>
+    <string name="profiles_editing_format">تعديل: %1$s</string>
+    <string name="profiles_editing_hint">انقر على أي قائمة غذائية أو تجميلية INCI لتفعيل إبراز الواقع المعزز الفوري.</string>
+    <string name="profiles_watchwords_title">كلمات التحذير الشخصية</string>
+    <string name="profiles_watchwords_hint">مثل: ستيفيا، أناتو، نياسيناميد</string>
+    <string name="profiles_cd_add_watchword">إضافة كلمة تحذير</string>
+    <string name="profiles_cd_remove_watchword">إزالة كلمة التحذير %1$s</string>
+    <string name="glossary_indexed_count_format">%1$d رقم E ومسبّب حساسية ومرادف INCI قابلة للبحث دون اتصال</string>
+    <string name="glossary_search_placeholder">ابحث عن E471، كازين، كارمين، عطر، لانولين...</string>
+    <string name="glossary_empty_title">لا توجد أرقام E أو مصطلحات INCI مطابقة</string>
+    <string name="glossary_empty_query_format">لا توجد مدخلات مطابقة لـ \"%1$s\". تحقّق من الإملاء أو أعد ضبط المرشحات.</string>
+    <string name="glossary_empty_filter">لا توجد مدخلات مطابقة لمرشح الفئة النشط.</string>
+    <string name="glossary_btn_clear_search">مسح البحث</string>
+    <string name="profiles_new_member_title">ملف فرد عائلة جديد</string>
+    <string name="profiles_new_member_name_label">اسم الفرد (مثل: سارة)</string>
+    <string name="profiles_new_member_extras_label">كلمات تجنّب إضافية (مفصولة بفاصلة)</string>
+    <string name="glossary_ambiguity_notes_format">ملاحظات الالتباس: %1$s</string>
+    <string name="glossary_synonyms_format">المرادفات: %1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">المتابعة دون حساب (الوضع غير المتصل)</string>
+    <string name="auth_cd_back">العودة إلى ليبل راي</string>
+    <string name="auth_top_title">الحساب ومزامنة الملفات</string>
+    <string name="auth_hero_cloud_title">نسخ ملفات العائلة احتياطيًا</string>
+    <string name="auth_hero_vault_title">ملف الخزنة على الجهاز</string>
+    <string name="auth_hero_cloud_desc">تحافظ المزامنة السحابية الاختيارية على حساسية الغذاء وقوائم INCI بأمان عبر الهواتف. يعمل مسح الكاميرا المباشر دائمًا دون اتصال.</string>
+    <string name="auth_hero_vault_desc" formatted="false">يعمل هذا الإصدار مفتوح المصدر دون اتصال بنسبة 100% ودون أي متعقبات أو اتصالات سحابية.</string>
+    <string name="auth_signing_in">جارٍ تسجيل الدخول...</string>
+    <string name="auth_continue_google">المتابعة عبر Google</string>
+    <string name="auth_create_account">إنشاء حساب</string>
+    <string name="auth_sign_in_email">تسجيل الدخول بالبريد الإلكتروني</string>
+    <string name="auth_forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="auth_or_with_email">أو عبر البريد الإلكتروني</string>
+    <string name="auth_sign_in">تسجيل الدخول</string>
+    <string name="auth_label_display_name">اسم العرض</string>
+    <string name="auth_label_email">عنوان البريد الإلكتروني</string>
+    <string name="auth_label_password">كلمة المرور</string>
+    <string name="auth_cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="auth_cd_show_password">إظهار كلمة المرور</string>
+    <string name="auth_reset_dialog_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_dialog_desc">أدخل عنوان البريد الإلكتروني لحساب ليبل راي لتلقي رابط إعادة تعيين كلمة المرور.</string>
+    <string name="auth_btn_send_reset">إرسال رابط التعيين</string>
+    <string name="auth_default_vault_name">خزنة الأسرة</string>
+    <string name="auth_vault_card_title" formatted="false">خزنة محلية دون اتصال 100%</string>
+    <string name="auth_vault_card_desc">لا يُستخدم أي بريد إلكتروني أو حساب سحابي في هذا الإصدار. يمكنك تخصيص اسم الملف المحلي اختياريًا لتقارير جرد المخزن بصيغتي PDF و Markdown.</string>
+    <string name="auth_label_local_profile_name">اسم الملف المحلي</string>
+    <string name="auth_label_household_note">ملاحظة الأسرة (اختياري)</string>
+    <string name="auth_btn_save_local_vault">حفظ ملف الخزنة المحلية</string>
+    <string name="auth_error_display_name_short">يرجى إدخال اسم العرض (حرفان على الأقل).</string>
+    <string name="auth_error_invalid_email">يرجى إدخال عنوان بريد إلكتروني صالح.</string>
+    <string name="auth_error_empty_password">يرجى إدخال كلمة المرور.</string>
+    <string name="auth_error_password_short">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">لا يتوفر متصفح أو تطبيق Play Store لإدارة الاشتراكات.</string>
+    <string name="plans_choose_title">اختر خطة Pro الخاصة بك</string>
+    <string name="plans_switch_active_preview">تبديل المعاينة النشطة (%1$s)</string>
+    <string name="plans_upgrade_with_plan">الترقية مع %1$s (%2$s)</string>
+    <string name="plans_top_title">الاشتراك والخطط</string>
+    <string name="plans_status_pro_title">ليبل راي Pro مفعّل</string>
+    <string name="plans_status_free_title">خطة ليبل راي المجانية</string>
+    <string name="plans_status_pro_desc">تم فتح جميع ملفات مسح العائلة، ومقارنة الرف أ/ب، والمحلل المهيكل، وتصدير جرد المخزن.</string>
+    <string name="plans_status_free_desc">المسح المباشر بالواقع المعزز بلا حدود ومعجم 4,550+ مصطلحًا دون اتصال مجانية دائمًا. يمكنك الترقية في أي وقت لأدوات العائلة.</string>
+    <string name="plans_free_forever_heading">مجاني للأبد</string>
+    <string name="plans_pro_heading">مشمول في ليبل راي Pro</string>
+    <string name="plans_free_feature_1">إبراز الكاميرا المباشر بالواقع المعزز (▲ تجنّب، ◆ تحقّق، ● آمن)</string>
+    <string name="plans_free_feature_2">معجم E100–E1521 ومسببات الحساسية و INCI دون اتصال بأكثر من 4,550 مصطلحًا</string>
+    <string name="plans_free_feature_3">جميع القوائم الغذائية والتجميلية الـ 9 + كلمات التحذير المخصصة</string>
+    <string name="plans_free_feature_4">ذاكرة الباركود المحلية، ومربّع الإعدادات السريعة وهدف المشاركة</string>
+    <string name="plans_pro_feature_1">محلل الملصقات المهيكل متعدد الحقول وتنبيهات «قد يحتوي على»</string>
+    <string name="plans_pro_feature_2">ملفات مسح العائلة متعددة الأفراد بلا حدود في مسحة واحدة</string>
+    <string name="plans_pro_feature_3">شرح أصل أرقام E والمرادفات بلغة واضحة</string>
+    <string name="plans_pro_feature_4">مقارنة الرف أ/ب جنبًا إلى جنب + فوارق القيم الغذائية</string>
+    <string name="plans_pro_feature_5">تصدير جرد المخزن الدفعي (Markdown و CSV و PDF قابل للطباعة)</string>
+    <string name="plans_btn_restore">استعادة المشتريات</string>
+    <string name="plans_btn_manage">إدارة الاشتراك</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_error_no_doc_saver">لا يتوفر تطبيق لحفظ المستندات على هذا الجهاز.</string>
+    <string name="settings_error_no_file_picker">لا يتوفر منتقي ملفات على هذا الجهاز.</string>
+    <string name="settings_error_no_store_browser">لا يتوفر متجر تطبيقات أو متصفح لفتح صفحة التقييم.</string>
+    <string name="settings_error_no_share_handler">لا يتوفر معالج لمربع المشاركة على هذا الجهاز.</string>
+    <string name="settings_error_no_email_app">لم يتم إعداد تطبيق بريد إلكتروني. تواصل معنا عبر support@appfactory.io.</string>
+    <string name="settings_dev_title">المطوّر / المعاينة</string>
+    <string name="settings_dev_cd_collapse">طي خيارات المطوّر</string>
+    <string name="settings_dev_cd_expand">توسيع خيارات المطوّر</string>
+    <string name="settings_dev_preview_title">وضع المعاينة (Free ↔ Pro)</string>
+    <string name="settings_dev_preview_subtitle">اختبر قدرات Free و Pro محليًا قبل تفعيل الفوترة عبر المتجر.</string>
+    <string name="settings_dev_channel_format">القناة: %1$s • الفوترة مفعّلة: %2$s • المصدر: %3$s</string>
+    <string name="settings_clear_cache_title">مسح ذاكرة المسح المحفوظة؟</string>
+    <string name="settings_clear_cache_body">هل تريد إزالة جميع %1$d من عمليات المسح المحفوظة من السجل المحلي؟ ستبقى ملفاتك الغذائية وذاكرة الباركود سليمة.</string>
+    <string name="settings_clear_cache_confirm">مسح السجل</string>
+    <string name="settings_account_cloud_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_cloud_desc">سجّل الدخول اختياريًا عبر Google أو البريد الإلكتروني لنسخ ملفات العائلة الغذائية احتياطيًا. يعمل مسح الملصقات المباشر دائمًا دون اتصال.</string>
+    <string name="settings_account_foss_desc" formatted="false">إصدار مفتوح المصدر دون اتصال 100%. تبقى الملفات وعمليات المسح محفوظة بخصوصية في تخزين الجهاز.</string>
+    <string name="settings_btn_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_btn_create_local_vault">إنشاء ملف خزنة محلية</string>
+    <string name="settings_synced_profiles_format">تمت مزامنة %1$d ملف(ات) • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">جاهز لمزامنة %1$d ملف(ات)</string>
+    <string name="settings_syncing">جارٍ المزامنة...</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_sub_title">الاشتراك والخطة</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">مجاني</string>
+    <string name="settings_sub_pro_desc">ليبل راي Pro مفعّل — المحلل المهيكل، ومسح العائلة متعدد الأفراد، ومقارنة الرف أ/ب، وتصدير الجرد كلها مفتوحة.</string>
+    <string name="settings_sub_free_desc">المسح المباشر بالواقع المعزز بلا حدود مجاني دائمًا. قارن خطط Pro للحصول على ملفات العائلة متعددة الأفراد، ومقارنة الرف أ/ب، وتصدير PDF/CSV.</string>
+    <string name="settings_btn_manage_plan">إدارة الخطة والفوترة</string>
+    <string name="settings_btn_compare_plans">مقارنة الخطط والترقية</string>
+    <string name="settings_prefs_title">تفضيلات التطبيق</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="settings_default_mode_label">وضع المسح الافتراضي</string>
+    <string name="settings_mode_food_labels">ملصقات الغذاء</string>
+    <string name="settings_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="settings_dynamic_color_subtitle">يستخدم لون الخلفية للأزرار؛ بينما تبقى مربعات الواقع المعزز الحمراء والكهرمانية والزمردية مضبوطة.</string>
+    <string name="settings_haptics_title">اهتزاز رصد مسببات الحساسية</string>
+    <string name="settings_haptics_subtitle">استجابة اهتزازية ملموسة عندما يرصد المسح المباشر محفز «تجنّب».</string>
+    <string name="settings_autosave_title">حفظ السجل تلقائيًا</string>
+    <string name="settings_autosave_subtitle">الاحتفاظ بسجل محلي دون اتصال عند مسح رموز الباركود.</string>
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_btn_export_json">تصدير JSON</string>
+    <string name="settings_btn_restore_json">استعادة JSON</string>
+    <string name="settings_btn_clear_scans_count">مسح السجل (%1$d)</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">يعمل ليبل راي بنسبة 100% على جهازك دون أي إعلانات أو متعقبات. تصنيفات المكونات هي أدوات مساعدة معلوماتية فقط — تحقّق دائمًا من العبوة الفعلية في حالات الحساسية الشديدة.</string>
+    <string name="settings_about_title">حول ليبل راي</string>
+    <string name="settings_btn_rate_app">تقييم التطبيق</string>
+    <string name="settings_btn_send_feedback">إرسال ملاحظات</string>
+    <string name="settings_version_format">الإصدار %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_privacy_p1" formatted="false">المسح على الجهاز أولاً: يعمل التعرف الضوئي على النصوص بالكاميرا (OCR)، وفك تشفير الباركود، ومطابقة المكونات، ومعجم 4,550+ مصطلحًا بنسبة 100% على جهازك. لا تغادر إطارات الكاميرا هاتفك أبدًا.</string>
+    <string name="legal_privacy_p2">بلا إعلانات وبلا متعقبات: لا يحتوي ليبل راي على أي حزم برمجية للإعلانات أو تحليلات السلوك أو مكتبات تتبع تابعة لجهات خارجية.</string>
+    <string name="legal_privacy_p3_foss">وضع عدم الاتصال مفتوح المصدر: لا يطلب إصدار FOSS هذا أي إذن للإنترنت. تبقى عمليات المسح المحفوظة وملفات العائلة والنسخ الاحتياطية JSON حصريًا في وحدة التخزين المحلية للجهاز.</string>
+    <string name="legal_privacy_p3_play">المزامنة السحابية الاختيارية (إصدار Play): تسجيل الدخول اختياري تمامًا. إذا سجّلت الدخول عبر Google أو البريد الإلكتروني، تتم مزامنة ملفات العائلة الغذائية فقط إلى مساحة عمل ليبل راي السحابية المعزولة الخاصة بك (قاعدة البيانات: label-ray). يمكنك تسجيل الخروج أو حذف حسابك السحابي وبيانات الملفات المتزامنة نهائيًا في أي وقت من الإعدادات.</string>
+    <string name="legal_privacy_p4">التحكم بالتخزين المحلي: يمكنك تصدير ملفاتك المحلية وسجل المسح بصيغة JSON، أو مسح سجل المسح المخزن مؤقتًا، أو حذف حسابك مباشرةً من الإعدادات.</string>
+    <string name="legal_terms_title">شروط الخدمة</string>
+    <string name="legal_terms_p1">للاستخدام المعلوماتي فقط: يوفّر ليبل راي إبراز المكونات، وشرح أرقام E، وتنظيم الحمية الغذائية كأدوات مساعدة ميسّرة فقط. وهو ليس جهازًا طبيًا ولا اختبار حساسية سريريًا ولا خدمة اعتماد ديني.</string>
+    <string name="legal_terms_p2">مسؤولية التحقق: قد يتأثر التعرف الضوئي على النصوص (OCR) بالإضاءة أو الوهج أو العبوات المنحنية أو جودة الطباعة، وقد يغيّر المصنّعون التركيبات في أي وقت. افحص دائمًا ملصق المنتج الفعلي قبل الشراء أو الاستهلاك.</string>
+    <string name="legal_terms_p3">الخطط والترخيص: المسح الأساسي والبحث في المعجم والقوائم المسبقة مجانية للاستخدام دون تسجيل دخول. تفتح ميزات Pro أدوات مساعدة اختيارية. الشيفرة المصدرية لتطبيق ليبل راي مرخصة بموجب ترخيص Apache License 2.0.</string>
+    <string name="legal_licenses_title">تراخيص المصادر المفتوحة</string>
+    <string name="legal_licenses_p1">LabelRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose و Material 3 و CameraX و Room و DataStore و Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">خطوط Plus Jakarta Sans و JetBrains Mono — ترخيص SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android و tessdata_fast (eng) و ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization و Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">تسجيل الخروج من الحساب؟</string>
+    <string name="settings_logout_body">تبقى عمليات المسح المحفوظة وذاكرة الباركود المحلية وملفاتك الغذائية بأمان على هذا الجهاز. ستتوقف مزامنة الملفات السحابية مؤقتًا حتى تسجّل الدخول مجددًا.</string>
+    <string name="settings_delete_account_title_step1">حذف الحساب؟</string>
+    <string name="settings_delete_account_title_step2">تأكيد الحذف النهائي</string>
+    <string name="settings_delete_account_body_step1">يؤدي حذف حسابك إلى إزالة تسجيل دخول ليبل راي وجميع ملفات العائلة السحابية المتزامنة بشكل نهائي. تبقى عمليات المسح المحلية على هاتفك ما لم تقم بمسحها.</string>
+    <string name="settings_delete_account_body_step2">لا يمكن التراجع عن هذا الإجراء. سيتم مسح نسخة ملفاتك الاحتياطية السحابية وبيانات اعتماد المصادقة نهائيًا الآن.</string>
+    <string name="settings_deleting">جارٍ الحذف...</string>
+    <string name="settings_delete_permanently">حذف نهائي</string>
+    <string name="settings_reauth_title">تحقّق من تسجيل الدخول</string>
+    <string name="settings_reauth_account_format">الحساب: %1$s</string>
+    <string name="settings_reauth_current_password">كلمة المرور الحالية</string>
+    <string name="settings_reauth_verifying">جارٍ التحقّق...</string>
+    <string name="settings_reauth_verify_google">التحقّق عبر Google</string>
+    <string name="settings_reauth_verify_delete">تحقّق واحذف</string>
+    <string name="share_app_text">افحص ملصقات مكونات الغذاء والتجميل دون اتصال مع ليبل راي: %1$s</string>
+    <string name="share_app_subject">ماسح المكونات ليبل راي</string>
+    <string name="share_app_chooser">مشاركة ليبل راي</string>
+    <string name="feedback_email_subject">ملاحظات ليبل راي (v%1$s)</string>
+</resources>

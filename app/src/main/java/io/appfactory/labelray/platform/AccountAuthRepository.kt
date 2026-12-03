@@ -1,21 +1,29 @@
 package io.appfactory.labelray.platform
 
 import android.content.Context
+import androidx.annotation.StringRes
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import kotlinx.coroutines.flow.StateFlow
 
-enum class AuthProvider(val label: String) {
-    NONE("Offline"),
-    LOCAL_VAULT("On-Device Vault"),
-    LOCAL_PREVIEW("Offline Preview"),
-    GOOGLE("Google"),
-    EMAIL("Email & Password"),
+enum class AuthProvider(
+    val label: String,
+    @StringRes val labelRes: Int,
+) {
+    NONE("Offline", R.string.auth_provider_none),
+    LOCAL_VAULT("On-Device Vault", R.string.auth_provider_local_vault),
+    LOCAL_PREVIEW("Offline Preview", R.string.auth_provider_local_preview),
+    GOOGLE("Google", R.string.auth_provider_google),
+    EMAIL("Email & Password", R.string.auth_provider_email),
 }
 
-enum class AuthProviderMode(val badgeLabel: String) {
-    FOSS_LOCAL_ONLY("On-Device Vault"),
-    PLAY_CREDENTIAL_MANAGER_LIVE("Cloud Sync"),
-    PLAY_LOCAL_PREVIEW("Offline Preview"),
+enum class AuthProviderMode(
+    val badgeLabel: String,
+    @StringRes val badgeLabelRes: Int,
+) {
+    FOSS_LOCAL_ONLY("On-Device Vault", R.string.auth_mode_foss_local_only),
+    PLAY_CREDENTIAL_MANAGER_LIVE("Cloud Sync", R.string.auth_mode_play_cloud_sync),
+    PLAY_LOCAL_PREVIEW("Offline Preview", R.string.auth_mode_play_local_preview),
 }
 
 data class AccountProfile(

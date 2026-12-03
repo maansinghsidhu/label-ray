@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Shield
@@ -48,6 +49,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -55,9 +58,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.labelray.BuildConfig
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.platform.AccountAuthState
 import io.appfactory.labelray.platform.AccountProfile
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.DistributionInfo
 import io.appfactory.labelray.ui.theme.MonoCodeStyle
@@ -95,7 +100,14 @@ internal fun AccountAndSyncCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = if (auth.supportsGoogleSignIn) "Account & Cloud Sync" else "On-Device Vault Profile",
+                    text =
+                    stringResource(
+                        if (auth.supportsGoogleSignIn) {
+                            R.string.settings_account_cloud_title
+                        } else {
+                            R.string.auth_hero_vault_title
+                        },
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -104,7 +116,7 @@ internal fun AccountAndSyncCard(
                     shape = MaterialTheme.shapes.extraSmall,
                 ) {
                     Text(
-                        text = auth.providerMode.badgeLabel,
+                        text = stringResource(auth.providerMode.badgeLabelRes),
                         style = MonoCodeStyle,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
@@ -113,12 +125,13 @@ internal fun AccountAndSyncCard(
             }
             Text(
                 text =
-                if (auth.supportsGoogleSignIn) {
-                    "Sign in optionally with Google or Email to back up family dietary profiles. " +
-                        "Live label scanning always works offline."
-                } else {
-                    "100% offline open-source build. Profiles and scans stay privately in on-device storage."
-                },
+                stringResource(
+                    if (auth.supportsGoogleSignIn) {
+                        R.string.settings_account_cloud_desc
+                    } else {
+                        R.string.settings_account_foss_desc
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -156,7 +169,9 @@ private fun AuthStatusBanner(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(message, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-            TextButton(onClick = onClearMessage, modifier = Modifier.heightIn(min = 48.dp)) { Text("OK") }
+            TextButton(onClick = onClearMessage, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_ok))
+            }
         }
     }
 }
@@ -174,7 +189,14 @@ private fun SignedOutAccountActions(
         Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text(
-            text = if (auth.supportsGoogleSignIn) "Sign In / Create Account" else "Create Local Vault Profile",
+            text =
+            stringResource(
+                if (auth.supportsGoogleSignIn) {
+                    R.string.settings_btn_sign_in_create
+                } else {
+                    R.string.settings_btn_create_local_vault
+                },
+            ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -217,8 +239,8 @@ private fun SignedInAccountBlock(
                 user.lastSyncedEpochMs?.let { epoch ->
                     val count = user.lastSyncedProfileCount ?: profileCount
                     val timeLabel = SyncTimestampFormatter.format(Instant.ofEpochMilli(epoch))
-                    "Synced $count profile(s) • $timeLabel"
-                } ?: "Ready to sync $profileCount profile(s)"
+                    stringResource(R.string.settings_synced_profiles_format, count, timeLabel)
+                } ?: stringResource(R.string.settings_ready_sync_profiles_format, profileCount)
             Text(
                 text = syncedText,
                 style = MaterialTheme.typography.bodySmall,
@@ -237,7 +259,7 @@ private fun SignedInAccountBlock(
         ) {
             Icon(Icons.Outlined.CloudSync, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(if (auth.isSyncing) "Syncing..." else "Sync Now")
+            Text(stringResource(if (auth.isSyncing) R.string.settings_syncing else R.string.settings_btn_sync_now))
         }
         OutlinedButton(
             onClick = onRequestLogout,
@@ -246,7 +268,7 @@ private fun SignedInAccountBlock(
         ) {
             Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Log Out")
+            Text(stringResource(R.string.settings_btn_log_out))
         }
         if (auth.supportsGoogleSignIn) {
             TextButton(
@@ -257,7 +279,7 @@ private fun SignedInAccountBlock(
             ) {
                 Icon(Icons.Outlined.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Delete Account")
+                Text(stringResource(R.string.settings_btn_delete_account))
             }
         }
     }
@@ -283,7 +305,7 @@ internal fun SubscriptionSummaryCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = "Subscription & Plan",
+                    text = stringResource(R.string.settings_sub_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -297,7 +319,7 @@ internal fun SubscriptionSummaryCard(
                     shape = MaterialTheme.shapes.extraSmall,
                 ) {
                     Text(
-                        text = if (isPro) "PRO" else "FREE",
+                        text = stringResource(if (isPro) R.string.settings_tier_pro else R.string.settings_tier_free),
                         style = MonoCodeStyle,
                         color =
                         if (isPro) {
@@ -310,14 +332,7 @@ internal fun SubscriptionSummaryCard(
                 }
             }
             Text(
-                text =
-                if (isPro) {
-                    "LabelRay Pro is active — Structured Parser, Multi-Member Family Sweep, " +
-                        "Shelf A/B Compare, and Audit Exports are unlocked."
-                } else {
-                    "Unlimited live AR scanning is always free. Compare Pro plans for multi-member " +
-                        "family profiles, Shelf A/B compare, and PDF/CSV exports."
-                },
+                text = stringResource(if (isPro) R.string.settings_sub_pro_desc else R.string.settings_sub_free_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -327,7 +342,11 @@ internal fun SubscriptionSummaryCard(
             ) {
                 Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(if (isPro) "Manage Plan & Billing" else "Compare Plans & Upgrade")
+                Text(
+                    stringResource(
+                        if (isPro) R.string.settings_btn_manage_plan else R.string.settings_btn_compare_plans,
+                    ),
+                )
             }
         }
     }
@@ -351,11 +370,11 @@ internal fun PreferencesSectionCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "App Preferences",
+                text = stringResource(R.string.settings_prefs_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
-            Text("Theme", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.settings_theme_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -364,12 +383,12 @@ internal fun PreferencesSectionCard(
                     FilterChip(
                         selected = state.settings.themePreference == pref,
                         onClick = { onSelectTheme(pref) },
-                        label = { Text(pref.label) },
+                        label = { Text(stringResource(pref.labelRes)) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
             }
-            Text("Default Scan Mode", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.settings_default_mode_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -377,34 +396,84 @@ internal fun PreferencesSectionCard(
                 FilterChip(
                     selected = state.settings.defaultScanMode == ScanMode.FOOD,
                     onClick = { onSelectDefaultMode(ScanMode.FOOD) },
-                    label = { Text("Food Labels") },
+                    label = { Text(stringResource(R.string.settings_mode_food_labels)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
                 FilterChip(
                     selected = state.settings.defaultScanMode == ScanMode.COSMETIC_INCI,
                     onClick = { onSelectDefaultMode(ScanMode.COSMETIC_INCI) },
-                    label = { Text("Cosmetic INCI") },
+                    label = { Text(stringResource(R.string.scan_mode_cosmetic)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
             HorizontalDivider()
             SettingsSwitchRow(
-                title = "Material You Chrome",
-                subtitle = "Uses wallpaper tint for buttons; Red/Amber/Emerald AR boxes stay calibrated.",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = state.settings.useDynamicColor,
                 onCheckedChange = onToggleDynamic,
             )
             SettingsSwitchRow(
-                title = "Allergen Lock Haptics",
-                subtitle = "Tactile detent feedback when a live scan locks onto an Avoid trigger.",
+                title = stringResource(R.string.settings_haptics_title),
+                subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = state.settings.allergenHapticsEnabled,
                 onCheckedChange = onToggleHaptics,
             )
             SettingsSwitchRow(
-                title = "Auto-Save History",
-                subtitle = "Keep a local offline record when scanning barcodes.",
+                title = stringResource(R.string.settings_autosave_title),
+                subtitle = stringResource(R.string.settings_autosave_subtitle),
                 checked = state.settings.autoSaveScans,
                 onCheckedChange = onToggleAutoSave,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun LanguageSectionCard(
+    onOpenLanguagePicker: () -> Unit,
+) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Surface(
+        onClick = onOpenLanguagePicker,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
     }
@@ -430,7 +499,7 @@ internal fun DataAndPrivacySectionCard(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(
-                    text = "Data & Privacy",
+                    text = stringResource(R.string.settings_data_privacy_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -442,12 +511,12 @@ internal fun DataAndPrivacySectionCard(
                 OutlinedButton(onClick = onExportJson, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Export JSON")
+                    Text(stringResource(R.string.settings_btn_export_json))
                 }
                 OutlinedButton(onClick = onImportJson, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Restore JSON")
+                    Text(stringResource(R.string.settings_btn_restore_json))
                 }
                 OutlinedButton(
                     onClick = onRequestClearCache,
@@ -456,7 +525,7 @@ internal fun DataAndPrivacySectionCard(
                 ) {
                     Icon(Icons.Outlined.DeleteSweep, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Clear Scans ($savedScanCount)")
+                    Text(stringResource(R.string.settings_btn_clear_scans_count, savedScanCount))
                 }
             }
             FlowRow(
@@ -466,18 +535,16 @@ internal fun DataAndPrivacySectionCard(
                 TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Policy, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Privacy Policy")
+                    Text(stringResource(R.string.legal_privacy_title))
                 }
                 TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Gavel, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Terms of Service")
+                    Text(stringResource(R.string.legal_terms_title))
                 }
             }
             Text(
-                text =
-                "LabelRay runs 100% on-device with zero ads and zero trackers. Ingredient classifications " +
-                    "are informational aids only — always verify physical packaging for severe allergies.",
+                text = stringResource(R.string.settings_data_privacy_disclaimer),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -503,7 +570,7 @@ internal fun AboutAndGrowthSectionCard(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(
-                    text = "About LabelRay",
+                    text = stringResource(R.string.settings_about_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -515,17 +582,17 @@ internal fun AboutAndGrowthSectionCard(
                 OutlinedButton(onClick = onRateApp, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Rate App")
+                    Text(stringResource(R.string.settings_btn_rate_app))
                 }
                 OutlinedButton(onClick = onShareApp, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Share")
+                    Text(stringResource(R.string.action_share))
                 }
                 OutlinedButton(onClick = onSendFeedback, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Feedback, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Send Feedback")
+                    Text(stringResource(R.string.settings_btn_send_feedback))
                 }
             }
             Row(
@@ -534,13 +601,18 @@ internal fun AboutAndGrowthSectionCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Version ${BuildConfig.VERSION_NAME} • ${DistributionInfo.CHANNEL}",
+                    text =
+                    stringResource(
+                        R.string.settings_version_format,
+                        BuildConfig.VERSION_NAME,
+                        DistributionInfo.CHANNEL,
+                    ),
                     style = MonoCodeStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(onClick = onOpenLicenses, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Open-Source Licenses")
+                    Text(stringResource(R.string.legal_licenses_title))
                 }
             }
         }

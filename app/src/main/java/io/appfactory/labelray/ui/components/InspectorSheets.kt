@@ -25,9 +25,11 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.LabelScanAnalysis
 import io.appfactory.labelray.domain.model.MatchedIngredientHighlight
 import io.appfactory.labelray.domain.model.StructuredLabelFields
@@ -84,16 +86,14 @@ fun IngredientDetailSheet(
             } else {
                 Text(highlight.plainEnglishSummary, style = MaterialTheme.typography.bodyMedium)
                 ProPreviewCalloutCard(
-                    featureTitle = "Plain-English Chemical & E-Number Explainer",
-                    featureDescription =
-                    "Unlock source-origin breakdowns (Animal vs Plant vs Fermentation), " +
-                        "dietary ambiguity guidance, and full hidden-synonym aliases.",
+                    featureTitle = stringResource(R.string.inspector_pro_explainer_title),
+                    featureDescription = stringResource(R.string.inspector_pro_explainer_desc),
                     isBillingLive = isBillingLive,
                     onUnlockPreview = onUnlockProPreview,
                 )
             }
             Text(
-                text = "Informational label aid only — not medical advice. Always verify physical packaging.",
+                text = stringResource(R.string.disclaimer_sheet),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -117,7 +117,12 @@ private fun IngredientHeaderRow(highlight: MatchedIngredientHighlight) {
             )
             if (!highlight.code.isNullOrBlank()) {
                 Text(
-                    text = "${highlight.code}  •  ${highlight.category.displayLabel}",
+                    text =
+                    stringResource(
+                        R.string.ingredient_code_category_format,
+                        highlight.code,
+                        stringResource(highlight.category.labelRes),
+                    ),
                     style = MonoCodeStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -136,7 +141,7 @@ private fun ProfileTriggersCard(highlight: MatchedIngredientHighlight) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Profile & Family Triggers", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.inspector_family_triggers_title), style = MaterialTheme.typography.titleSmall)
             for (member in highlight.triggeredMembers) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -144,7 +149,12 @@ private fun ProfileTriggersCard(highlight: MatchedIngredientHighlight) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "${member.memberName}: ${member.reasons.joinToString(", ")}",
+                        text =
+                        stringResource(
+                            R.string.member_triggers_row_format,
+                            member.memberName,
+                            member.reasons.joinToString(", "),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f),
                     )
@@ -165,19 +175,19 @@ private fun ProChemicalExplainerCard(highlight: MatchedIngredientHighlight) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Plain-English Chemical & Origin Explainer",
+                text = stringResource(R.string.inspector_origin_explainer_title),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "Origin: ${highlight.origin.displayLabel}",
+                text = stringResource(R.string.origin_label_format, stringResource(highlight.origin.labelRes)),
                 style = MonoCodeStyle,
                 color = MaterialTheme.colorScheme.secondary,
             )
             Text(highlight.plainEnglishSummary, style = MaterialTheme.typography.bodyMedium)
             if (highlight.ambiguityNote.isNotBlank()) {
                 HorizontalDivider()
-                Text("Ambiguity & Verification Note", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.inspector_ambiguity_title), style = MaterialTheme.typography.labelLarge)
                 Text(
                     highlight.ambiguityNote,
                     style = MaterialTheme.typography.bodySmall,
@@ -186,7 +196,7 @@ private fun ProChemicalExplainerCard(highlight: MatchedIngredientHighlight) {
             }
             if (highlight.synonyms.isNotEmpty()) {
                 HorizontalDivider()
-                Text("Known Aliases / Synonyms", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.inspector_synonyms_title), style = MaterialTheme.typography.labelLarge)
                 Text(
                     highlight.synonyms.joinToString(" • "),
                     style = MaterialTheme.typography.bodySmall,
@@ -222,7 +232,10 @@ fun StructuredLabelSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = structured.productTitleGuess ?: analysis.knownBarcodeProductName ?: "Label Breakdown",
+                text =
+                structured.productTitleGuess
+                    ?: analysis.knownBarcodeProductName
+                    ?: stringResource(R.string.inspector_label_breakdown_title),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading() },
             )
@@ -237,10 +250,8 @@ fun StructuredLabelSheet(
                 StructuredProSections(structured)
             } else {
                 ProPreviewCalloutCard(
-                    featureTitle = "Multi-Field Structured Label Parser",
-                    featureDescription =
-                    "Automatically separates Ingredients, \"May Contain\" cross-contact notices, " +
-                        "Serving Size, and Nutrition Macros into a clean offline card.",
+                    featureTitle = stringResource(R.string.inspector_structured_pro_title),
+                    featureDescription = stringResource(R.string.inspector_structured_pro_desc),
                     isBillingLive = isBillingLive,
                     onUnlockPreview = onUnlockProPreview,
                 )
@@ -251,7 +262,7 @@ fun StructuredLabelSheet(
             }
 
             Text(
-                text = "Informational label aid only — not medical advice. Always verify physical packaging.",
+                text = stringResource(R.string.disclaimer_sheet),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -273,7 +284,10 @@ private fun StructuredProSections(structured: StructuredLabelFields) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("⚠ Cross-Contact / May Contain Warnings", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.inspector_cross_contact_warnings_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
                 for (warn in structured.mayContainWarnings) {
                     Text("• $warn", style = MaterialTheme.typography.bodySmall)
                 }
@@ -286,7 +300,10 @@ private fun StructuredProSections(structured: StructuredLabelFields) {
     }
 
     if (structured.parsedIngredients.isNotEmpty()) {
-        Text("Parsed Ingredients (${structured.parsedIngredients.size})", style = MaterialTheme.typography.titleSmall)
+        Text(
+            stringResource(R.string.parsed_ingredients_count, structured.parsedIngredients.size),
+            style = MaterialTheme.typography.titleSmall,
+        )
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -306,7 +323,7 @@ private fun StructuredProSections(structured: StructuredLabelFields) {
         }
         if (structured.parsedIngredients.size > 80) {
             Text(
-                text = "Showing first 80 of ${structured.parsedIngredients.size} parsed ingredients.",
+                text = stringResource(R.string.parsed_ingredients_truncated, structured.parsedIngredients.size),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -325,11 +342,15 @@ private fun StructuredMacrosCard(structured: StructuredLabelFields) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                "Structured Serving & Macros (${structured.parserEngineName})",
+                stringResource(R.string.structured_serving_macros_title, structured.parserEngineName),
                 style = MaterialTheme.typography.titleSmall,
             )
-            structured.servingSize?.let { Text("Serving Size: $it", style = MonoCodeStyle) }
-            structured.servingsPerContainer?.let { Text("Servings Per Container: $it", style = MonoCodeStyle) }
+            structured.servingSize?.let {
+                Text(stringResource(R.string.serving_size_format, it), style = MonoCodeStyle)
+            }
+            structured.servingsPerContainer?.let {
+                Text(stringResource(R.string.servings_per_container_format, it), style = MonoCodeStyle)
+            }
             if (structured.macros.isNotEmpty()) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                 FlowRow(
@@ -358,7 +379,10 @@ private fun MatchedHighlightsList(
     highlights: List<MatchedIngredientHighlight>,
     onSelectHighlight: (MatchedIngredientHighlight) -> Unit,
 ) {
-    Text("Matched Ingredients & Triggers (${highlights.size})", style = MaterialTheme.typography.titleSmall)
+    Text(
+        stringResource(R.string.matched_ingredients_count, highlights.size),
+        style = MaterialTheme.typography.titleSmall,
+    )
     for (highlight in highlights) {
         Surface(
             onClick = { onSelectHighlight(highlight) },
@@ -377,7 +401,7 @@ private fun MatchedHighlightsList(
                     Text(
                         text =
                         highlight.triggeredReasons
-                            .ifEmpty { listOf(highlight.origin.displayLabel) }
+                            .ifEmpty { listOf(stringResource(highlight.origin.labelRes)) }
                             .joinToString(" • "),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

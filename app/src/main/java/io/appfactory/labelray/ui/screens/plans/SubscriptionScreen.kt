@@ -41,11 +41,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.R
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.BillingPlan
 import io.appfactory.labelray.platform.DistributionInfo
@@ -85,7 +87,7 @@ fun SubscriptionScreen(
             onAction = viewModel::dispatch,
             onManageSubscription = {
                 if (!SettingsExternalActions.openManageSubscriptions(context)) {
-                    onShowMessage("No browser or Play Store app available to manage subscriptions.")
+                    onShowMessage(context.getString(R.string.plans_no_browser_error))
                 }
             },
             onOpenPrivacy = { showPrivacy = true },
@@ -115,7 +117,7 @@ private fun SubscriptionScrollBody(
         PlanComparisonMatrixCard()
 
         Text(
-            text = "Choose Your Pro Plan",
+            text = stringResource(R.string.plans_choose_title),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
@@ -127,6 +129,7 @@ private fun SubscriptionScrollBody(
             )
         }
 
+        val planTitle = stringResource(state.selectedPlan.titleRes)
         Button(
             onClick = { onAction(SettingsAction.ActivateSelectedPlan) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
@@ -136,9 +139,9 @@ private fun SubscriptionScrollBody(
             Text(
                 text =
                 if (state.tier == AppTier.PRO) {
-                    "Switch Active Preview (${state.selectedPlan.title})"
+                    stringResource(R.string.plans_switch_active_preview, planTitle)
                 } else {
-                    "Upgrade with ${state.selectedPlan.title} (${state.selectedPlan.priceLabel})"
+                    stringResource(R.string.plans_upgrade_with_plan, planTitle, state.selectedPlan.priceLabel)
                 },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -164,10 +167,10 @@ private fun PlansTopBar(onBack: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         Text(
-            text = "Subscription & Plans",
+            text = stringResource(R.string.plans_top_title),
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -196,18 +199,17 @@ private fun CurrentPlanStatusCard(tier: AppTier) {
             LabelRayAuthHeroVisual(modifier = Modifier.size(64.dp))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = if (isPro) "LabelRay Pro Active" else "LabelRay Free Plan",
+                    text =
+                    stringResource(
+                        if (isPro) R.string.plans_status_pro_title else R.string.plans_status_free_title,
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
                     text =
-                    if (isPro) {
-                        "All family sweep profiles, Shelf A/B comparison, structured parser, " +
-                            "and pantry audit exports are unlocked."
-                    } else {
-                        "Unlimited live AR scanning and 4,550+ offline glossary terms are always free. " +
-                            "Upgrade anytime for family tools."
-                    },
+                    stringResource(
+                        if (isPro) R.string.plans_status_pro_desc else R.string.plans_status_free_desc,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -220,18 +222,18 @@ private fun CurrentPlanStatusCard(tier: AppTier) {
 private fun PlanComparisonMatrixCard() {
     val freeFeatures =
         listOf(
-            "Live camera AR highlighting (▲ AVOID, ◆ CHECK, ● SAFE)",
-            "4,550+ offline E100–E1521, allergen & INCI glossary",
-            "All 9 dietary & cosmetic presets + custom watchwords",
-            "Local barcode memory, Quick Settings Tile & Share Target",
+            stringResource(R.string.plans_free_feature_1),
+            stringResource(R.string.plans_free_feature_2),
+            stringResource(R.string.plans_free_feature_3),
+            stringResource(R.string.plans_free_feature_4),
         )
     val proFeatures =
         listOf(
-            "Multi-field Structured Label Parser & May Contain alerts",
-            "Unlimited Multi-Member Family Sweep profiles in one scan",
-            "Plain-English E-number origin & synonym explainer",
-            "Side-by-side Shelf A/B comparison + macro deltas",
-            "Batch Pantry Audit export (Markdown, CSV & Printable PDF)",
+            stringResource(R.string.plans_pro_feature_1),
+            stringResource(R.string.plans_pro_feature_2),
+            stringResource(R.string.plans_pro_feature_3),
+            stringResource(R.string.plans_pro_feature_4),
+            stringResource(R.string.plans_pro_feature_5),
         )
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -241,7 +243,7 @@ private fun PlanComparisonMatrixCard() {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Free Forever",
+                text = stringResource(R.string.plans_free_forever_heading),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.semantics { heading() },
             )
@@ -250,7 +252,7 @@ private fun PlanComparisonMatrixCard() {
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Included in LabelRay Pro",
+                text = stringResource(R.string.plans_pro_heading),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.semantics { heading() },
@@ -316,15 +318,15 @@ private fun PlanOptionCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text(plan.title, style = MaterialTheme.typography.titleSmall)
-                    plan.highlightBadge?.let { badge ->
+                    Text(stringResource(plan.titleRes), style = MaterialTheme.typography.titleSmall)
+                    plan.highlightBadgeRes?.let { badgeRes ->
                         Surface(
                             color = MaterialTheme.colorScheme.tertiaryContainer,
                             contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                             shape = MaterialTheme.shapes.extraSmall,
                         ) {
                             Text(
-                                text = badge,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             )
@@ -332,7 +334,7 @@ private fun PlanOptionCard(
                     }
                 }
                 Text(
-                    text = plan.summary,
+                    text = stringResource(plan.summaryRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -340,7 +342,7 @@ private fun PlanOptionCard(
             Column(horizontalAlignment = Alignment.End) {
                 Text(plan.priceLabel, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = plan.cadenceLabel,
+                    text = stringResource(plan.cadenceRes),
                     style = MonoCodeStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -367,11 +369,11 @@ private fun PlanActionsFooter(
             OutlinedButton(onClick = onRestore, modifier = Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Restore Purchases")
+                Text(stringResource(R.string.plans_btn_restore))
             }
             if (!isFoss) {
                 OutlinedButton(onClick = onManageSubscription, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Manage Subscription")
+                    Text(stringResource(R.string.plans_btn_manage))
                 }
             }
         }
@@ -380,10 +382,10 @@ private fun PlanActionsFooter(
             horizontalArrangement = Arrangement.Center,
         ) {
             TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Terms of Service")
+                Text(stringResource(R.string.legal_terms_title))
             }
             TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Privacy Policy")
+                Text(stringResource(R.string.legal_privacy_title))
             }
         }
     }

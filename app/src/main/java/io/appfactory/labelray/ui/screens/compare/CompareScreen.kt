@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -57,6 +58,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.engine.ShelfComparisonResult
 import io.appfactory.labelray.domain.model.BarcodeMemoryRecord
 import io.appfactory.labelray.domain.model.SavedScanRecord
@@ -107,8 +109,8 @@ fun CompareScreen(
                     item {
                         EmptyVaultCard(
                             icon = Icons.Outlined.Inventory2,
-                            title = "No Saved Scans Yet",
-                            subtitle = "Save any scanned product from Scan to build your offline pantry audit.",
+                            title = stringResource(R.string.compare_empty_history_title),
+                            subtitle = stringResource(R.string.compare_empty_history_subtitle),
                         )
                     }
                 } else {
@@ -126,8 +128,8 @@ fun CompareScreen(
                     item {
                         EmptyVaultCard(
                             icon = Icons.Outlined.QrCode2,
-                            title = "Local Barcode Memory Empty",
-                            subtitle = "Save barcodes offline to recognize store-brand items next trip.",
+                            title = stringResource(R.string.compare_empty_barcodes_title),
+                            subtitle = stringResource(R.string.compare_empty_barcodes_subtitle),
                         )
                     }
                 } else {
@@ -163,8 +165,8 @@ private fun CompareDialogsHost(
     val scanToDelete = state.savedScans.firstOrNull { it.id == pendingDeleteScanId }
     if (scanToDelete != null) {
         ConfirmDeleteDialog(
-            title = "Delete Saved Scan?",
-            body = "Remove \"${scanToDelete.productName}\" from your offline scan history?",
+            title = stringResource(R.string.compare_delete_scan_title),
+            body = stringResource(R.string.compare_delete_scan_body, scanToDelete.productName),
             onConfirm = {
                 onDismissScan()
                 onAction(CompareAction.DeleteScan(scanToDelete.id))
@@ -175,8 +177,13 @@ private fun CompareDialogsHost(
     val barcodeToDelete = state.barcodeMemory.firstOrNull { it.barcode == pendingDeleteBarcodeId }
     if (barcodeToDelete != null) {
         ConfirmDeleteDialog(
-            title = "Remove Saved Barcode?",
-            body = "Forget local barcode ${barcodeToDelete.barcode} (${barcodeToDelete.productName})?",
+            title = stringResource(R.string.compare_delete_barcode_title),
+            body =
+            stringResource(
+                R.string.compare_delete_barcode_body,
+                barcodeToDelete.barcode,
+                barcodeToDelete.productName,
+            ),
             onConfirm = {
                 onDismissBarcode()
                 onAction(CompareAction.DeleteBarcode(barcodeToDelete.barcode))
@@ -194,7 +201,7 @@ private fun CompareHeaderSection(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            "Compare & Pantry Lab",
+            stringResource(R.string.compare_title),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.semantics { heading() },
         )
@@ -206,7 +213,7 @@ private fun CompareHeaderSection(
                 FilterChip(
                     selected = state.selectedTab == tab,
                     onClick = { onAction(CompareAction.SelectTab(tab)) },
-                    label = { Text(tab.label) },
+                    label = { Text(stringResource(tab.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -232,10 +239,8 @@ private fun ShelfComparisonContent(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (state.tier != AppTier.PRO) {
             ProPreviewCalloutCard(
-                featureTitle = "Side-by-Side Shelf A/B Comparison",
-                featureDescription =
-                "Pin two products in the grocery aisle to diff hidden allergens, May Contain " +
-                    "notices, and nutrition macro deltas side by side.",
+                featureTitle = stringResource(R.string.compare_pro_shelf_title),
+                featureDescription = stringResource(R.string.compare_pro_shelf_desc),
                 isBillingLive = state.isBillingLive,
                 onUnlockPreview = onExploreProPlans,
             )
@@ -244,7 +249,7 @@ private fun ShelfComparisonContent(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { onAction(CompareAction.LoadDemoPair) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Load Sample A/B Pair")
+                Text(stringResource(R.string.compare_btn_load_demo_pair))
             }
             OutlinedButton(
                 onClick = { onAction(CompareAction.SwapShelves) },
@@ -253,7 +258,7 @@ private fun ShelfComparisonContent(
             ) {
                 Icon(Icons.Outlined.SwapHoriz, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("Swap")
+                Text(stringResource(R.string.compare_btn_swap))
             }
         }
 
@@ -261,8 +266,8 @@ private fun ShelfComparisonContent(
         if (comp == null) {
             EmptyVaultCard(
                 icon = Icons.AutoMirrored.Outlined.CompareArrows,
-                title = "Pin Two Products to Compare",
-                subtitle = "Use \"Pin A\" and \"Pin B\" from the Scan screen, or tap Load Sample A/B Pair above.",
+                title = stringResource(R.string.compare_empty_shelf_title),
+                subtitle = stringResource(R.string.compare_empty_shelf_subtitle),
             )
         } else {
             ComparisonResultCard(comp)
@@ -282,16 +287,31 @@ private fun ComparisonResultCard(comp: ShelfComparisonResult) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(comp.cleanerChoiceSummary, style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SlotHeaderBox("A", comp.leftName, comp.leftAvoidCount, comp.leftAmbiguousCount, Modifier.weight(1f))
-                SlotHeaderBox("B", comp.rightName, comp.rightAvoidCount, comp.rightAmbiguousCount, Modifier.weight(1f))
+                SlotHeaderBox(
+                    slot = stringResource(R.string.compare_slot_a),
+                    name = comp.leftName,
+                    avoidCount = comp.leftAvoidCount,
+                    checkCount = comp.leftAmbiguousCount,
+                    modifier = Modifier.weight(1f),
+                )
+                SlotHeaderBox(
+                    slot = stringResource(R.string.compare_slot_b),
+                    name = comp.rightName,
+                    avoidCount = comp.rightAvoidCount,
+                    checkCount = comp.rightAmbiguousCount,
+                    modifier = Modifier.weight(1f),
+                )
             }
             HorizontalDivider()
-            TriggerListSection("Shared Triggers", comp.sharedTriggers)
-            TriggerListSection("Only in ${comp.leftName}", comp.uniqueLeftTriggers)
-            TriggerListSection("Only in ${comp.rightName}", comp.uniqueRightTriggers)
+            TriggerListSection(stringResource(R.string.compare_shared_triggers), comp.sharedTriggers)
+            TriggerListSection(stringResource(R.string.compare_only_in_format, comp.leftName), comp.uniqueLeftTriggers)
+            TriggerListSection(
+                stringResource(R.string.compare_only_in_format, comp.rightName),
+                comp.uniqueRightTriggers,
+            )
             if (comp.macroDeltas.isNotEmpty()) {
                 HorizontalDivider()
-                Text("Nutrition Macro Deltas", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.compare_macro_deltas_title), style = MaterialTheme.typography.titleSmall)
                 for (delta in comp.macroDeltas) {
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
@@ -300,7 +320,13 @@ private fun ComparisonResultCard(comp: ShelfComparisonResult) {
                     ) {
                         Text(delta.label, style = MaterialTheme.typography.bodySmall)
                         Text(
-                            text = "${delta.leftDisplay} → ${delta.rightDisplay} (${delta.deltaLabel})",
+                            text =
+                            stringResource(
+                                R.string.compare_macro_delta_format,
+                                delta.leftDisplay,
+                                delta.rightDisplay,
+                                delta.deltaLabel,
+                            ),
                             style = MonoCodeStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -319,16 +345,18 @@ private fun SlotHeaderBox(
     checkCount: Int,
     modifier: Modifier = Modifier,
 ) {
+    val slotCd = stringResource(R.string.compare_slot_cd, slot, name, avoidCount, checkCount)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.small,
-        modifier =
-        modifier.semantics(mergeDescendants = true) {
-            contentDescription = "Slot $slot, $name: $avoidCount avoid, $checkCount check"
-        },
+        modifier = modifier.semantics(mergeDescendants = true) { contentDescription = slotCd },
     ) {
         Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Slot $slot", style = MonoCodeStyle, color = MaterialTheme.colorScheme.primary)
+            Text(
+                stringResource(R.string.compare_slot_label, slot),
+                style = MonoCodeStyle,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Text(
                 text = name,
                 style = MaterialTheme.typography.titleSmall,
@@ -352,7 +380,7 @@ private fun TriggerListSection(
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(title, style = MaterialTheme.typography.labelLarge)
         Text(
-            text = if (items.isEmpty()) "None" else items.joinToString(", "),
+            text = if (items.isEmpty()) stringResource(R.string.compare_none) else items.joinToString(", "),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -369,9 +397,8 @@ private fun PantryAuditExportBar(
 ) {
     if (state.tier != AppTier.PRO) {
         ProPreviewCalloutCard(
-            featureTitle = "Batch Pantry Audit Export",
-            featureDescription =
-            "Export selected pantry items offline to Markdown, CSV spreadsheets, or printable PDF reports.",
+            featureTitle = stringResource(R.string.compare_pro_audit_title),
+            featureDescription = stringResource(R.string.compare_pro_audit_desc),
             isBillingLive = state.isBillingLive,
             onUnlockPreview = onExploreProPlans,
         )
@@ -386,7 +413,11 @@ private fun PantryAuditExportBar(
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                "Batch Pantry Audit (${state.pantryAuditItems.size} marked / ${state.savedScans.size} total)",
+                stringResource(
+                    R.string.compare_audit_summary_format,
+                    state.pantryAuditItems.size,
+                    state.savedScans.size,
+                ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Row(
@@ -400,7 +431,7 @@ private fun PantryAuditExportBar(
                 ) {
                     Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Markdown")
+                    Text(stringResource(R.string.compare_export_markdown))
                 }
                 OutlinedButton(
                     onClick = onExportCsv,
@@ -409,7 +440,7 @@ private fun PantryAuditExportBar(
                 ) {
                     Icon(Icons.Outlined.TableView, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("CSV")
+                    Text(stringResource(R.string.compare_export_csv))
                 }
                 Button(
                     onClick = onExportPdf,
@@ -418,7 +449,7 @@ private fun PantryAuditExportBar(
                 ) {
                     Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Printable PDF")
+                    Text(stringResource(R.string.compare_export_pdf))
                 }
             }
         }
@@ -432,6 +463,14 @@ private fun SavedScanCard(
     onAction: (CompareAction) -> Unit,
     onRequestDelete: () -> Unit,
 ) {
+    val verdictCd =
+        stringResource(
+            R.string.compare_scan_verdict_cd,
+            stringResource(record.overallVerdict.labelRes),
+            record.avoidCount,
+            record.ambiguousCount,
+        )
+    val auditCd = stringResource(R.string.compare_chip_audit_cd, record.productName)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.medium,
@@ -448,11 +487,7 @@ private fun SavedScanCard(
                 Text(
                     text = "${record.overallVerdict.glyph} ▲${record.avoidCount} ◆${record.ambiguousCount}",
                     style = MonoCodeStyle,
-                    modifier =
-                    Modifier.semantics {
-                        contentDescription =
-                            "${record.overallVerdict.label}: ${record.avoidCount} avoid, ${record.ambiguousCount} check"
-                    },
+                    modifier = Modifier.semantics { contentDescription = verdictCd },
                 )
             }
             if (record.summaryNotes.isNotBlank()) {
@@ -475,21 +510,19 @@ private fun SavedScanCard(
                     TextButton(
                         onClick = { onAction(CompareAction.AssignScanToShelf(record, isSlotA = true)) },
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text("Load A") }
+                    ) { Text(stringResource(R.string.compare_btn_load_a)) }
                     TextButton(
                         onClick = { onAction(CompareAction.AssignScanToShelf(record, isSlotA = false)) },
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text("Load B") }
+                    ) { Text(stringResource(R.string.compare_btn_load_b)) }
                     FilterChip(
                         selected = record.isInPantryAudit,
                         onClick = { onAction(CompareAction.TogglePantryAudit(record.id, !record.isInPantryAudit)) },
-                        label = { Text("Audit") },
+                        label = { Text(stringResource(R.string.compare_chip_audit)) },
                         modifier =
                         Modifier
                             .heightIn(min = 48.dp)
-                            .semantics {
-                                contentDescription = "Include ${record.productName} in Pantry Audit"
-                            },
+                            .semantics { contentDescription = auditCd },
                     )
                 }
                 IconButton(
@@ -498,7 +531,7 @@ private fun SavedScanCard(
                 ) {
                     Icon(
                         Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete saved scan: ${record.productName}",
+                        contentDescription = stringResource(R.string.compare_cd_delete_scan, record.productName),
                     )
                 }
             }
@@ -533,7 +566,7 @@ private fun BarcodeMemoryCard(
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
                 Icon(
                     Icons.Outlined.DeleteOutline,
-                    contentDescription = "Delete saved barcode: ${record.productName}",
+                    contentDescription = stringResource(R.string.compare_cd_delete_barcode, record.productName),
                 )
             }
         }
@@ -596,12 +629,12 @@ private fun ConfirmDeleteDialog(
                 ),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Delete")
+                Text(stringResource(R.string.action_delete))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

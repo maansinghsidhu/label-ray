@@ -1,0 +1,28 @@
+Escanea etiquetas de ingredientes alimentarios y cosméticos en tiempo real con resaltado AR sin conexión: sin cuenta obligatoria, sin consultas en la nube y sin anuncios.
+Apunta la cámara a cualquier envase o lista INCI para detectar alérgenos, números E y conflictos dietéticos al instante bajo la luz del súper.
+Funciona 100 % offline con un catálogo de más de 4.550 términos (703 entradas canónicas), útil también en marcas blancas, importados y artículos sin código de barras.
+
+FUNCIONES GRATUITAS
+- Resaltado AR Rojo / Ámbar / Verde: Cuadros en vivo que unen color e insignias de forma accesibles (EVITAR, REVISAR, SEGURO y avisos discontinuos PUEDE CONTENER trazas).
+- 4.550+ términos y glosario Room FTS5: Búsqueda offline instantánea en 703 aditivos E100–E1521, sinónimos de alérgenos ocultos y compuestos INCI.
+- Preajustes dietéticos e INCI: Filtros en un toque para Vegano, Control Halal, Sin Gluten, Frutos Secos, Lácteos, Soja, Sésamo, Aceites de Semillas, INCI Sin Fragancias ni Sulfatos y lista propia.
+- Modos Alimentación e INCI: Cambia al instante entre etiquetas de comida y listas INCI cosméticas.
+- Códigos de barras y banco de fotos: Guarda códigos en local, analiza fotos, pega texto o prueba etiquetas de ejemplo interactivas.
+- Extras nativos Android: Mosaico "Quick Label Check", accesos directos ("Escanear alimentos", "Escanear INCI cosmético", "Cambiar perfil") y recepción desde Compartir.
+- Material 3 y háptica: Temas Pergamino Botánico (claro) y Bosque Pizarra (oscuro), Material You opcional y vibración al detectar alérgenos.
+
+FUNCIONES PRO (100 % EN EL DISPOSITIVO)
+- Analizador multicampo: Separa ingredientes, cláusulas "Puede contener", alérgenos y valores nutricionales.
+- Perfiles familiares: Un barrido de cámara revisa ilimitados perfiles (alergias, Halal, piel sensible INCI) con alertas por persona.
+- Explicador de números E: Origen, función y contexto dietético claro de números E y sinónimos químicos en el inspector.
+- Comparación A/B: Compara dos productos lado a lado en alertas, trazas y diferencias nutricionales.
+- Exportar auditoría: Exporta escaneos en Markdown, CSV o PDF imprimible mediante el menú Compartir.
+- Planes flexibles: Acceso Mensual, Anual o Vitalicio sin anuncios desde Ajustes.
+
+PRIVACIDAD Y CONTROL DE DATOS
+- Cero anuncios, cero rastreadores, cero analíticas y cero registro obligatorio.
+- Las compilaciones FOSS no piden permiso de internet y usan Tesseract OCR (Apache-2.0) y ZXing en local; historial y perfiles quedan 100 % en tu móvil.
+- Las compilaciones de Google Play también priorizan almacenamiento local; el acceso opcional con Google o correo sincroniza perfiles familiares entre dispositivos, con cierre de sesión en un toque, eliminación de cuenta en dos pasos, respaldo JSON y Política de Privacidad y Términos integrados.
+
+AVISO INFORMATIVO
+LabelRay es una herramienta informativa y organizativa; NO es un dispositivo médico, prueba de alergias ni certificación religiosa. La precisión OCR varía según reflejos, envases curvos o impresión, y las fórmulas pueden cambiar sin aviso. Verifica siempre el envase físico antes de consumir o usar, especialmente ante alergias graves o anafilaxia.

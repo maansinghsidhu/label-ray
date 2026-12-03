@@ -1,5 +1,6 @@
 package io.appfactory.labelray.ui.screens.profiles
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -7,6 +8,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.catalog.IngredientCatalogRepository
 import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.preferences.UserSettings
@@ -26,17 +28,24 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-enum class ProfilesSubTab(val label: String) {
-    PROFILES("Dietary Profiles"),
-    GLOSSARY("E-Numbers & INCI"),
+enum class ProfilesSubTab(
+    val label: String,
+    @StringRes val labelRes: Int,
+) {
+    PROFILES("Dietary Profiles", R.string.profiles_tab_dietary),
+    GLOSSARY("E-Numbers & INCI", R.string.profiles_tab_glossary),
 }
 
-enum class GlossaryFilter(val id: String, val label: String) {
-    ALL("ALL", "All"),
-    E_NUMBERS("E_NUMBERS", "E-Numbers"),
-    ALLERGENS("ALLERGENS", "Allergens"),
-    COSMETIC("COSMETIC", "Cosmetic INCI"),
-    AMBIGUOUS("AMBIGUOUS", "Ambiguous"),
+enum class GlossaryFilter(
+    val id: String,
+    val label: String,
+    @StringRes val labelRes: Int,
+) {
+    ALL("ALL", "All", R.string.glossary_filter_all),
+    E_NUMBERS("E_NUMBERS", "E-Numbers", R.string.glossary_filter_e_numbers),
+    ALLERGENS("ALLERGENS", "Allergens", R.string.glossary_filter_allergens),
+    COSMETIC("COSMETIC", "Cosmetic INCI", R.string.glossary_filter_cosmetic),
+    AMBIGUOUS("AMBIGUOUS", "Ambiguous", R.string.glossary_filter_ambiguous),
 }
 
 sealed interface ProfilesAction {

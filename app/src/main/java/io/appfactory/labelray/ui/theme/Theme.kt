@@ -1,6 +1,7 @@
 package io.appfactory.labelray.ui.theme
 
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -9,11 +10,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalContext
+import io.appfactory.labelray.R
 
-enum class ThemePreference(val label: String) {
-    SYSTEM("Follow System"),
-    LIGHT("Warm Parchment (Light)"),
-    DARK("Slate-Forest (Dark)"),
+enum class ThemePreference(
+    val label: String,
+    @StringRes val labelRes: Int,
+) {
+    SYSTEM("Follow System", R.string.theme_system),
+    LIGHT("Warm Parchment (Light)", R.string.theme_light),
+    DARK("Slate-Forest (Dark)", R.string.theme_dark),
 }
 
 object LabelRayTheme {

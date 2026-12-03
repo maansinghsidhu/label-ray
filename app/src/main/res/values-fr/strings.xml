@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ÉtiquetteRay</string>
+    <string name="tile_quick_label_check">Contrôle rapide</string>
+    <string name="shortcut_food_short">Scanner aliment</string>
+    <string name="shortcut_food_long">Scanner une étiquette alimentaire</string>
+    <string name="shortcut_cosmetic_short">Scanner INCI</string>
+    <string name="shortcut_cosmetic_long">Scanner une étiquette cosmétique INCI</string>
+    <string name="shortcut_profile_short">Changer profil</string>
+    <string name="shortcut_profile_long">Changer de profil alimentaire ou familial</string>
+    <string name="disclaimer_non_medical">Aide informative uniquement — ne remplace pas un avis médical. Vérifiez toujours l\'emballage physique en cas d\'allergie sévère.</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Scanner</string>
+    <string name="nav_compare">Comparer</string>
+    <string name="nav_profiles">Profils</string>
+    <string name="nav_settings">Réglages</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_remove">Retirer</string>
+    <string name="action_create">Créer</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_share">Partager</string>
+    <string name="action_switch">Changer</string>
+    <string name="cta_explore_pro">Découvrir ÉtiquetteRay Pro</string>
+    <string name="pro_callout_title_format">PRO • %1$s</string>
+    <string name="disclaimer_sheet">Aide informative uniquement — ne remplace pas un avis médical. Vérifiez toujours l\'emballage physique.</string>
+    <string name="disclaimer_tray">Aide informative uniquement — ne remplace pas un avis médical. Vérifiez toujours l\'emballage physique.</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Suivre le système</string>
+    <string name="theme_light">Parchemin chaud (Clair)</string>
+    <string name="theme_dark">Forêt ardoise (Sombre)</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Langue du système</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Choisir la langue</string>
+
+    <!-- Domain: Ingredient Origin -->
+    <string name="origin_plant">Origine végétale</string>
+    <string name="origin_animal">Origine animale</string>
+    <string name="origin_mineral">Minérale / Inorganique</string>
+    <string name="origin_synthetic">Synthétique / Chimique</string>
+    <string name="origin_microbial_fermentation">Microbienne / Fermentation</string>
+    <string name="origin_mixed_source">Mixte / Selon la source</string>
+    <string name="origin_unknown">Source non précisée</string>
+
+    <!-- Domain: Ingredient Category -->
+    <string name="category_additive">Additif alimentaire</string>
+    <string name="category_allergen">Allergène / Sensibilité</string>
+    <string name="category_cosmetic_inci">INCI cosmétique</string>
+    <string name="category_oil_fat">Huile &amp; matière grasse</string>
+    <string name="category_sweetener">Édulcorant</string>
+    <string name="category_colorant">Colorant</string>
+    <string name="category_preservative">Conservateur</string>
+    <string name="category_emulsifier">Émulsifiant / Stabilisant</string>
+    <string name="category_flavor_enhancer">Arôme &amp; assaisonnement</string>
+    <string name="category_other">Ingrédient courant</string>
+
+    <!-- Domain: Dietary Presets -->
+    <string name="preset_vegan_name">Végan</string>
+    <string name="preset_vegan_short">Végan</string>
+    <string name="preset_vegan_desc">Signale les ingrédients d\'origine animale et les additifs ambigus d\'origine animale ou végétale.</string>
+    <string name="preset_halal_name">Contrôle Halal</string>
+    <string name="preset_halal_short">Halal</string>
+    <string name="preset_halal_desc">Signale les dérivés porcins/alcooliques et la gélatine, enzymes ou E471/E472 ambigus.</string>
+    <string name="preset_gluten_name">Sans gluten</string>
+    <string name="preset_gluten_short">Gluten</string>
+    <string name="preset_gluten_desc">Signale blé, orge, seigle, triticale, malt, épeautre et liants cachés à base de gluten.</string>
+    <string name="preset_nut_name">Arachides &amp; fruits à coque</string>
+    <string name="preset_nut_short">Fruits à coque</string>
+    <string name="preset_nut_desc">Signale arachides, fruits à coque, huiles de noix, pâte d\'amande et dérivés cachés.</string>
+    <string name="preset_dairy_name">Sans produits laitiers</string>
+    <string name="preset_dairy_short">Lait</string>
+    <string name="preset_dairy_desc">Signale lait, caséine, lactosérum, lactose, matière grasse laitière, ghee et caséinate de sodium.</string>
+    <string name="preset_soy_name">Sans soja</string>
+    <string name="preset_soy_short">Soja</string>
+    <string name="preset_soy_desc">Signale soja, edamame, tofu, tamari, soja hydrolysé et lécithine de soja.</string>
+    <string name="preset_sesame_name">Sans sésame</string>
+    <string name="preset_sesame_short">Sésame</string>
+    <string name="preset_sesame_desc">Signale graines de sésame, tahini, sésame noir et huile de sésame.</string>
+    <string name="preset_seed_oil_name">Sans huiles de graines</string>
+    <string name="preset_seed_oil_short">Huiles graines</string>
+    <string name="preset_seed_oil_desc">Signale huiles de colza/canola, soja, maïs, tournesol, carthame et coton.</string>
+    <string name="preset_fragrance_sulfate_name">Sans parfum ni sulfates</string>
+    <string name="preset_fragrance_sulfate_short">INCI doux</string>
+    <string name="preset_fragrance_sulfate_desc">Signale parfum, allergènes parfumants, sulfates SLS/SLES, parabènes et PEG irritants.</string>
+
+    <!-- Domain: Overall Verdict -->
+    <string name="verdict_avoid">À ÉVITER — ALERTE DÉTECTÉE</string>
+    <string name="verdict_check">À VÉRIFIER — ÉLÉMENTS AMBIGUS</string>
+    <string name="verdict_safe">COMPATIBLE AVEC LE PROFIL</string>
+    <string name="verdict_neutral">SCANNEZ UNE ÉTIQUETTE À ANALYSER</string>
+
+    <!-- Demo Bench Samples -->
+    <string name="demo_sample_cookie_title">Cookie artisanal avoine &amp; chocolat</string>
+    <string name="demo_sample_cookie_subtitle">Teste E471, lactosérum, lécithine de soja, huile de tournesol &amp; Peut contenir des fruits à coque</string>
+    <string name="demo_sample_broth_title">Cube de bouillon culinaire</string>
+    <string name="demo_sample_broth_subtitle">Teste les ambiguïtés Halal/Végan : E621, E631, gélatine, maltodextrine, carmin</string>
+    <string name="demo_sample_clean_bar_title">Barre bio avoine, olive &amp; figue</string>
+    <string name="demo_sample_clean_bar_subtitle">Alternative saine pour comparaison en rayon A/B (alertes minimales)</string>
+    <string name="demo_sample_inci_title">Crème barrière botanique INCI</string>
+    <string name="demo_sample_inci_subtitle">Teste l\'INCI cosmétique : niacinamide, squalane, parfum, phénoxyéthanol, lanoline</string>
+
+    <!-- Platform: Billing Plans & Auth Providers -->
+    <string name="plan_monthly_title">Mensuel</string>
+    <string name="plan_cadence_monthly">par mois</string>
+    <string name="plan_monthly_summary">Accès flexible mois par mois à tous les outils Pro d\'analyse d\'étiquettes.</string>
+    <string name="plan_yearly_title">Annuel</string>
+    <string name="plan_cadence_yearly">par an</string>
+    <string name="plan_yearly_badge" formatted="false">ÉCONOMISEZ 50 %</string>
+    <string name="plan_yearly_summary">Meilleur tarif pour vérifier vos courses et soins toute l\'année.</string>
+    <string name="plan_lifetime_title">À vie</string>
+    <string name="plan_cadence_lifetime">paiement unique</string>
+    <string name="plan_lifetime_badge">MEILLEUR CHOIX</string>
+    <string name="plan_lifetime_summary">Débloquez toutes les fonctions Pro définitivement en un seul achat.</string>
+
+    <string name="auth_provider_none">Hors ligne</string>
+    <string name="auth_provider_local_vault">Coffre local</string>
+    <string name="auth_provider_local_preview">Aperçu hors ligne</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-mail &amp; mot de passe</string>
+
+    <string name="auth_mode_foss_local_only">Coffre local</string>
+    <string name="auth_mode_play_cloud_sync">Synchronisation cloud</string>
+    <string name="auth_mode_play_local_preview">Aperçu hors ligne</string>
+
+    <!-- AR Overlay & Severity Badges -->
+    <string name="ar_highlight_cd">%1$s, statut %2$s. Appuyez deux fois pour inspecter.</string>
+    <string name="ar_status_avoid">À éviter</string>
+    <string name="ar_status_may_contain">Peut contenir</string>
+    <string name="ar_status_check">À vérifier</string>
+    <string name="ar_status_safe">Sûr</string>
+    <string name="badge_avoid">▲ ÉVITER</string>
+    <string name="badge_avoid_cd">Statut À éviter</string>
+    <string name="badge_may_contain">⚠ PEUT CONTENIR</string>
+    <string name="badge_may_contain_cd">Alerte Peut contenir</string>
+    <string name="badge_check">◆ VÉRIFIER</string>
+    <string name="badge_check_cd">Statut À vérifier</string>
+    <string name="badge_safe">● SÛR</string>
+    <string name="badge_safe_cd">Statut Sûr</string>
+    <string name="verdict_banner_cd">%1$s : %2$d à éviter, %3$d à vérifier, %4$d sûrs</string>
+    <string name="verdict_counts_format">▲%1$d ◆%2$d ●%3$d</string>
+
+    <!-- Inspector Sheets -->
+    <string name="inspector_pro_explainer_title">Explication claire des substances et codes E</string>
+    <string name="inspector_pro_explainer_desc">Débloquez le détail des origines (animale, végétale ou fermentation), les conseils d\'ambiguïté alimentaire et tous les alias cachés.</string>
+    <string name="ingredient_code_category_format">"%1$s  •  %2$s"</string>
+    <string name="inspector_family_triggers_title">Alertes du profil et de la famille</string>
+    <string name="member_triggers_row_format">%1$s : %2$s</string>
+    <string name="inspector_origin_explainer_title">Explication claire d\'origine et de chimie</string>
+    <string name="origin_label_format">Origine : %1$s</string>
+    <string name="inspector_ambiguity_title">Note d\'ambiguïté et de vérification</string>
+    <string name="inspector_synonyms_title">Alias et synonymes connus</string>
+    <string name="inspector_label_breakdown_title">Analyse de l\'étiquette</string>
+    <string name="inspector_structured_pro_title">Analyseur structuré multi-champs</string>
+    <string name="inspector_structured_pro_desc">Sépare automatiquement les ingrédients, mentions de traces \"Peut contenir\", portion et macronutriments dans une fiche hors ligne claire.</string>
+    <string name="inspector_cross_contact_warnings_title">⚠ Avertissements de contamination croisée / Peut contenir</string>
+    <string name="parsed_ingredients_count">Ingrédients analysés (%1$d)</string>
+    <string name="parsed_ingredients_truncated">Affichage des 80 premiers sur %1$d ingrédients analysés.</string>
+    <string name="structured_serving_macros_title">Portion et macros structurés (%1$s)</string>
+    <string name="serving_size_format">Taille de portion : %1$s</string>
+    <string name="servings_per_container_format">Portions par emballage : %1$s</string>
+    <string name="matched_ingredients_count">Ingrédients correspondants et alertes (%1$d)</string>
+
+    <!-- Scan Screen & Components -->
+    <string name="scan_source_shared_text">Texte partagé</string>
+    <string name="scan_mode_food">Alimentaire</string>
+    <string name="scan_mode_cosmetic">INCI cosmétique</string>
+    <string name="scan_cd_torch_off">Éteindre la torche</string>
+    <string name="scan_cd_torch_on">Allumer la torche</string>
+    <string name="scan_cd_resume_live">Reprendre le scan en direct</string>
+    <string name="scan_cd_freeze_frame">Figer l\'image</string>
+    <string name="scan_cd_switch_camera">Passer à la caméra en direct</string>
+    <string name="scan_cd_open_bench">Ouvrir le banc d\'essai et photos</string>
+    <string name="scan_family_sweep_members">Balayage familial (%1$d membres)</string>
+    <string name="scan_no_presets">Aucun préréglage</string>
+    <string name="scan_my_profile">Mon profil</string>
+    <string name="scan_profile_strip_format">%1$s : %2$s</string>
+    <string name="scan_sample_labels_heading" formatted="false">Étiquettes d\'exemple instantanées (100 % hors ligne)</string>
+    <string name="scan_btn_enable_camera">Activer la caméra en direct</string>
+    <string name="scan_btn_scan_photo">Scanner une photo</string>
+    <string name="scan_btn_paste_label">Coller une étiquette</string>
+    <string name="scan_cd_photo_preview">Aperçu photo de l\'étiquette scannée</string>
+    <string name="scan_cd_frozen_frame">Image figée de l\'étiquette caméra</string>
+    <string name="scan_bench_default_title">Banc d\'essai interactif</string>
+    <string name="scan_bench_empty_hint">Touchez un produit exemple ci-dessous pour tester les cadres RA en direct.</string>
+    <string name="scan_bench_tap_hint">Touchez un badge RA coloré ou une pastille ci-dessous pour inspecter</string>
+    <string name="scan_tray_empty_prompt">Pointez la caméra vers une liste d\'ingrédients ou choisissez un exemple.</string>
+    <string name="scan_chip_status_may_contain">peut contenir</string>
+    <string name="scan_chip_status_avoid">à éviter</string>
+    <string name="scan_chip_status_ambiguous">ambigu</string>
+    <string name="scan_chip_status_safe">sûr</string>
+    <string name="scan_chip_inspect_cd">Inspecter %1$s, statut %2$s</string>
+    <string name="scan_barcode_format">Code-barres : %1$s</string>
+    <string name="scan_btn_save_barcode">Enregistrer code</string>
+    <string name="scan_btn_inspect_card">Voir la fiche</string>
+    <string name="scan_btn_pin_a">Épingler A</string>
+    <string name="scan_btn_pin_b">Épingler B</string>
+    <string name="scan_paste_default_sample">Ingrédients : Farine de blé enrichie, sucre, huile de palme, lactosérum en poudre, lécithine de soja, E471, E120.\nPeut contenir : arachides.</string>
+    <string name="scan_paste_dialog_title">Coller ou saisir le texte de l\'étiquette</string>
+    <string name="scan_paste_field_label">Liste d\'ingrédients &amp; valeurs nutritionnelles</string>
+    <string name="scan_paste_btn_analyze">Analyser hors ligne</string>
+    <string name="scan_save_dialog_title">Enregistrer l\'étiquette &amp; le code-barres</string>
+    <string name="scan_field_product_name">Nom du produit</string>
+    <string name="scan_save_include_audit">Inclure dans l\'audit groupé du placard</string>
+    <string name="scan_barcode_dialog_title">Mémoriser le code-barres local</string>
+    <string name="scan_field_barcode_code">Code-barres (EAN / UPC)</string>
+    <string name="scan_field_brand_optional">Marque (facultatif)</string>
+    <string name="scan_btn_save_offline">Enregistrer hors ligne</string>
+    <string name="scan_default_grocery_label">Étiquette produit</string>
+
+    <!-- Compare Screen & Tabs -->
+    <string name="compare_tab_shelf_ab">Rayon A/B</string>
+    <string name="compare_tab_history">Historique</string>
+    <string name="compare_tab_barcodes">Codes-barres</string>
+    <string name="compare_title">Comparer &amp; labo placard</string>
+    <string name="compare_empty_history_title">Aucun scan enregistré</string>
+    <string name="compare_empty_history_subtitle">Enregistrez un produit depuis Scanner pour constituer votre audit de placard hors ligne.</string>
+    <string name="compare_empty_barcodes_title">Mémoire locale de codes-barres vide</string>
+    <string name="compare_empty_barcodes_subtitle">Enregistrez des codes-barres hors ligne pour reconnaître les marques distributeur lors des prochaines courses.</string>
+    <string name="compare_delete_scan_title">Supprimer le scan enregistré ?</string>
+    <string name="compare_delete_scan_body">Retirer \"%1$s\" de votre historique de scans hors ligne ?</string>
+    <string name="compare_delete_barcode_title">Supprimer le code-barres enregistré ?</string>
+    <string name="compare_delete_barcode_body">Oublier le code-barres local %1$s (%2$s) ?</string>
+    <string name="compare_pro_shelf_title">Comparaison côte à côte en rayon A/B</string>
+    <string name="compare_pro_shelf_desc">Épinglez deux produits dans le rayon pour comparer les allergènes cachés, mentions \"Peut contenir\" et écarts nutritionnels.</string>
+    <string name="compare_btn_load_demo_pair">Charger une paire A/B d\'exemple</string>
+    <string name="compare_btn_swap">Inverser</string>
+    <string name="compare_empty_shelf_title">Épinglez deux produits à comparer</string>
+    <string name="compare_empty_shelf_subtitle">Utilisez \"Épingler A\" et \"Épingler B\" sur l\'écran Scanner, ou touchez Charger une paire A/B d\'exemple ci-dessus.</string>
+    <string name="compare_slot_a">A</string>
+    <string name="compare_slot_b">B</string>
+    <string name="compare_shared_triggers">Alertes communes</string>
+    <string name="compare_only_in_format">Uniquement dans %1$s</string>
+    <string name="compare_macro_deltas_title">Écarts nutritionnels (macros)</string>
+    <string name="compare_macro_delta_format">%1$s → %2$s (%3$s)</string>
+    <string name="compare_slot_cd">Emplacement %1$s, %2$s : %3$d à éviter, %4$d à vérifier</string>
+    <string name="compare_slot_label">Emplacement %1$s</string>
+    <string name="compare_none">Aucun</string>
+    <string name="compare_pro_audit_title">Export d\'audit groupé du placard</string>
+    <string name="compare_pro_audit_desc">Exportez les produits sélectionnés hors ligne en Markdown, tableur CSV ou rapport PDF imprimable.</string>
+    <string name="compare_audit_summary_format">Audit du placard (%1$d cochés / %2$d total)</string>
+    <string name="compare_export_markdown">Markdown</string>
+    <string name="compare_export_csv">CSV</string>
+    <string name="compare_export_pdf">PDF imprimable</string>
+    <string name="compare_scan_verdict_cd">%1$s : %2$d à éviter, %3$d à vérifier</string>
+    <string name="compare_btn_load_a">Charger A</string>
+    <string name="compare_btn_load_b">Charger B</string>
+    <string name="compare_chip_audit">Auditer</string>
+    <string name="compare_chip_audit_cd">Inclure %1$s dans l\'audit du placard</string>
+    <string name="compare_cd_delete_scan">Supprimer le scan enregistré : %1$s</string>
+    <string name="compare_cd_delete_barcode">Supprimer le code-barres enregistré : %1$s</string>
+
+    <!-- Profiles Screen & Glossary -->
+    <string name="profiles_tab_dietary">Profils alimentaires</string>
+    <string name="profiles_tab_glossary">Codes E &amp; INCI</string>
+    <string name="glossary_filter_all">Tout</string>
+    <string name="glossary_filter_e_numbers">Codes E</string>
+    <string name="glossary_filter_allergens">Allergènes</string>
+    <string name="glossary_filter_cosmetic">INCI cosmétique</string>
+    <string name="glossary_filter_ambiguous">Ambigus</string>
+    <string name="profiles_title">Profils &amp; glossaire des additifs</string>
+    <string name="profiles_remove_dialog_title">Supprimer le profil familial ?</string>
+    <string name="profiles_remove_dialog_body">Retirer \"%1$s\" et ses préréglages alimentaires de cet appareil ?</string>
+    <string name="profiles_pro_family_title">Profils familiaux &amp; INCI illimités</string>
+    <string name="profiles_pro_family_desc">Ajoutez des profils distincts (ex. enfant sans noix/lait + parent Halal + peau sensible INCI) et surlignez les alertes par membre en un seul scan.</string>
+    <string name="profiles_family_sweep_title">Balayage familial multi-membres</string>
+    <string name="profiles_family_sweep_subtitle">Signalez les alertes pour tous les profils actifs en un seul scan.</string>
+    <string name="profiles_btn_add_member">Ajouter un membre</string>
+    <string name="profiles_toggle_on">OUI</string>
+    <string name="profiles_toggle_off">NON</string>
+    <string name="profiles_sweep_state_on">activé</string>
+    <string name="profiles_sweep_state_off">désactivé</string>
+    <string name="profiles_sweep_chip_cd">%1$s inclus dans le balayage familial : %2$s</string>
+    <string name="profiles_cd_delete_member">Supprimer %1$s</string>
+    <string name="profiles_editing_format">Édition : %1$s</string>
+    <string name="profiles_editing_hint">Touchez un préréglage alimentaire ou INCI cosmétique pour activer le surlignage RA instantané.</string>
+    <string name="profiles_watchwords_title">Mots-clés personnels à éviter</string>
+    <string name="profiles_watchwords_hint">ex. stévia, rocou, niacinamide</string>
+    <string name="profiles_cd_add_watchword">Ajouter un mot-clé</string>
+    <string name="profiles_cd_remove_watchword">Retirer le mot-clé %1$s</string>
+    <string name="glossary_indexed_count_format">%1$d codes E, allergènes &amp; synonymes INCI consultables hors ligne</string>
+    <string name="glossary_search_placeholder">Chercher E471, caséine, carmin, parfum, lanoline...</string>
+    <string name="glossary_empty_title">Aucun code E ou terme INCI trouvé</string>
+    <string name="glossary_empty_query_format">Aucune entrée ne correspond à \"%1$s\". Vérifiez l\'orthographe ou réinitialisez les filtres.</string>
+    <string name="glossary_empty_filter">Aucune entrée du catalogue ne correspond au filtre de catégorie actif.</string>
+    <string name="glossary_btn_clear_search">Effacer la recherche</string>
+    <string name="profiles_new_member_title">Nouveau profil familial</string>
+    <string name="profiles_new_member_name_label">Nom du membre (ex. Camille)</string>
+    <string name="profiles_new_member_extras_label">Mots supplémentaires à éviter (séparés par des virgules)</string>
+    <string name="glossary_ambiguity_notes_format">Notes d\'ambiguïté : %1$s</string>
+    <string name="glossary_synonyms_format">Synonymes : %1$s</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_continue_offline">Continuer sans compte (Mode hors ligne)</string>
+    <string name="auth_cd_back">Retour à ÉtiquetteRay</string>
+    <string name="auth_top_title">Compte &amp; synchronisation des profils</string>
+    <string name="auth_hero_cloud_title">Sauvegardez vos profils familiaux</string>
+    <string name="auth_hero_vault_title">Profil coffre-fort local</string>
+    <string name="auth_hero_cloud_desc">La synchronisation cloud facultative protège vos allergies et réglages INCI d\'un téléphone à l\'autre. Le scan caméra fonctionne toujours hors ligne.</string>
+    <string name="auth_hero_vault_desc" formatted="false">Cette version open-source fonctionne 100 % hors ligne, sans traqueur ni connexion cloud.</string>
+    <string name="auth_signing_in">Connexion...</string>
+    <string name="auth_continue_google">Continuer avec Google</string>
+    <string name="auth_create_account">Créer un compte</string>
+    <string name="auth_sign_in_email">Se connecter par e-mail</string>
+    <string name="auth_forgot_password">Mot de passe oublié ?</string>
+    <string name="auth_or_with_email">ou par e-mail</string>
+    <string name="auth_sign_in">Se connecter</string>
+    <string name="auth_label_display_name">Nom affiché</string>
+    <string name="auth_label_email">Adresse e-mail</string>
+    <string name="auth_label_password">Mot de passe</string>
+    <string name="auth_cd_hide_password">Masquer le mot de passe</string>
+    <string name="auth_cd_show_password">Afficher le mot de passe</string>
+    <string name="auth_reset_dialog_title">Réinitialiser le mot de passe</string>
+    <string name="auth_reset_dialog_desc">Saisissez l\'adresse e-mail de votre compte ÉtiquetteRay pour recevoir un lien de réinitialisation.</string>
+    <string name="auth_btn_send_reset">Envoyer le lien</string>
+    <string name="auth_default_vault_name">Coffre du foyer</string>
+    <string name="auth_vault_card_title" formatted="false">Coffre local 100 % hors ligne</string>
+    <string name="auth_vault_card_desc">Aucun compte e-mail ni cloud n\'est utilisé dans cette version. Personnalisez si besoin votre nom de profil local pour les audits PDF et Markdown.</string>
+    <string name="auth_label_local_profile_name">Nom du profil local</string>
+    <string name="auth_label_household_note">Note du foyer (facultatif)</string>
+    <string name="auth_btn_save_local_vault">Enregistrer le profil local</string>
+    <string name="auth_error_display_name_short">Veuillez saisir votre nom affiché (au moins 2 caractères).</string>
+    <string name="auth_error_invalid_email">Veuillez saisir une adresse e-mail valide.</string>
+    <string name="auth_error_empty_password">Veuillez saisir votre mot de passe.</string>
+    <string name="auth_error_password_short">Le mot de passe doit contenir au moins 6 caractères.</string>
+
+    <!-- Subscription & Plans Screen -->
+    <string name="plans_no_browser_error">Aucun navigateur ni application Play Store disponible pour gérer les abonnements.</string>
+    <string name="plans_choose_title">Choisissez votre offre Pro</string>
+    <string name="plans_switch_active_preview">Changer l\'aperçu actif (%1$s)</string>
+    <string name="plans_upgrade_with_plan">Passer à %1$s (%2$s)</string>
+    <string name="plans_top_title">Abonnement &amp; offres</string>
+    <string name="plans_status_pro_title">ÉtiquetteRay Pro actif</string>
+    <string name="plans_status_free_title">Offre gratuite ÉtiquetteRay</string>
+    <string name="plans_status_pro_desc">Tous les profils familiaux, le comparateur A/B, l\'analyseur structuré et les exports d\'audit sont débloqués.</string>
+    <string name="plans_status_free_desc">Le scan RA illimité et plus de 4 550 termes du glossaire hors ligne sont toujours gratuits. Passez à Pro quand vous le souhaitez pour les outils famille.</string>
+    <string name="plans_free_forever_heading">Gratuit à vie</string>
+    <string name="plans_pro_heading">Inclus dans ÉtiquetteRay Pro</string>
+    <string name="plans_free_feature_1">Surlignage RA en direct par caméra (▲ ÉVITER, ◆ VÉRIFIER, ● SÛR)</string>
+    <string name="plans_free_feature_2">Plus de 4 550 termes E100–E1521, allergènes &amp; INCI hors ligne</string>
+    <string name="plans_free_feature_3">Les 9 préréglages alimentaires &amp; cosmétiques + mots-clés perso</string>
+    <string name="plans_free_feature_4">Mémoire locale de codes-barres, vignette rapide &amp; cible de partage</string>
+    <string name="plans_pro_feature_1">Analyseur structuré multi-champs &amp; alertes \"Peut contenir\"</string>
+    <string name="plans_pro_feature_2">Profils familiaux multi-membres illimités en un seul scan</string>
+    <string name="plans_pro_feature_3">Explication claire d\'origine des codes E &amp; synonymes</string>
+    <string name="plans_pro_feature_4">Comparaison en rayon A/B côte à côte + écarts de macros</string>
+    <string name="plans_pro_feature_5">Export d\'audit de placard groupé (Markdown, CSV &amp; PDF imprimable)</string>
+    <string name="plans_btn_restore">Restaurer les achats</string>
+    <string name="plans_btn_manage">Gérer l\'abonnement</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_error_no_doc_saver">Aucun sélecteur d\'enregistrement de document disponible sur cet appareil.</string>
+    <string name="settings_error_no_file_picker">Aucun sélecteur de fichiers disponible sur cet appareil.</string>
+    <string name="settings_error_no_store_browser">Aucune boutique d\'applications ni navigateur disponible pour ouvrir la page de notation.</string>
+    <string name="settings_error_no_share_handler">Aucune feuille de partage disponible sur cet appareil.</string>
+    <string name="settings_error_no_email_app">Aucune application d\'e-mail configurée. Écrivez-nous à support@appfactory.io.</string>
+    <string name="settings_dev_title">Développeur / Aperçu</string>
+    <string name="settings_dev_cd_collapse">Réduire les options développeur</string>
+    <string name="settings_dev_cd_expand">Développer les options développeur</string>
+    <string name="settings_dev_preview_title">Mode aperçu (Gratuit ↔ Pro)</string>
+    <string name="settings_dev_preview_subtitle">Testez les fonctions Gratuit et Pro localement avant l\'activation de la facturation en boutique.</string>
+    <string name="settings_dev_channel_format">Canal : %1$s • Facturation active : %2$s • Source : %3$s</string>
+    <string name="settings_clear_cache_title">Vider le cache des scans enregistrés ?</string>
+    <string name="settings_clear_cache_body">Supprimer les %1$d scans enregistrés de l\'historique local ? Vos profils alimentaires et codes-barres mémorisés restent intacts.</string>
+    <string name="settings_clear_cache_confirm">Effacer les scans</string>
+    <string name="settings_account_cloud_title">Compte &amp; synchronisation cloud</string>
+    <string name="settings_account_cloud_desc">Connectez-vous en option avec Google ou par e-mail pour sauvegarder vos profils familiaux. Le scan d\'étiquettes fonctionne toujours hors ligne.</string>
+    <string name="settings_account_foss_desc" formatted="false">Version open-source 100 % hors ligne. Vos profils et scans restent en privé dans le stockage de l\'appareil.</string>
+    <string name="settings_btn_sign_in_create">Se connecter / Créer un compte</string>
+    <string name="settings_btn_create_local_vault">Créer un profil local</string>
+    <string name="settings_synced_profiles_format">%1$d profil(s) synchronisé(s) • %2$s</string>
+    <string name="settings_ready_sync_profiles_format">Prêt à synchroniser %1$d profil(s)</string>
+    <string name="settings_syncing">Synchronisation...</string>
+    <string name="settings_btn_sync_now">Synchroniser</string>
+    <string name="settings_btn_log_out">Se déconnecter</string>
+    <string name="settings_btn_delete_account">Supprimer le compte</string>
+    <string name="settings_sub_title">Abonnement &amp; offre</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">GRATUIT</string>
+    <string name="settings_sub_pro_desc">ÉtiquetteRay Pro est actif — Analyseur structuré, Balayage familial, Rayon A/B et Exports d\'audit débloqués.</string>
+    <string name="settings_sub_free_desc">Le scan RA en direct illimité est toujours gratuit. Comparez les offres Pro pour les profils familiaux, le comparateur A/B et les exports PDF/CSV.</string>
+    <string name="settings_btn_manage_plan">Gérer l\'offre &amp; facturation</string>
+    <string name="settings_btn_compare_plans">Comparer les offres &amp; évoluer</string>
+    <string name="settings_prefs_title">Préférences de l\'app</string>
+    <string name="settings_theme_label">Thème</string>
+    <string name="settings_default_mode_label">Mode de scan par défaut</string>
+    <string name="settings_mode_food_labels">Étiquettes alimentaires</string>
+    <string name="settings_dynamic_color_title">Habillage Material You</string>
+    <string name="settings_dynamic_color_subtitle">Utilise la teinte du fond d\'écran pour les boutons ; les cadres RA rouge/ambre/émeraude restent calibrés.</string>
+    <string name="settings_haptics_title">Vibration sur alerte allergène</string>
+    <string name="settings_haptics_subtitle">Retour haptique net lorsqu\'un scan en direct détecte un élément À éviter.</string>
+    <string name="settings_autosave_title">Enregistrement auto de l\'historique</string>
+    <string name="settings_autosave_subtitle">Conserve une trace locale hors ligne lors du scan de codes-barres.</string>
+    <string name="settings_data_privacy_title">Données &amp; confidentialité</string>
+    <string name="settings_btn_export_json">Exporter JSON</string>
+    <string name="settings_btn_restore_json">Restaurer JSON</string>
+    <string name="settings_btn_clear_scans_count">Effacer scans (%1$d)</string>
+    <string name="settings_data_privacy_disclaimer" formatted="false">ÉtiquetteRay fonctionne 100 % sur l\'appareil, sans pub ni traqueur. Les classifications sont purement informatives — vérifiez toujours l\'emballage physique en cas d\'allergie sévère.</string>
+    <string name="settings_about_title">À propos d\'ÉtiquetteRay</string>
+    <string name="settings_btn_rate_app">Noter l\'app</string>
+    <string name="settings_btn_send_feedback">Envoyer un avis</string>
+    <string name="settings_version_format">Version %1$s • %2$s</string>
+
+    <!-- Legal, Logout, Delete Account & External Actions -->
+    <string name="legal_privacy_title">Politique de confidentialité</string>
+    <string name="legal_privacy_p1" formatted="false">Scan local d\'abord : l\'OCR caméra, le décodage de codes-barres, la détection d\'ingrédients et le catalogue de plus de 4 550 termes s\'exécutent à 100 % sur votre appareil. Les images caméra ne quittent jamais votre téléphone.</string>
+    <string name="legal_privacy_p2">Zéro pub &amp; zéro traqueur : ÉtiquetteRay ne contient aucun SDK publicitaire, aucune analyse comportementale et aucune bibliothèque de suivi tierce.</string>
+    <string name="legal_privacy_p3_foss">Mode hors ligne open-source : cette version FOSS ne déclare aucune permission Internet. Les scans enregistrés, profils familiaux et sauvegardes JSON restent exclusivement sur l\'appareil.</string>
+    <string name="legal_privacy_p3_play">Synchronisation cloud facultative (version Play) : la connexion à un compte est strictement optionnelle. Si vous vous connectez avec Google ou par e-mail, seuls vos profils alimentaires familiaux sont synchronisés vers votre espace cloud ÉtiquetteRay isolé (base de données : label-ray). Vous pouvez vous déconnecter ou supprimer définitivement votre compte et vos données synchronisées à tout moment dans les Réglages.</string>
+    <string name="legal_privacy_p4">Contrôle du stockage local : vous pouvez exporter vos profils et votre historique en JSON, vider le cache des scans ou supprimer votre compte directement depuis les Réglages.</string>
+    <string name="legal_terms_title">Conditions d\'utilisation</string>
+    <string name="legal_terms_p1">Usage informatif uniquement : ÉtiquetteRay propose le surlignage d\'ingrédients, l\'explication des codes E et l\'organisation alimentaire à titre pratique uniquement. Ce n\'est PAS un dispositif médical, un test clinique d\'allergie ni une certification religieuse.</string>
+    <string name="legal_terms_p2">Responsabilité de vérification : la reconnaissance OCR peut être altérée par l\'éclairage, les reflets, les emballages courbes ou la qualité d\'impression, et les fabricants peuvent modifier leurs recettes à tout moment. Vérifiez toujours l\'étiquette physique avant d\'acheter ou de consommer.</string>
+    <string name="legal_terms_p3">Offres &amp; licence : le scan principal, la recherche dans le glossaire et les préréglages sont gratuits sans compte. Les fonctions Pro débloquent des outils de confort optionnels. Le code source d\'ÉtiquetteRay est sous licence Apache License 2.0.</string>
+    <string name="legal_licenses_title">Licences open-source</string>
+    <string name="legal_licenses_p1">ÉtiquetteRay — Apache License 2.0</string>
+    <string name="legal_licenses_p2">Jetpack Compose, Material 3, CameraX, Room, DataStore &amp; Navigation — Apache License 2.0</string>
+    <string name="legal_licenses_p3">Polices Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+    <string name="legal_licenses_p4_foss">Tesseract4Android, tessdata_fast (eng) &amp; ZXing Core — Apache License 2.0</string>
+    <string name="legal_licenses_p4_play">Kotlinx Serialization &amp; Coroutines — Apache License 2.0</string>
+    <string name="settings_logout_title">Se déconnecter du compte ?</string>
+    <string name="settings_logout_body">Vos scans enregistrés, codes-barres locaux et profils alimentaires restent en sécurité sur cet appareil. La synchronisation cloud sera suspendue jusqu\'à votre prochaine connexion.</string>
+    <string name="settings_delete_account_title_step1">Supprimer le compte ?</string>
+    <string name="settings_delete_account_title_step2">Confirmer la suppression définitive</string>
+    <string name="settings_delete_account_body_step1">La suppression de votre compte efface définitivement votre identifiant ÉtiquetteRay et tous les profils familiaux synchronisés dans le cloud. Les scans locaux restent sur votre téléphone sauf si vous les effacez.</string>
+    <string name="settings_delete_account_body_step2">Cette action est irréversible. Votre sauvegarde cloud des profils et vos identifiants de connexion seront définitivement effacés immédiatement.</string>
+    <string name="settings_deleting">Suppression...</string>
+    <string name="settings_delete_permanently">Supprimer définitivement</string>
+    <string name="settings_reauth_title">Confirmez votre connexion</string>
+    <string name="settings_reauth_account_format">Compte : %1$s</string>
+    <string name="settings_reauth_current_password">Mot de passe actuel</string>
+    <string name="settings_reauth_verifying">Vérification...</string>
+    <string name="settings_reauth_verify_google">Vérifier avec Google</string>
+    <string name="settings_reauth_verify_delete">Vérifier &amp; supprimer</string>
+    <string name="share_app_text">Vérifiez les étiquettes alimentaires et cosmétiques hors ligne avec ÉtiquetteRay : %1$s</string>
+    <string name="share_app_subject">ÉtiquetteRay — Scanner d\'ingrédients</string>
+    <string name="share_app_chooser">Partager ÉtiquetteRay</string>
+    <string name="feedback_email_subject">Avis sur ÉtiquetteRay (v%1$s)</string>
+</resources>

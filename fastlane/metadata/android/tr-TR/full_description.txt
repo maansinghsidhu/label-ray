@@ -1,0 +1,28 @@
+Zorunlu hesap, bulut sorgusu ve reklam olmadan, çevrimdışı canlı kamera AR vurgulama ile gıda ve kozmetik içerik etiketlerini gerçek zamanlı tarayın.
+Market ışığı altında bile alerjenleri, E-kodlarını ve diyet çakışmalarını anında yakalamak için kameranızı herhangi bir gıda ambalajına veya INCI listesine doğrultun.
+Yerleşik 4.550+ aranabilir terim kataloğu (703 temel kayıt) sayesinde %100 çevrimdışı çalışır; market markalı, ithal ve barkodsuz ürünler bile anında taranır.
+
+ÜCRETSİZ ÖZELLİKLER
+- Canlı AR Kırmızı / Kehribar / Yeşil Vurgulama: Çerçeveler net renkleri erişilebilir şekil rozetleriyle birleştirir (KAÇIN, KONTROL ET, GÜVENLİ ve kesik çizgili İÇEREBİLİR uyarıları).
+- 4.550+ Terim & Room FTS5 Sözlüğü: 703 E100–E1521 katkı maddesi, gizli alerjen eş anlamlıları ve kozmetik INCI bileşikleri arasında anında çevrimdışı arama.
+- Diyet ve INCI Ön Ayarları: Vegan, Helal Kontrolü, Glutensiz, Kuruyemiş, Süt Ürünü, Soya, Susam, Tohum Yağı, Parfüm/Sülfat filtreleri ve özel kaçınılacaklar listesi.
+- Gıda ve Kozmetik INCI Modları: Gıda içindekiler ve cilt bakım INCI listeleri arasında hızlıca geçiş yapın.
+- Barkod Belleği ve Fotoğraf Tezgahı: Barkodları yerelde saklayın, fotoğrafları inceleyin, metin yapıştırın veya örnek etiketleri deneyin.
+- Android Yerel Özellikler: "Quick Label Check" Hızlı Ayarlar karesi, Uygulama Kısayolları ("Gıda Tara", "Kozmetik INCI Tara", "Profil Değiştir") ve Android Paylaş Hedefi.
+- Material 3 ve Dokunsal Geri Bildirim: Sıcak Botanik Parşömen (açık) ve Derin Arduvaz Orman (koyu) temaları, isteğe bağlı Material You ve alerjen titreşimi.
+
+PRO ÖZELLİKLER (%100 CİHAZ İÇİNDE)
+- Çoklu Alan Ayrıştırıcı: İçindekileri, "İçerebilir" çapraz bulaşma ifadelerini, alerjenleri ve besin değeri satırlarını ayırır.
+- Çok Üyeli Aile Profilleri: Tek taramayla sınırsız aile profilini (alerjiler, Helal, hassas cilt INCI) üye bazlı tetikleyici dökümüyle kontrol edin.
+- Yalın Dilde E-Kodu Açıklayıcı: E-kodları ve kimyasal eş anlamlıların kökenini, işlevini ve diyet bağlamını inceleyicide görün.
+- Rafta A/B Karşılaştırma: İki ürünü içerik tetikleyicileri, çapraz bulaşma ve makro farkları açısından yan yana kıyaslayın.
+- Kiler Denetimi Dışa Aktarma: Taramaları Android Paylaş üzerinden Markdown, CSV veya yazdırılabilir PDF olarak dışa aktarın.
+- Esnek Planlar: Reklamsız Aylık, Yıllık veya Ömür Boyu seçenekleri Ayarlar'dan kolayca yönetin.
+
+GİZLİLİK VE VERİ KONTROLÜ
+- Sıfır reklam, sıfır izleyici, sıfır analitik ve sıfır zorunlu kayıt.
+- Açık kaynaklı FOSS derlemeleri internet izni istemez ve Tesseract OCR (Apache-2.0) ile ZXing'i cihaz içinde çalıştırır; geçmiş ve profiller %100 telefonunuzda kalır.
+- Google Play derlemeleri de varsayılan olarak çevrimdışı yerel depolama kullanır; isteğe bağlı Google veya E-posta girişiyle profilleri cihazlar arasında eşitleyebilir, tek dokunuşla çıkış, iki adımlı hesap silme, JSON yedekleme/geri yükleme ve yerleşik Gizlilik Politikası ile Şartlar'a erişebilirsiniz.
+
+BİLGİLENDİRME UYARISI
+LabelRay yalnızca bilgilendirme ve düzenleme aracıdır — tıbbi cihaz, klinik alerji testi veya dini sertifikasyon kurumu DEĞİLDİR. OCR doğruluğu parlama, kıvrımlı ambalaj veya baskı kalitesinden etkilenebilir ve formüller haber verilmeden değişebilir. Özellikle şiddetli alerjilerde tüketim veya kullanım öncesi daima fiziksel ambalajı kontrol edin.

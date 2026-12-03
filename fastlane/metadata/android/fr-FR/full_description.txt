@@ -1,0 +1,28 @@
+Scannez les étiquettes alimentaires et cosmétiques en temps réel par surlignage AR hors ligne — sans compte obligatoire, sans cloud et sans pub.
+Visez n'importe quel emballage ou liste INCI pour repérer allergènes, numéros E et incompatibilités en une fraction de seconde sous l'éclairage du rayon.
+Fonctionne 100 % hors ligne grâce à un catalogue intégré de 4 550+ termes (703 entrées canoniques), idéal pour marques propres, produits importés ou sans code-barres.
+
+FONCTIONNALITÉS GRATUITES
+- Surlignage AR Rouge / Ambre / Vert : Cadres temps réel associant couleurs nettes et badges de forme accessibles (ÉVITER, VÉRIFIER, SÛR, plus avis pointillés PEUT CONTENIR).
+- 4 550+ termes & glossaire Room FTS5 : Recherche plein texte hors ligne dans 703 additifs E100–E1521, synonymes d'allergènes et composés INCI.
+- Préréglages alimentaires & INCI : Filtres en un appui pour Végan, Halal, Sans Gluten, Fruits à Coque, Lait, Soja, Sésame, Huiles de Graines, INCI Sans Parfum ni Sulfates + liste personnalisée.
+- Modes Alimentaire & INCI : Basculez instantanément entre listes alimentaires et listes INCI cosmétiques.
+- Codes-barres locaux & banc photo : Enregistrez des codes-barres, inspectez des photos, collez du texte ou testez des étiquettes interactives.
+- Atouts natifs Android : Tuile rapide « Quick Label Check », raccourcis (« Scanner un aliment », « Scanner INCI », « Changer de profil ») et cible de partage Android.
+- Material 3 & haptique : Thèmes Parchemin Botanique (clair) et Forêt Ardoise (sombre), Material You optionnel et vibrations contrôlées sur alerte.
+
+FONCTIONNALITÉS PRO (100 % SUR L'APPAREIL)
+- Analyseur multichamps : Sépare ingrédients, mentions « Peut contenir », allergènes et valeurs nutritionnelles.
+- Profils familiaux : Un seul balayage vérifie un nombre illimité de profils (allergies, Halal, peau sensible INCI) avec détail par membre.
+- Explicateur des numéros E : Origine, rôle et contexte alimentaire clairs des numéros E et synonymes chimiques dans l'inspecteur.
+- Comparaison A/B en rayon : Comparez deux produits côte à côte sur les alertes, traces croisées et écarts nutritionnels.
+- Export d'audit : Exportez scans et bilans en Markdown, CSV ou PDF imprimable via le menu Partager.
+- Formules flexibles : Accès Mensuel, Annuel ou À vie sans publicité, gérable depuis les Paramètres.
+
+CONFIDENTIALITÉ ET CONTRÔLE DES DONNÉES
+- Zéro publicité, zéro traceur, zéro analytique et zéro inscription obligatoire.
+- Les builds FOSS sans permission internet tournent 100 % en local avec Tesseract OCR (Apache-2.0) et ZXing ; historique et profils restent sur votre appareil.
+- Les builds Google Play privilégient aussi le stockage local ; la connexion optionnelle Google ou E-mail synchronise les profils familiaux entre appareils, avec déconnexion rapide, suppression de compte en deux étapes, sauvegarde JSON locale et Politique de confidentialité & CGU intégrées.
+
+AVERTISSEMENT INFORMATIF
+LabelRay est un outil informatif et organisationnel — NI dispositif médical, NI test d'allergie, NI certification religieuse. La précision OCR dépend des reflets, de l'emballage et de l'impression, et les formules peuvent changer sans préavis. Vérifiez toujours l'emballage physique avant usage ou consommation, surtout en cas d'allergie sévère.
