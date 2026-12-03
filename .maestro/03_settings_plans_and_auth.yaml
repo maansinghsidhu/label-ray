@@ -12,6 +12,7 @@ appId: io.appfactory.labelray
     visible: "Subscription & Plan"
     timeout: 10000
 - assertVisible: "Settings"
+- takeScreenshot: maestro-artifacts/06_settings
 - scrollUntilVisible:
     element: "Compare Plans & Upgrade"
     direction: DOWN
@@ -21,6 +22,7 @@ appId: io.appfactory.labelray
     visible: "Subscription & Plans"
     timeout: 10000
 - assertVisible: "Subscription & Plans"
+- takeScreenshot: maestro-artifacts/07_subscription_plans
 - scrollUntilVisible:
     element: "Lifetime"
     direction: DOWN

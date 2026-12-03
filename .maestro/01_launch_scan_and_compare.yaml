@@ -10,6 +10,7 @@ appId: io.appfactory.labelray
 - assertVisible: "Scan"
 - assertVisible: "Food"
 - assertVisible: "Cosmetic INCI"
+- takeScreenshot: maestro-artifacts/01_scan_home
 - tapOn: "Cosmetic INCI"
 - tapOn: "Food"
 - scrollUntilVisible:
@@ -25,8 +26,10 @@ appId: io.appfactory.labelray
     visible: "Inspect Card"
     timeout: 15000
 - assertVisible: "Inspect Card"
+- takeScreenshot: maestro-artifacts/02_scan_result
 - tapOn: "Compare"
 - extendedWaitUntil:
     visible: "Compare & Pantry Lab"
     timeout: 10000
 - assertVisible: "Compare & Pantry Lab"
+- takeScreenshot: maestro-artifacts/03_compare_lab

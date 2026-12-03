@@ -11,6 +11,7 @@ import io.appfactory.labelray.domain.session.ActiveLabelSession
 import io.appfactory.labelray.platform.AccountAuthRepository
 import io.appfactory.labelray.platform.EntitlementRepository
 import io.appfactory.labelray.platform.FlavorPlatformFactory
+import io.appfactory.labelray.platform.InAppReviewHelper
 import io.appfactory.labelray.platform.LabelVisionEngine
 import io.appfactory.labelray.platform.LocalPreviewEntitlementRepository
 
@@ -44,6 +45,9 @@ class AppContainer(context: Context) {
     }
     val visionEngine: LabelVisionEngine by lazy {
         FlavorPlatformFactory.createLabelVisionEngine(appContext)
+    }
+    val inAppReviewHelper: InAppReviewHelper by lazy {
+        FlavorPlatformFactory.createInAppReviewHelper()
     }
     val activeSession: ActiveLabelSession by lazy { ActiveLabelSession() }
 

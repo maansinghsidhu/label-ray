@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.labelray.BuildConfig
 import io.appfactory.labelray.R
 import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.AppTier
@@ -202,14 +203,16 @@ private fun SettingsContentList(
             )
         }
         item { SettingsAboutGrowthItem(onOpenLicenses = onOpenLicenses, onShowSnackbar = onShowSnackbar) }
-        item {
-            DeveloperPreviewSectionCard(
-                expanded = developerExpanded,
-                tier = state.tier,
-                isBillingLive = state.isBillingLive,
-                onToggleExpanded = onToggleDeveloper,
-                onToggleProPreview = { onAction(SettingsAction.ToggleProPreview(it)) },
-            )
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            item {
+                DeveloperPreviewSectionCard(
+                    expanded = developerExpanded,
+                    tier = state.tier,
+                    isBillingLive = state.isBillingLive,
+                    onToggleExpanded = onToggleDeveloper,
+                    onToggleProPreview = { onAction(SettingsAction.ToggleProPreview(it)) },
+                )
+            }
         }
         item { Spacer(modifier = Modifier.padding(bottom = 16.dp)) }
     }

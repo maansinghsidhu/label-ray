@@ -11,4 +11,6 @@ object FlavorPlatformFactory {
     fun createLabelVisionEngine(
         @Suppress("UNUSED_PARAMETER") context: Context,
     ): LabelVisionEngine = PlayMlKitVisionEngine()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

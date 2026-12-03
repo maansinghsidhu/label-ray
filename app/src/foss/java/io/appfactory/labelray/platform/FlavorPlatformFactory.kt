@@ -12,4 +12,6 @@ object FlavorPlatformFactory {
         val appContext = context.applicationContext
         return FossLabelVisionEngine(appContext)
     }
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }
