@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -33,6 +34,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -40,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.appfactory.labelray.R
@@ -72,34 +75,36 @@ fun ArHighlightOverlay(
             .sortedByDescending { priorityOrder(it.severity) }
             .flatMap { match -> match.boxes.take(3).map { box -> match to box } }
 
-    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        val density = LocalDensity.current
-        val widthPx = with(density) { maxWidth.toPx() }.takeIf { it.isFinite() && it > 0f } ?: 0f
-        val heightPx = with(density) { maxHeight.toPx() }.takeIf { it.isFinite() && it > 0f } ?: 0f
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+            val density = LocalDensity.current
+            val widthPx = with(density) { maxWidth.toPx() }.takeIf { it.isFinite() && it > 0f } ?: 0f
+            val heightPx = with(density) { maxHeight.toPx() }.takeIf { it.isFinite() && it > 0f } ?: 0f
 
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            if (size.width <= 0f || size.height <= 0f) return@Canvas
-            if (isScanningActive) {
-                drawScanLaserLine(semantic, scanLineFraction)
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                if (size.width <= 0f || size.height <= 0f) return@Canvas
+                if (isScanningActive) {
+                    drawScanLaserLine(semantic, scanLineFraction)
+                }
+                drawHudCornerBrackets(cornerBracketColor)
+                for ((match, normBox) in boxItems) {
+                    drawHighlightBox(
+                        match = match,
+                        normBox = normBox,
+                        boxColor = severityColor(match.severity, semantic),
+                        isSelected = match.id == selectedHighlightId,
+                    )
+                }
             }
-            drawHudCornerBrackets(cornerBracketColor)
-            for ((match, normBox) in boxItems) {
-                drawHighlightBox(
-                    match = match,
-                    normBox = normBox,
-                    boxColor = severityColor(match.severity, semantic),
-                    isSelected = match.id == selectedHighlightId,
+
+            if (widthPx > 0f && heightPx > 0f) {
+                ArTapTargetsLayer(
+                    boxItems = boxItems,
+                    dimensionsPx = widthPx to heightPx,
+                    selectedHighlightId = selectedHighlightId,
+                    onSelectHighlight = onSelectHighlight,
                 )
             }
-        }
-
-        if (widthPx > 0f && heightPx > 0f) {
-            ArTapTargetsLayer(
-                boxItems = boxItems,
-                dimensionsPx = widthPx to heightPx,
-                selectedHighlightId = selectedHighlightId,
-                onSelectHighlight = onSelectHighlight,
-            )
         }
     }
 }

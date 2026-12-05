@@ -23,7 +23,7 @@ appId: io.appfactory.labelray
 
 - tapOn: "Food"
 - extendedWaitUntil:
-    visible: "5012345678900"
+    visible: ".*5012345678900.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/03_scan_mode_food
 
@@ -33,7 +33,7 @@ appId: io.appfactory.labelray
     timeout: 10000
 - tapOn: "Savory Pantry Broth Cube"
 - extendedWaitUntil:
-    visible: "4009876543211"
+    visible: ".*4009876543211.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/04_scan_sample_broth
 
@@ -43,7 +43,7 @@ appId: io.appfactory.labelray
     timeout: 10000
 - tapOn: "Botanical Barrier Cream INCI"
 - extendedWaitUntil:
-    visible: "3600550998877"
+    visible: ".*3600550998877.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/05_scan_sample_inci
 
@@ -68,7 +68,7 @@ appId: io.appfactory.labelray
     timeout: 10000
 - tapOn: "Artisan Oat & Choco Cookie"
 - extendedWaitUntil:
-    visible: "5012345678900"
+    visible: ".*5012345678900.*"
     timeout: 10000
 
 - scrollUntilVisible:
@@ -85,9 +85,13 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/07_scan_barcode_saved
 
-- tapOn: "E471"
+- scrollUntilVisible:
+    element: "Inspect Card"
+    direction: DOWN
+    timeout: 10000
+- tapOn: ".*Whey.*"
 - extendedWaitUntil:
-    visible: "Mono- and Diglycerides of Fatty Acids"
+    visible: "Whey Powder"
     timeout: 10000
 - assertVisible: "Explore LabelRay Pro"
 - takeScreenshot: maestro-artifacts/buttons/08_scan_ingredient_sheet
@@ -104,9 +108,11 @@ appId: io.appfactory.labelray
 - back
 
 - extendedWaitUntil:
-    visible: "Save"
+    visible: "Inspect Card"
     timeout: 10000
-- tapOn: "Save"
+- tapOn:
+    text: "Save"
+    below: ".*Whey.*"
 - extendedWaitUntil:
     visible: "Save Label & Barcode Memory"
     timeout: 10000
@@ -120,6 +126,10 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/10_scan_saved_to_history
 
+- scrollUntilVisible:
+    element: "Pin A"
+    direction: DOWN
+    timeout: 10000
 - tapOn: "Pin A"
 - extendedWaitUntil:
     visible: "Pinned to Compare Slot A."
@@ -132,7 +142,7 @@ appId: io.appfactory.labelray
     timeout: 10000
 - tapOn: "Organic Olive & Fig Oat Bar"
 - extendedWaitUntil:
-    visible: "7290011223344"
+    visible: ".*7290011223344.*"
     timeout: 10000
 - scrollUntilVisible:
     element: "Pin B"

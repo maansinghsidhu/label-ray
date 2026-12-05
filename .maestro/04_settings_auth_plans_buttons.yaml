@@ -207,9 +207,9 @@ appId: io.appfactory.labelray
 - back
 
 - extendedWaitUntil:
-    visible: "E471"
+    visible: ".*Whey.*"
     timeout: 10000
-- tapOn: "E471"
+- tapOn: ".*Whey.*"
 - extendedWaitUntil:
     visible: "Plain-English Chemical & Origin Explainer"
     timeout: 10000

@@ -179,6 +179,15 @@ private fun CameraToolbarIcons(
     }
 }
 
+/** Resolves the seeded default profile name to a localized label when displayed. */
+@Composable
+internal fun localizedProfileName(rawName: String?): String =
+    if (rawName.isNullOrBlank() || rawName == "My Profile") {
+        stringResource(R.string.scan_my_profile)
+    } else {
+        rawName
+    }
+
 @Composable
 private fun ScanProfileStrip(
     state: ScanUiState,
@@ -194,7 +203,7 @@ private fun ScanProfileStrip(
                 presetLabels
                     .joinToString(" · ")
                     .ifEmpty { stringResource(R.string.scan_no_presets) }
-            val profileName = profile?.name ?: stringResource(R.string.scan_my_profile)
+            val profileName = localizedProfileName(profile?.name)
             stringResource(R.string.scan_profile_strip_format, profileName, presetText)
         }
 

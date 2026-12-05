@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_ID="io.appfactory.labelray"
-mkdir -p maestro-artifacts/buttons maestro-artifacts/i18n
+mkdir -p maestro-artifacts/buttons maestro-artifacts/i18n .maestro/maestro-artifacts/buttons
 
 echo "Installing Maestro CLI..."
 curl -Ls "https://get.maestro.mobile.dev" | bash
@@ -34,6 +34,9 @@ else
 fi
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
+# Collect any Maestro-captured button screenshots written relative to .maestro/ or debug output
+find . -type f -path "*buttons/*.png" ! -path "./maestro-artifacts/buttons/*" -exec cp {} maestro-artifacts/buttons/ \; || true
+echo "Collected button screenshots: $(ls -1 maestro-artifacts/buttons | wc -l)"
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true
 sleep 2
@@ -104,16 +107,17 @@ done
 
 adb shell cmd locale set-app-locales "$APP_ID" --locales "" || true
 
+# Install Pillow if missing before contact sheet generation
+python3 -c "import PIL" 2>/dev/null || \
+  python3 -m pip install --quiet --break-system-packages pillow || \
+  python3 -m pip install --quiet pillow || \
+  (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil) || true
+
 # Build contact sheets while preserving all individual full-res PNGs
 python3 - << 'PYEOF'
-import math, subprocess, sys
+import math
 from pathlib import Path
-
-try:
-    from PIL import Image, ImageDraw
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "pillow"])
-    from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw
 
 def make_contact_sheet(src_dir: Path, out_path: Path, cols: int = 5):
     imgs = sorted(src_dir.glob("*.png"))

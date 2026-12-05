@@ -77,7 +77,7 @@ appId: io.appfactory.labelray
 
 - tapOn: "Barcodes"
 - extendedWaitUntil:
-    visible: "5012345678900"
+    visible: ".*5012345678900.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/32_compare_barcodes
 
