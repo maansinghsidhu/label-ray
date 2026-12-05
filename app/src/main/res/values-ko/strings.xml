@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">이 기기에서 사용할 수 있는 파일 선택 앱이 없습니다.</string>
     <string name="settings_error_no_store_browser">평점 페이지를 열 앱 스토어 또는 브라우저가 없습니다.</string>
     <string name="settings_error_no_share_handler">이 기기에서 공유 시트를 처리할 수 있는 앱이 없습니다.</string>
-    <string name="settings_error_no_email_app">이메일 앱이 설정되어 있지 않습니다. support@appfactory.io 로 문의해 주세요.</string>
+    <string name="settings_error_no_email_app">이메일 앱이 설정되어 있지 않습니다. maanindersinghsidhu@gmail.com 로 문의해 주세요.</string>
     <string name="settings_dev_title">개발자 / 미리보기</string>
     <string name="settings_dev_cd_collapse">개발자 옵션 접기</string>
     <string name="settings_dev_cd_expand">개발자 옵션 펼치기</string>

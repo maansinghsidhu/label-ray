@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">Aucun sélecteur de fichiers disponible sur cet appareil.</string>
     <string name="settings_error_no_store_browser">Aucune boutique d\'applications ni navigateur disponible pour ouvrir la page de notation.</string>
     <string name="settings_error_no_share_handler">Aucune feuille de partage disponible sur cet appareil.</string>
-    <string name="settings_error_no_email_app">Aucune application d\'e-mail configurée. Écrivez-nous à support@appfactory.io.</string>
+    <string name="settings_error_no_email_app">Aucune application d\'e-mail configurée. Écrivez-nous à maanindersinghsidhu@gmail.com.</string>
     <string name="settings_dev_title">Développeur / Aperçu</string>
     <string name="settings_dev_cd_collapse">Réduire les options développeur</string>
     <string name="settings_dev_cd_expand">Développer les options développeur</string>

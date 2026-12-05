@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">Tidak ada pemilih file yang tersedia di perangkat ini.</string>
     <string name="settings_error_no_store_browser">Tidak ada toko aplikasi atau peramban yang tersedia untuk membuka halaman penilaian.</string>
     <string name="settings_error_no_share_handler">Tidak ada penangan lembar berbagi yang tersedia di perangkat ini.</string>
-    <string name="settings_error_no_email_app">Tidak ada aplikasi email yang dikonfigurasi. Hubungi kami di support@appfactory.io.</string>
+    <string name="settings_error_no_email_app">Tidak ada aplikasi email yang dikonfigurasi. Hubungi kami di maanindersinghsidhu@gmail.com.</string>
     <string name="settings_dev_title">Pengembang / Pratinjau</string>
     <string name="settings_dev_cd_collapse">Ciutkan opsi pengembang</string>
     <string name="settings_dev_cd_expand">Luaskan opsi pengembang</string>

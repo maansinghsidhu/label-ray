@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">No hay selector de archivos disponible en este dispositivo.</string>
     <string name="settings_error_no_store_browser">No hay tienda de aplicaciones ni navegador disponible para abrir la valoración.</string>
     <string name="settings_error_no_share_handler">No hay función de compartir disponible en este dispositivo.</string>
-    <string name="settings_error_no_email_app">No hay aplicación de correo configurada. Escríbenos a support@appfactory.io.</string>
+    <string name="settings_error_no_email_app">No hay aplicación de correo configurada. Escríbenos a maanindersinghsidhu@gmail.com.</string>
     <string name="settings_dev_title">Desarrollador / Vista previa</string>
     <string name="settings_dev_cd_collapse">Contraer opciones de desarrollador</string>
     <string name="settings_dev_cd_expand">Expandir opciones de desarrollador</string>

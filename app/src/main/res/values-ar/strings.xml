@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">لا يتوفر منتقي ملفات على هذا الجهاز.</string>
     <string name="settings_error_no_store_browser">لا يتوفر متجر تطبيقات أو متصفح لفتح صفحة التقييم.</string>
     <string name="settings_error_no_share_handler">لا يتوفر معالج لمربع المشاركة على هذا الجهاز.</string>
-    <string name="settings_error_no_email_app">لم يتم إعداد تطبيق بريد إلكتروني. تواصل معنا عبر support@appfactory.io.</string>
+    <string name="settings_error_no_email_app">لم يتم إعداد تطبيق بريد إلكتروني. تواصل معنا عبر maanindersinghsidhu@gmail.com.</string>
     <string name="settings_dev_title">المطوّر / المعاينة</string>
     <string name="settings_dev_cd_collapse">طي خيارات المطوّر</string>
     <string name="settings_dev_cd_expand">توسيع خيارات المطوّر</string>

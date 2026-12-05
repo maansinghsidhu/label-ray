@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">この端末にはファイル選択アプリがありません。</string>
     <string name="settings_error_no_store_browser">評価ページを開くアプリストアまたはブラウザがありません。</string>
     <string name="settings_error_no_share_handler">この端末には共有シートに対応するアプリがありません。</string>
-    <string name="settings_error_no_email_app">メールアプリが設定されていません。support@appfactory.io までご連絡ください。</string>
+    <string name="settings_error_no_email_app">メールアプリが設定されていません。maanindersinghsidhu@gmail.com までご連絡ください。</string>
     <string name="settings_dev_title">開発者／プレビュー</string>
     <string name="settings_dev_cd_collapse">開発者オプションを折りたたむ</string>
     <string name="settings_dev_cd_expand">開発者オプションを展開する</string>

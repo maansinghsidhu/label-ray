@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">Auf diesem Gerät ist keine Dateiauswahl verfügbar.</string>
     <string name="settings_error_no_store_browser">Kein App-Store oder Browser zum Öffnen der Bewertungsseite verfügbar.</string>
     <string name="settings_error_no_share_handler">Auf diesem Gerät ist keine Teilen-Funktion verfügbar.</string>
-    <string name="settings_error_no_email_app">Keine E-Mail-App eingerichtet. Erreiche uns unter support@appfactory.io.</string>
+    <string name="settings_error_no_email_app">Keine E-Mail-App eingerichtet. Erreiche uns unter maanindersinghsidhu@gmail.com.</string>
     <string name="settings_dev_title">Entwickler / Vorschau</string>
     <string name="settings_dev_cd_collapse">Entwickleroptionen einklappen</string>
     <string name="settings_dev_cd_expand">Entwickleroptionen ausklappen</string>

@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">此设备上没有可用的文件选择器。</string>
     <string name="settings_error_no_store_browser">没有可用于打开评分页面的应用商店或浏览器。</string>
     <string name="settings_error_no_share_handler">此设备上没有可用于处理分享面板的应用。</string>
-    <string name="settings_error_no_email_app">未配置电子邮件应用。请联系 support@appfactory.io。</string>
+    <string name="settings_error_no_email_app">未配置电子邮件应用。请联系 maanindersinghsidhu@gmail.com。</string>
     <string name="settings_dev_title">开发者 / 预览</string>
     <string name="settings_dev_cd_collapse">收起开发者选项</string>
     <string name="settings_dev_cd_expand">展开开发者选项</string>

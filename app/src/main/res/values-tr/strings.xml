@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">Bu cihazda dosya seçici bulunmuyor.</string>
     <string name="settings_error_no_store_browser">Puanlama sayfasını açmak için uygulama mağazası veya tarayıcı bulunamadı.</string>
     <string name="settings_error_no_share_handler">Bu cihazda paylaşım aracı bulunmuyor.</string>
-    <string name="settings_error_no_email_app">Yapılandırılmış e-posta uygulaması yok. Bize support@appfactory.io adresinden ulaşın.</string>
+    <string name="settings_error_no_email_app">Yapılandırılmış e-posta uygulaması yok. Bize maanindersinghsidhu@gmail.com adresinden ulaşın.</string>
     <string name="settings_dev_title">Geliştirici / Önizleme</string>
     <string name="settings_dev_cd_collapse">Geliştirici seçeneklerini daralt</string>
     <string name="settings_dev_cd_expand">Geliştirici seçeneklerini genişlet</string>

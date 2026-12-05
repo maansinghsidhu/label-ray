@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">No file picker available on this device.</string>
     <string name="settings_error_no_store_browser">No app store or browser available to open rating page.</string>
     <string name="settings_error_no_share_handler">No share sheet handler available on this device.</string>
-    <string name="settings_error_no_email_app">No email app configured. Reach us at support@appfactory.io.</string>
+    <string name="settings_error_no_email_app">No email app configured. Reach us at maanindersinghsidhu@gmail.com.</string>
     <string name="settings_dev_title">Developer / Preview</string>
     <string name="settings_dev_cd_collapse">Collapse developer options</string>
     <string name="settings_dev_cd_expand">Expand developer options</string>

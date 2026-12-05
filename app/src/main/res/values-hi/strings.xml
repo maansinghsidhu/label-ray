@@ -365,7 +365,7 @@
     <string name="settings_error_no_file_picker">इस डिवाइस पर कोई फ़ाइल पिकर उपलब्ध नहीं है।</string>
     <string name="settings_error_no_store_browser">रेटिंग पृष्ठ खोलने के लिए कोई ऐप स्टोर या ब्राउज़र उपलब्ध नहीं है।</string>
     <string name="settings_error_no_share_handler">इस डिवाइस पर शेयर शीट संभालने वाला कोई ऐप उपलब्ध नहीं है।</string>
-    <string name="settings_error_no_email_app">कोई ईमेल ऐप कॉन्फ़िगर नहीं है। support@appfactory.io पर संपर्क करें।</string>
+    <string name="settings_error_no_email_app">कोई ईमेल ऐप कॉन्फ़िगर नहीं है। maanindersinghsidhu@gmail.com पर संपर्क करें।</string>
     <string name="settings_dev_title">डेवलपर / पूर्वावलोकन</string>
     <string name="settings_dev_cd_collapse">डेवलपर विकल्प समेटें</string>
     <string name="settings_dev_cd_expand">डेवलपर विकल्प फैलाएं</string>
