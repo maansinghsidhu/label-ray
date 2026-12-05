@@ -9,7 +9,6 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
-import kotlinx.coroutines.CoroutineExceptionHandler
 import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
@@ -27,6 +26,7 @@ import io.appfactory.labelray.platform.EntitlementRepository
 import io.appfactory.labelray.platform.EntitlementSource
 import io.appfactory.labelray.platform.ReauthMethod
 import io.appfactory.labelray.ui.theme.ThemePreference
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -403,8 +403,7 @@ class SettingsViewModel(
             ): T = createInstance(container, extras.createSavedStateHandle()) as T
 
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                createInstance(container, SavedStateHandle()) as T
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = createInstance(container, SavedStateHandle()) as T
         }
 
         private fun createInstance(

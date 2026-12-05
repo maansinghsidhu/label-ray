@@ -203,8 +203,7 @@ internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeM
     return rows.map { it.toDomain() }
 }
 
-internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long =
-    withContext(Dispatchers.IO) { scanDao.insert(record.toSanitizedEntity()) }
+internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long = withContext(Dispatchers.IO) { scanDao.insert(record.toSanitizedEntity()) }
 
 internal fun SavedScanRecord.toSanitizedEntity(): SavedScanEntity = SavedScanEntity(
     productName = productName.trim().ifEmpty { "Saved Label" }.take(120),

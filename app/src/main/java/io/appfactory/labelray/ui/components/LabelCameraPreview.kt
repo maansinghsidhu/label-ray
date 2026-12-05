@@ -227,11 +227,10 @@ private fun bindPreviewAndAnalyzer(
 private fun shouldSkipAnalysisFrame(
     config: CameraFrameDispatchConfig,
     now: Long,
-): Boolean =
-    config.isDisposed.get() ||
-        config.isFrozenProvider() ||
-        config.isProcessing.get() ||
-        now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
+): Boolean = config.isDisposed.get() ||
+    config.isFrozenProvider() ||
+    config.isProcessing.get() ||
+    now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
 
 private fun decodeAnalyzerBitmap(imageProxy: ImageProxy): Bitmap? = try {
     ImageBitmapUtils.imageProxyToBitmap(imageProxy)

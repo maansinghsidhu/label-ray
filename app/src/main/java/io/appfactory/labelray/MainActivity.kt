@@ -118,11 +118,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun isImageSend(mime: String, streamUri: Uri?): Boolean =
-        streamUri != null && (mime.startsWith("image/") || mime.isBlank() || mime == "*/*")
+    private fun isImageSend(mime: String, streamUri: Uri?): Boolean = streamUri != null && (mime.startsWith("image/") || mime.isBlank() || mime == "*/*")
 
-    private fun isTextSend(mime: String): Boolean =
-        mime.startsWith("text/") || mime.isBlank() || mime == "*/*"
+    private fun isTextSend(mime: String): Boolean = mime.startsWith("text/") || mime.isBlank() || mime == "*/*"
 
     private fun readStreamUri(incoming: Intent): Uri? = runCatching {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
