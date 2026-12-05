@@ -391,4 +391,7 @@ private fun profilesStr(
     @StringRes resId: Int,
     fallback: String,
     vararg args: Any,
-): String = appContext?.let { AppLocaleManager.localizedContext(it).getString(resId, *args) } ?: fallback
+): String {
+    val ctx = appContext?.let { AppLocaleManager.localizedContext(it) } ?: return fallback
+    return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+}

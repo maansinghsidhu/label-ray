@@ -35,6 +35,16 @@ jobs:
       - name: Fast-fail static analysis, lint, compile & unit tests (both flavors)
         run: ./gradlew spotlessCheck detekt lintFossDebug testFossDebugUnitTest testPlayDebugUnitTest --no-daemon
 
+      - name: Print failed test details if Stage 1 failed
+        if: failure()
+        run: |
+          for f in app/build/test-results/*/TEST-*.xml; do
+            if grep -qE '<failure|<error' "$f" 2>/dev/null; then
+              echo "=== $f ==="
+              cat "$f"
+            fi
+          done
+
   release-and-maestro:
     name: Stage 2 - Dual-Flavor R8 Release & KVM Maestro E2E
     needs: compile-check

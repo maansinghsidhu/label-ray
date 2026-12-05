@@ -469,4 +469,7 @@ private fun settingsStr(
     preferencesRepository: LabelRayPreferencesRepository,
     @StringRes resId: Int,
     vararg args: Any,
-): String = AppLocaleManager.localizedContext(preferencesRepository.appContext).getString(resId, *args)
+): String {
+    val ctx = AppLocaleManager.localizedContext(preferencesRepository.appContext)
+    return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+}

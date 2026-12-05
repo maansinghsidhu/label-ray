@@ -695,4 +695,7 @@ private fun scanStr(
     container: AppContainer,
     @StringRes resId: Int,
     vararg args: Any,
-): String = container.localizedContext().getString(resId, *args)
+): String {
+    val ctx = container.localizedContext()
+    return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+}

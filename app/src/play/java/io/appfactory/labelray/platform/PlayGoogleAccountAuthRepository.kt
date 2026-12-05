@@ -68,7 +68,10 @@ class PlayGoogleAccountAuthRepository(
     private fun str(
         resId: Int,
         vararg args: Any,
-    ): String = AppLocaleManager.localizedContext(appContext).getString(resId, *args)
+    ): String {
+        val ctx = AppLocaleManager.localizedContext(appContext)
+        return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+    }
 
     override suspend fun signInWithGoogle(
         activityContext: Context,
