@@ -27,13 +27,24 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.appfactory.labelray.platform.ImageBitmapUtils
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
 private data class CameraFrameDispatchConfig(
+    val scope: CoroutineScope,
+    val isDisposed: AtomicBoolean,
     val isFrozenProvider: () -> Boolean,
     val onFrameBitmap: suspend (Bitmap) -> Unit,
     val isProcessing: AtomicBoolean,
@@ -88,12 +99,16 @@ fun LabelCameraPreview(
     }
 
     DisposableEffect(lifecycleOwner) {
+        val isDisposed = AtomicBoolean(false)
+        val analysisScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val analysisExecutor =
             Executors.newSingleThreadExecutor { runnable ->
                 Thread(runnable, "labelray-camera-analysis").apply { isDaemon = true }
             }
         val dispatchConfig =
             CameraFrameDispatchConfig(
+                scope = analysisScope,
+                isDisposed = isDisposed,
                 isFrozenProvider = { latestFrozen },
                 onFrameBitmap = latestOnFrame,
                 isProcessing = isProcessing,
@@ -108,12 +123,16 @@ fun LabelCameraPreview(
             dispatchConfig = dispatchConfig,
             onProviderReady = { providerRef = it },
             onCameraBound = { boundCamera = it },
-            onCameraUnavailable = latestOnUnavailable,
+            onCameraUnavailable = {
+                if (!isDisposed.get()) latestOnUnavailable()
+            },
         )
         onDispose {
+            isDisposed.set(true)
+            analysisScope.cancel()
             runCatching { providerRef?.unbindAll() }
             boundCamera = null
-            analysisExecutor.shutdown()
+            analysisExecutor.shutdownNow()
         }
     }
 
@@ -138,8 +157,13 @@ private fun bindCameraLifecycle(
     }
     providerFuture.addListener(
         {
+            if (dispatchConfig.isDisposed.get() || executor.isShutdown) return@addListener
             try {
                 val provider = providerFuture.get()
+                if (dispatchConfig.isDisposed.get() || executor.isShutdown) {
+                    runCatching { provider.unbindAll() }
+                    return@addListener
+                }
                 onProviderReady(provider)
                 val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
                 val analysis =
@@ -153,6 +177,7 @@ private fun bindCameraLifecycle(
                             }
                         }
                 provider.unbindAll()
+                if (dispatchConfig.isDisposed.get() || executor.isShutdown) return@addListener
                 onCameraBound(
                     provider.bindToLifecycle(
                         lifecycleOwner,
@@ -170,6 +195,8 @@ private fun bindCameraLifecycle(
                 onCameraUnavailable()
             } catch (_: IllegalArgumentException) {
                 onCameraUnavailable()
+            } catch (_: RejectedExecutionException) {
+                onCameraUnavailable()
             } catch (_: RuntimeException) {
                 onCameraUnavailable()
             }
@@ -183,7 +210,8 @@ private fun processAnalyzerFrame(
     config: CameraFrameDispatchConfig,
 ) {
     val now = System.currentTimeMillis()
-    if (config.isFrozenProvider() ||
+    if (config.isDisposed.get() ||
+        config.isFrozenProvider() ||
         config.isProcessing.get() ||
         now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
     ) {
@@ -201,21 +229,23 @@ private fun processAnalyzerFrame(
             imageProxy.close()
         } ?: return
 
-    if (config.isProcessing.compareAndSet(false, true)) {
+    if (!config.isDisposed.get() && config.isProcessing.compareAndSet(false, true)) {
         config.lastProcessedMs.set(now)
-        try {
-            kotlinx.coroutines.runBlocking {
-                config.onFrameBitmap(bitmap)
+        config.scope.launch {
+            try {
+                if (!config.isDisposed.get()) {
+                    withContext(NonCancellable) {
+                        config.onFrameBitmap(bitmap)
+                    }
+                }
+            } catch (_: CancellationException) {
+                // Skip cancelled frame cleanly on teardown
+            } catch (_: RuntimeException) {
+                // Skip failed frame rather than tearing down CameraX analyzer executor
+            } finally {
+                if (!bitmap.isRecycled) bitmap.recycle()
+                config.isProcessing.set(false)
             }
-        } catch (_: InterruptedException) {
-            Thread.currentThread().interrupt()
-        } catch (_: kotlinx.coroutines.CancellationException) {
-            // Skip cancelled frame cleanly on teardown
-        } catch (_: RuntimeException) {
-            // Skip failed frame rather than tearing down CameraX analyzer executor
-        } finally {
-            if (!bitmap.isRecycled) bitmap.recycle()
-            config.isProcessing.set(false)
         }
     } else if (!bitmap.isRecycled) {
         bitmap.recycle()

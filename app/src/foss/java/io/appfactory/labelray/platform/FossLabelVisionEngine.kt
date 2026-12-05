@@ -159,6 +159,8 @@ class FossLabelVisionEngine(
             "" to emptyList()
         } catch (_: UnsatisfiedLinkError) {
             "" to emptyList()
+        } catch (_: RuntimeException) {
+            "" to emptyList()
         }
     }
 
@@ -211,8 +213,9 @@ class FossLabelVisionEngine(
         val h = bitmap.height
         return synchronized(barcodeLock) {
             try {
-                val needed = w * h
-                if (needed > MAX_BARCODE_PIXELS) return@synchronized null
+                val neededLong = w.toLong() * h.toLong()
+                if (neededLong <= 0L || neededLong > MAX_BARCODE_PIXELS) return@synchronized null
+                val needed = neededLong.toInt()
                 if (barcodePixelBuffer.size != needed) {
                     barcodePixelBuffer = IntArray(needed)
                 }
@@ -225,6 +228,8 @@ class FossLabelVisionEngine(
             } catch (_: IllegalArgumentException) {
                 null
             } catch (_: IllegalStateException) {
+                null
+            } catch (_: RuntimeException) {
                 null
             } catch (_: OutOfMemoryError) {
                 barcodePixelBuffer = IntArray(0)

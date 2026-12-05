@@ -4,11 +4,15 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -103,7 +107,15 @@ fun LabelRayApp(
     ) {
         Scaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+            snackbarHost = {
+                val hostModifier =
+                    if (!showTopLevelNav || useRail) {
+                        Modifier.navigationBarsPadding().imePadding()
+                    } else {
+                        Modifier
+                    }
+                SnackbarHost(hostState = snackbarHostState, modifier = hostModifier)
+            },
             bottomBar = {
                 if (!useRail && showTopLevelNav) {
                     LabelRayBottomBar(currentRoute) { navController.navigateSingleTop(it) }
@@ -116,7 +128,7 @@ fun LabelRayApp(
                     .fillMaxSize()
                     .padding(innerPadding)
                     .consumeWindowInsets(innerPadding)
-                    .displayCutoutPadding(),
+                    .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
             ) {
                 if (useRail && showTopLevelNav) {
                     LabelRayNavigationRail(currentRoute) { navController.navigateSingleTop(it) }

@@ -37,42 +37,47 @@ class ScanHistoryRepository(
         addToPantryAudit: Boolean = false,
     ): Long = withContext(Dispatchers.IO) {
         val cleanTitle =
-            productName.trim().ifEmpty {
-                analysis.structuredFields.productTitleGuess
-                    ?: analysis.knownBarcodeProductName
-                    ?: "Scanned Product"
-            }
+            productName
+                .trim()
+                .ifEmpty {
+                    analysis.structuredFields.productTitleGuess
+                        ?: analysis.knownBarcodeProductName
+                        ?: "Scanned Product"
+                }.take(MAX_PRODUCT_NAME_LENGTH)
+        val cleanBarcode = analysis.detectedBarcode?.trim()?.take(MAX_BARCODE_LENGTH)?.ifEmpty { null }
+        val cleanRawText = analysis.rawText.take(MAX_RAW_TEXT_LENGTH)
         val flagSummary =
             analysis.highlights
                 .filter { it.severity != IngredientSeverity.SAFE }
                 .take(5)
                 .joinToString("; ") { "${it.severity.name}: ${it.canonicalName}" }
+                .take(MAX_SUMMARY_LENGTH)
 
         val id =
             scanDao.insert(
                 SavedScanEntity(
                     productName = cleanTitle,
-                    barcode = analysis.detectedBarcode,
+                    barcode = cleanBarcode,
                     scanMode = analysis.scanMode.name,
                     overallVerdict = analysis.overallVerdict.name,
-                    avoidCount = analysis.avoidCount,
-                    ambiguousCount = analysis.ambiguousCount,
-                    safeCount = analysis.safeCount,
-                    rawText = analysis.rawText,
+                    avoidCount = analysis.avoidCount.coerceAtLeast(0),
+                    ambiguousCount = analysis.ambiguousCount.coerceAtLeast(0),
+                    safeCount = analysis.safeCount.coerceAtLeast(0),
+                    rawText = cleanRawText,
                     summaryNotes = flagSummary,
                     isInPantryAudit = addToPantryAudit,
                     createdAtEpochMs = System.currentTimeMillis(),
                 ),
             )
 
-        if (!analysis.detectedBarcode.isNullOrBlank()) {
+        if (!cleanBarcode.isNullOrBlank()) {
             barcodeDao.upsert(
                 BarcodeMemoryEntity(
-                    barcode = analysis.detectedBarcode,
+                    barcode = cleanBarcode,
                     productName = cleanTitle,
                     brand = "",
                     scanMode = analysis.scanMode.name,
-                    lastRawIngredients = analysis.rawText,
+                    lastRawIngredients = cleanRawText,
                     lastVerdict = analysis.overallVerdict.name,
                     updatedAtEpochMs = System.currentTimeMillis(),
                 ),
@@ -103,20 +108,73 @@ class ScanHistoryRepository(
         analysis: LabelScanAnalysis,
     ) {
         withContext(Dispatchers.IO) {
-            val cleanCode = barcode.trim()
+            val cleanCode = barcode.trim().take(MAX_BARCODE_LENGTH)
             if (cleanCode.isEmpty()) return@withContext
             barcodeDao.upsert(
                 BarcodeMemoryEntity(
                     barcode = cleanCode,
-                    productName = productName.trim().ifEmpty { "Saved Item $cleanCode" },
-                    brand = brand.trim(),
+                    productName = productName.trim().ifEmpty { "Saved Item $cleanCode" }.take(MAX_PRODUCT_NAME_LENGTH),
+                    brand = brand.trim().take(MAX_BRAND_LENGTH),
                     scanMode = analysis.scanMode.name,
-                    lastRawIngredients = analysis.rawText,
+                    lastRawIngredients = analysis.rawText.take(MAX_RAW_TEXT_LENGTH),
                     lastVerdict = analysis.overallVerdict.name,
                     updatedAtEpochMs = System.currentTimeMillis(),
                 ),
             )
         }
+    }
+
+    suspend fun restoreBackup(
+        scans: List<SavedScanRecord>,
+        barcodes: List<BarcodeMemoryRecord>,
+    ): Pair<Int, Int> = withContext(Dispatchers.IO) {
+        val existingScans =
+            scanDao
+                .getAllOnce()
+                .map { ScanDedupKey(it.productName, it.barcode, it.createdAtEpochMs, it.rawText) }
+                .toHashSet()
+        var insertedScans = 0
+        for (record in scans) {
+            val entity = record.toSanitizedEntity()
+            val key = ScanDedupKey(entity.productName, entity.barcode, entity.createdAtEpochMs, entity.rawText)
+            if (existingScans.add(key)) {
+                scanDao.insert(entity)
+                insertedScans++
+            }
+        }
+        var restoredBarcodes = 0
+        for (record in barcodes) {
+            val cleanCode = record.barcode.trim().take(MAX_BARCODE_LENGTH)
+            if (cleanCode.isEmpty()) continue
+            barcodeDao.upsert(
+                BarcodeMemoryEntity(
+                    barcode = cleanCode,
+                    productName = record.productName.trim().ifEmpty { "Saved Item $cleanCode" }.take(MAX_PRODUCT_NAME_LENGTH),
+                    brand = record.brand.trim().take(MAX_BRAND_LENGTH),
+                    scanMode = record.scanMode.name,
+                    lastRawIngredients = record.lastRawIngredients.take(MAX_RAW_TEXT_LENGTH),
+                    lastVerdict = record.lastVerdict.name,
+                    updatedAtEpochMs = record.updatedAtEpochMs.coerceAtLeast(0L),
+                ),
+            )
+            restoredBarcodes++
+        }
+        insertedScans to restoredBarcodes
+    }
+
+    private data class ScanDedupKey(
+        val productName: String,
+        val barcode: String?,
+        val createdAtEpochMs: Long,
+        val rawText: String,
+    )
+
+    private companion object {
+        const val MAX_PRODUCT_NAME_LENGTH = 120
+        const val MAX_BRAND_LENGTH = 80
+        const val MAX_BARCODE_LENGTH = 64
+        const val MAX_RAW_TEXT_LENGTH = 32_768
+        const val MAX_SUMMARY_LENGTH = 1_000
     }
 
     suspend fun lookupBarcode(barcode: String): BarcodeMemoryRecord? = withContext(Dispatchers.IO) {
@@ -140,23 +198,22 @@ internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeM
     return rows.map { it.toDomain() }
 }
 
-internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long {
-    val entity =
-        SavedScanEntity(
-            productName = record.productName.trim().ifEmpty { "Saved Label" }.take(120),
-            barcode = record.barcode?.trim()?.takeIf { it.isNotEmpty() },
-            scanMode = record.scanMode.name,
-            overallVerdict = record.overallVerdict.name,
-            avoidCount = record.avoidCount.coerceAtLeast(0),
-            ambiguousCount = record.ambiguousCount.coerceAtLeast(0),
-            safeCount = record.safeCount.coerceAtLeast(0),
-            rawText = record.rawText.take(32_768),
-            summaryNotes = record.summaryNotes.take(1_000),
-            isInPantryAudit = record.isInPantryAudit,
-            createdAtEpochMs = record.createdAtEpochMs.coerceAtLeast(0L),
-        )
-    return withContext(Dispatchers.IO) { scanDao.insert(entity) }
-}
+internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long =
+    withContext(Dispatchers.IO) { scanDao.insert(record.toSanitizedEntity()) }
+
+internal fun SavedScanRecord.toSanitizedEntity(): SavedScanEntity = SavedScanEntity(
+    productName = productName.trim().ifEmpty { "Saved Label" }.take(120),
+    barcode = barcode?.trim()?.take(64)?.takeIf { it.isNotEmpty() },
+    scanMode = scanMode.name,
+    overallVerdict = overallVerdict.name,
+    avoidCount = avoidCount.coerceAtLeast(0),
+    ambiguousCount = ambiguousCount.coerceAtLeast(0),
+    safeCount = safeCount.coerceAtLeast(0),
+    rawText = rawText.take(32_768),
+    summaryNotes = summaryNotes.take(1_000),
+    isInPantryAudit = isInPantryAudit,
+    createdAtEpochMs = createdAtEpochMs.coerceAtLeast(0L),
+)
 
 internal suspend fun ScanHistoryRepository.upsertBarcodeRecord(record: BarcodeMemoryRecord) {
     withContext(Dispatchers.IO) {

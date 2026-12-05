@@ -43,19 +43,34 @@ class PlayMlKitVisionEngine : LabelVisionEngine {
         if (bitmap.isRecycled || bitmap.width <= 0 || bitmap.height <= 0) {
             return@withContext VisionScanOutput(engineDisplayName, "", emptyList(), null)
         }
-        val width = bitmap.width.coerceAtLeast(1)
-        val height = bitmap.height.coerceAtLeast(1)
-        val input = InputImage.fromBitmap(bitmap, 0)
+        val softwareCopy =
+            if (bitmap.config == Bitmap.Config.HARDWARE) {
+                runCatching { bitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
+                    ?: return@withContext VisionScanOutput(engineDisplayName, "", emptyList(), null)
+            } else {
+                bitmap
+            }
+        try {
+            val width = softwareCopy.width.coerceAtLeast(1)
+            val height = softwareCopy.height.coerceAtLeast(1)
+            val input = InputImage.fromBitmap(softwareCopy, 0)
 
-        val rawTextPair = runTextRecognition(input, width, height)
-        val barcode = runBarcodeDetection(input)
+            val rawTextPair = runTextRecognition(input, width, height)
+            val barcode = runBarcodeDetection(input)
 
-        VisionScanOutput(
-            ocrEngineName = engineDisplayName,
-            rawText = rawTextPair.first,
-            tokens = rawTextPair.second,
-            barcode = barcode,
-        )
+            VisionScanOutput(
+                ocrEngineName = engineDisplayName,
+                rawText = rawTextPair.first,
+                tokens = rawTextPair.second,
+                barcode = barcode,
+            )
+        } catch (_: RuntimeException) {
+            VisionScanOutput(engineDisplayName, "", emptyList(), null)
+        } finally {
+            if (softwareCopy !== bitmap && !softwareCopy.isRecycled) {
+                softwareCopy.recycle()
+            }
+        }
     }
 
     override fun close() {

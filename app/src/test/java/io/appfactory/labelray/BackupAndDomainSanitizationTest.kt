@@ -1,8 +1,10 @@
 package io.appfactory.labelray
 
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
+import io.appfactory.labelray.data.repository.getSavedScansOnce
 import io.appfactory.labelray.domain.export.LabelRayBackupExporter
 import io.appfactory.labelray.domain.export.PantryAuditExporter
 import io.appfactory.labelray.domain.model.BarcodeMemoryRecord
@@ -11,10 +13,14 @@ import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import io.appfactory.labelray.domain.model.OverallVerdict
 import io.appfactory.labelray.domain.model.SavedScanRecord
 import io.appfactory.labelray.domain.model.ScanMode
+import io.appfactory.labelray.platform.BillingPlan
+import io.appfactory.labelray.ui.screens.settings.SettingsAction
+import io.appfactory.labelray.ui.screens.settings.SettingsViewModel
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -161,5 +167,60 @@ class BackupAndDomainSanitizationTest {
         assertTrue(markdown.contains("- **Flags**: Avoid: Whey Powder"))
         assertFalse(markdown.contains("Oat\nCookie"))
         assertFalse(markdown.contains("Avoid:\nWhey"))
+    }
+
+    @Test
+    fun restoreBackup_deduplicatesRepeatedImportsAndGetEntryByIdFindsUnindexedId() {
+        runBlocking {
+            val scan =
+                SavedScanRecord(
+                    productName = "Dedup Snack",
+                    barcode = "0011223344",
+                    scanMode = ScanMode.FOOD,
+                    overallVerdict = OverallVerdict.SAFE,
+                    avoidCount = 0,
+                    ambiguousCount = 0,
+                    safeCount = 3,
+                    rawText = "Oats, water, salt",
+                    summaryNotes = "",
+                    isInPantryAudit = false,
+                    createdAtEpochMs = 1_700_000_001_000L,
+                )
+            val first = container.scanHistoryRepository.restoreBackup(listOf(scan), emptyList())
+            val second = container.scanHistoryRepository.restoreBackup(listOf(scan), emptyList())
+            assertEquals(1, first.first)
+            assertEquals(0, second.first)
+            assertEquals(1, container.scanHistoryRepository.getSavedScansOnce().count { it.productName == "Dedup Snack" })
+
+            val entry = container.catalogRepository.getEntryById("inci_parfum")
+            assertNotNull(entry)
+            assertEquals("inci_parfum", entry?.id)
+        }
+    }
+
+    @Test
+    fun settingsViewModel_persistsSelectedPlanAcrossSavedStateHandle() {
+        val handle = SavedStateHandle()
+        val vm1 =
+            SettingsViewModel(
+                preferencesRepository = container.preferencesRepository,
+                entitlementRepository = container.entitlementRepository,
+                accountAuthRepository = container.accountAuthRepository,
+                profileRepository = container.profileRepository,
+                scanHistoryRepository = container.scanHistoryRepository,
+                savedStateHandle = handle,
+            )
+        vm1.dispatch(SettingsAction.SelectPlan(BillingPlan.LIFETIME))
+
+        val vm2 =
+            SettingsViewModel(
+                preferencesRepository = container.preferencesRepository,
+                entitlementRepository = container.entitlementRepository,
+                accountAuthRepository = container.accountAuthRepository,
+                profileRepository = container.profileRepository,
+                scanHistoryRepository = container.scanHistoryRepository,
+                savedStateHandle = handle,
+            )
+        assertEquals(BillingPlan.LIFETIME, vm2.uiState.value.selectedPlan)
     }
 }

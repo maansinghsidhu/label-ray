@@ -285,11 +285,7 @@ class ProfilesViewModel(
         val savedEntryId = savedStateHandle.get<String>(KEY_SELECTED_ENTRY_ID)
         if (savedEntryId != null && localState.value.selectedEntry == null) {
             val direct = results.firstOrNull { it.id == savedEntryId }
-            val restored =
-                direct
-                    ?: catalogRepository
-                        .searchGlossary(savedEntryId, "ALL", limit = 10)
-                        .firstOrNull { it.id == savedEntryId }
+            val restored = direct ?: catalogRepository.getEntryById(savedEntryId)
             if (restored != null) {
                 localState.value = localState.value.copy(selectedEntry = restored)
             }

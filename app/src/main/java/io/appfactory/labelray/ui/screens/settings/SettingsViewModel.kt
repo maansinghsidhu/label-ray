@@ -2,10 +2,14 @@ package io.appfactory.labelray.ui.screens.settings
 
 import android.content.Context
 import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
+import kotlinx.coroutines.CoroutineExceptionHandler
 import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
@@ -125,10 +129,15 @@ class SettingsViewModel(
     private val accountAuthRepository: AccountAuthRepository,
     private val profileRepository: FamilyProfileRepository,
     private val scanHistoryRepository: ScanHistoryRepository,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val selectedPlan = MutableStateFlow(BillingPlan.YEARLY)
-    private val pendingReauth = MutableStateFlow<PendingReauthState?>(null)
+    private val selectedPlan = MutableStateFlow(restoreSelectedPlan(savedStateHandle))
+    private val pendingReauth = MutableStateFlow(restorePendingReauth(savedStateHandle))
     private val localFeedback = MutableStateFlow<String?>(null)
+    private val ioErrorHandler =
+        CoroutineExceptionHandler { _, _ ->
+            localFeedback.value = "Unable to save settings right now. Check available storage."
+        }
 
     private val repoCombo =
         combine(
@@ -183,7 +192,10 @@ class SettingsViewModel(
                     localFeedback.value =
                         if (action.enabled) "LabelRay Pro preview enabled." else "Switched to Free tier."
                 }
-            is SettingsAction.SelectPlan -> selectedPlan.value = action.plan
+            is SettingsAction.SelectPlan -> {
+                selectedPlan.value = action.plan
+                savedStateHandle[KEY_SELECTED_PLAN] = action.plan.name
+            }
             SettingsAction.ActivateSelectedPlan -> {
                 val plan = selectedPlan.value
                 viewModelScope.launch {
@@ -210,17 +222,17 @@ class SettingsViewModel(
     private fun dispatchPrefAction(action: SettingsAction): Boolean {
         when (action) {
             is SettingsAction.SetThemePreference ->
-                viewModelScope.launch { preferencesRepository.setThemePreference(action.preference) }
+                viewModelScope.launch(ioErrorHandler) { preferencesRepository.setThemePreference(action.preference) }
             is SettingsAction.SetUseDynamicColor ->
-                viewModelScope.launch { preferencesRepository.setUseDynamicColor(action.enabled) }
+                viewModelScope.launch(ioErrorHandler) { preferencesRepository.setUseDynamicColor(action.enabled) }
             is SettingsAction.SetAllergenHaptics ->
-                viewModelScope.launch { preferencesRepository.setAllergenHaptics(action.enabled) }
+                viewModelScope.launch(ioErrorHandler) { preferencesRepository.setAllergenHaptics(action.enabled) }
             is SettingsAction.SetAutoSaveScans ->
-                viewModelScope.launch { preferencesRepository.setAutoSaveScans(action.enabled) }
+                viewModelScope.launch(ioErrorHandler) { preferencesRepository.setAutoSaveScans(action.enabled) }
             is SettingsAction.SetDefaultScanMode ->
-                viewModelScope.launch { preferencesRepository.setDefaultScanMode(action.mode) }
+                viewModelScope.launch(ioErrorHandler) { preferencesRepository.setDefaultScanMode(action.mode) }
             SettingsAction.ClearCachedScans ->
-                viewModelScope.launch {
+                viewModelScope.launch(ioErrorHandler) {
                     scanHistoryRepository.clearAllCachedScans()
                     localFeedback.value = "Cleared saved scan history cache."
                 }
@@ -277,14 +289,14 @@ class SettingsViewModel(
                     accountAuthRepository.syncProfiles(profileRepository.getProfilesOnce())
                 }
             SettingsAction.SignOut ->
-                viewModelScope.launch {
-                    pendingReauth.value = null
+                viewModelScope.launch(ioErrorHandler) {
+                    updatePendingReauth(null)
                     accountAuthRepository.signOut()
                 }
             SettingsAction.RequestDeleteAccount ->
-                viewModelScope.launch { finishDeleteFlow() }
+                viewModelScope.launch(ioErrorHandler) { finishDeleteFlow() }
             is SettingsAction.ReauthenticateAndDelete -> handleReauthAndDelete(action.method)
-            SettingsAction.DismissReauth -> pendingReauth.value = null
+            SettingsAction.DismissReauth -> updatePendingReauth(null)
             SettingsAction.ClearAuthStatus -> accountAuthRepository.clearStatusMessage()
             else -> Unit
         }
@@ -292,8 +304,8 @@ class SettingsViewModel(
 
     private fun handleReauthAndDelete(method: ReauthMethod) {
         val current = pendingReauth.value ?: return
-        pendingReauth.value = current.copy(isWorking = true, errorMessage = null)
-        viewModelScope.launch {
+        updatePendingReauth(current.copy(isWorking = true, errorMessage = null))
+        viewModelScope.launch(ioErrorHandler) {
             val reauth = accountAuthRepository.reauthenticate(method)
             if (reauth.isFailure) {
                 val fallbackMsg =
@@ -302,11 +314,12 @@ class SettingsViewModel(
                     } else {
                         "Password verification failed."
                     }
-                pendingReauth.value =
+                updatePendingReauth(
                     current.copy(
                         isWorking = false,
                         errorMessage = reauth.exceptionOrNull()?.message ?: fallbackMsg,
-                    )
+                    ),
+                )
             } else {
                 finishDeleteFlow(current)
             }
@@ -316,18 +329,34 @@ class SettingsViewModel(
     private suspend fun finishDeleteFlow(fallbackState: PendingReauthState? = null) {
         when (val res = accountAuthRepository.deleteAccount()) {
             DeleteAccountResult.Success -> {
-                pendingReauth.value = null
+                updatePendingReauth(null)
                 localFeedback.value = "Account deleted. Your on-device scans remain safe."
             }
             is DeleteAccountResult.RequiresRecentLogin -> {
-                pendingReauth.value =
+                updatePendingReauth(
                     fallbackState?.copy(isWorking = false, errorMessage = res.message)
-                        ?: PendingReauthState(res.isGoogleProvider, res.email, res.message)
+                        ?: PendingReauthState(res.isGoogleProvider, res.email, res.message),
+                )
             }
             is DeleteAccountResult.Failure -> {
-                pendingReauth.value = null
+                updatePendingReauth(null)
                 localFeedback.value = res.message
             }
+        }
+    }
+
+    private fun updatePendingReauth(next: PendingReauthState?) {
+        pendingReauth.value = next
+        if (next == null) {
+            savedStateHandle[KEY_REAUTH_ACTIVE] = false
+            savedStateHandle[KEY_REAUTH_GOOGLE] = null
+            savedStateHandle[KEY_REAUTH_EMAIL] = null
+            savedStateHandle[KEY_REAUTH_MSG] = null
+        } else {
+            savedStateHandle[KEY_REAUTH_ACTIVE] = true
+            savedStateHandle[KEY_REAUTH_GOOGLE] = next.isGoogleProvider
+            savedStateHandle[KEY_REAUTH_EMAIL] = next.email
+            savedStateHandle[KEY_REAUTH_MSG] = next.message
         }
     }
 
@@ -360,15 +389,49 @@ class SettingsViewModel(
     )
 
     companion object {
+        private const val KEY_SELECTED_PLAN = "settings_selected_plan"
+        private const val KEY_REAUTH_ACTIVE = "settings_reauth_active"
+        private const val KEY_REAUTH_GOOGLE = "settings_reauth_google"
+        private const val KEY_REAUTH_EMAIL = "settings_reauth_email"
+        private const val KEY_REAUTH_MSG = "settings_reauth_msg"
+
         fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = SettingsViewModel(
-                preferencesRepository = container.preferencesRepository,
-                entitlementRepository = container.entitlementRepository,
-                accountAuthRepository = container.accountAuthRepository,
-                profileRepository = container.profileRepository,
-                scanHistoryRepository = container.scanHistoryRepository,
-            ) as T
+            override fun <T : ViewModel> create(
+                modelClass: Class<T>,
+                extras: CreationExtras,
+            ): T = createInstance(container, extras.createSavedStateHandle()) as T
+
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                createInstance(container, SavedStateHandle()) as T
+        }
+
+        private fun createInstance(
+            container: AppContainer,
+            savedStateHandle: SavedStateHandle,
+        ): SettingsViewModel = SettingsViewModel(
+            preferencesRepository = container.preferencesRepository,
+            entitlementRepository = container.entitlementRepository,
+            accountAuthRepository = container.accountAuthRepository,
+            profileRepository = container.profileRepository,
+            scanHistoryRepository = container.scanHistoryRepository,
+            savedStateHandle = savedStateHandle,
+        )
+
+        private fun restoreSelectedPlan(handle: SavedStateHandle): BillingPlan {
+            val raw = handle.get<String>(KEY_SELECTED_PLAN) ?: return BillingPlan.YEARLY
+            return runCatching { BillingPlan.valueOf(raw) }.getOrDefault(BillingPlan.YEARLY)
+        }
+
+        private fun restorePendingReauth(handle: SavedStateHandle): PendingReauthState? {
+            if (handle.get<Boolean>(KEY_REAUTH_ACTIVE) != true) return null
+            val message = handle.get<String>(KEY_REAUTH_MSG) ?: return null
+            return PendingReauthState(
+                isGoogleProvider = handle.get<Boolean>(KEY_REAUTH_GOOGLE) ?: false,
+                email = handle.get<String>(KEY_REAUTH_EMAIL),
+                message = message,
+            )
         }
     }
 }

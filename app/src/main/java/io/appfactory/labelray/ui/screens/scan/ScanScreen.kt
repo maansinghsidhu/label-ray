@@ -185,13 +185,20 @@ private fun CompactScanLayout(
                 onNavigateToProfiles = callbacks.onNavigateToProfiles,
             )
             val viewportModifier =
-                if (useScrollFallback) {
-                    Modifier.fillMaxWidth().height(260.dp)
-                } else {
-                    Modifier.weight(1f).fillMaxWidth()
+                when {
+                    useScrollFallback && showLiveCamera -> Modifier.fillMaxWidth().height(260.dp)
+                    useScrollFallback -> Modifier.fillMaxWidth()
+                    else -> Modifier.weight(1f).fillMaxWidth()
                 }
             Box(modifier = viewportModifier) {
-                ScanViewportContent(state, showLiveCamera, hasCameraPermission, viewModel, callbacks)
+                ScanViewportContent(
+                    state = state,
+                    showLiveCamera = showLiveCamera,
+                    hasCameraPermission = hasCameraPermission,
+                    viewModel = viewModel,
+                    callbacks = callbacks,
+                    enableBenchScroll = !useScrollFallback,
+                )
             }
             ScanVerdictBottomTray(
                 state = state,
@@ -271,6 +278,7 @@ private fun ScanViewportContent(
     hasCameraPermission: Boolean,
     viewModel: ScanViewModel,
     callbacks: ScanLayoutCallbacks,
+    enableBenchScroll: Boolean = true,
 ) {
     if (showLiveCamera) {
         val haptic = LocalHapticFeedback.current
@@ -311,6 +319,7 @@ private fun ScanViewportContent(
             onPickPhoto = callbacks.onPickPhoto,
             onOpenPasteDialog = callbacks.onOpenPaste,
             onAction = viewModel::dispatch,
+            enableScroll = enableBenchScroll,
         )
     }
 }

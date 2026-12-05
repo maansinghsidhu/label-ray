@@ -219,7 +219,7 @@ private fun ScanProfileStrip(
             Text(
                 text = stringResource(R.string.action_switch),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
     }
@@ -234,13 +234,16 @@ fun InteractiveDemoBenchStage(
     onOpenPasteDialog: () -> Unit,
     onAction: (ScanAction) -> Unit,
     modifier: Modifier = Modifier,
+    enableScroll: Boolean = true,
 ) {
+    val containerModifier =
+        if (enableScroll) {
+            modifier.fillMaxSize().verticalScroll(rememberScrollState())
+        } else {
+            modifier.fillMaxWidth()
+        }
     Column(
-        modifier =
-        modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+        modifier = containerModifier.padding(horizontal = 14.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         BenchActionButtonsRow(hasCameraPermission, onRequestCameraPermission, onPickPhoto, onOpenPasteDialog)

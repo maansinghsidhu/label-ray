@@ -27,6 +27,7 @@ import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.ImageBitmapUtils
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -118,6 +119,14 @@ class ScanViewModel(
     private var cachedMatcher: IngredientMatcher? = null
     private var activeAnalysisJob: Job? = null
     private var hasExplicitAnalysisRequest: Boolean = false
+    private val storageErrorHandler =
+        CoroutineExceptionHandler { _, _ ->
+            localControls.value =
+                localControls.value.copy(
+                    isAnalyzingPhoto = false,
+                    statusBanner = "Unable to access local storage right now.",
+                )
+        }
 
     @Volatile
     private var latestLiveFrame: ImageBitmap? = null
@@ -351,14 +360,14 @@ class ScanViewModel(
             is ScanAction.AnalyzeCustomText -> analyzeCustomText(action.rawText, action.sourceLabel)
             is ScanAction.SaveScan ->
                 activeSession.latestAnalysis.value?.let { current ->
-                    viewModelScope.launch {
+                    viewModelScope.launch(storageErrorHandler) {
                         val msg = saveScanHelper(scanHistoryRepository, current, action)
                         localControls.value = localControls.value.copy(statusBanner = msg)
                     }
                 }
             is ScanAction.SaveBarcode ->
                 activeSession.latestAnalysis.value?.let { current ->
-                    viewModelScope.launch {
+                    viewModelScope.launch(storageErrorHandler) {
                         scanHistoryRepository.rememberBarcode(
                             action.barcode,
                             action.productName,
@@ -435,6 +444,7 @@ class ScanViewModel(
                 var thumbBitmap: Bitmap? = null
                 val banner =
                     try {
+                        syncDefaultScanModeIfUnset()
                         bitmap = ImageBitmapUtils.decodeUprightBitmapFromUri(appContext, uri)
                         if (bitmap == null) {
                             "Could not decode image URI."
@@ -557,7 +567,8 @@ class ScanViewModel(
         savedStateHandle[ScanSavedKeys.KEY_ACTIVE_SAMPLE] = null
         activeAnalysisJob?.cancel()
         activeAnalysisJob =
-            viewModelScope.launch {
+            viewModelScope.launch(storageErrorHandler) {
+                syncDefaultScanModeIfUnset()
                 localControls.value =
                     localControls.value.copy(
                         useDemoBench = true,
@@ -575,6 +586,14 @@ class ScanViewModel(
                     )
                 result?.let { persistRestorableAnalysis(savedStateHandle, it) }
             }
+    }
+
+    private suspend fun syncDefaultScanModeIfUnset() {
+        if (!savedStateHandle.contains(ScanSavedKeys.KEY_SCAN_MODE)) {
+            val defaultMode = preferencesRepository.settings.first().defaultScanMode
+            savedStateHandle[ScanSavedKeys.KEY_SCAN_MODE] = defaultMode.name
+            localControls.value = localControls.value.copy(scanMode = defaultMode)
+        }
     }
 
     private suspend fun reAnalyzeText(request: AnalysisRequest): LabelScanAnalysis? {

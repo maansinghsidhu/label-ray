@@ -25,6 +25,8 @@ interface IngredientCatalogRepository {
         limit: Int = 80,
     ): List<IngredientEntry>
 
+    suspend fun getEntryById(id: String): IngredientEntry?
+
     suspend fun totalSearchableTermsCount(): Int
 }
 
@@ -95,6 +97,12 @@ class SeededIngredientCatalogRepository(
                 }
             }.take(limit)
             .toList()
+    }
+
+    override suspend fun getEntryById(id: String): IngredientEntry? = withContext(Dispatchers.IO) {
+        if (id.isBlank()) return@withContext null
+        ensureSeededAndGetMatcher()
+        database.ingredientDao().getByIds(listOf(id)).firstOrNull()?.toDomain()
     }
 
     override suspend fun totalSearchableTermsCount(): Int {

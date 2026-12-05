@@ -355,7 +355,7 @@ private fun SlotHeaderBox(
             Text(
                 stringResource(R.string.compare_slot_label, slot),
                 style = MonoCodeStyle,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
             Text(
                 text = name,

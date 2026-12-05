@@ -38,6 +38,8 @@ class MainActivity : ComponentActivity() {
         appContainer = AppContainer.from(applicationContext)
         if (savedInstanceState == null) {
             handleLaunchIntent(intent)
+        } else {
+            restorePendingSignals(savedInstanceState)
         }
 
         setContent {
@@ -76,10 +78,24 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_LAUNCH_MODE, launchModeSignal.value)
+        outState.putString(STATE_SHARED_URI, sharedImageUriSignal.value?.toString())
+        outState.putString(STATE_SHARED_TEXT, sharedTextSignal.value)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         handleLaunchIntent(intent)
+    }
+
+    private fun restorePendingSignals(savedInstanceState: Bundle) {
+        launchModeSignal.value = savedInstanceState.getString(STATE_LAUNCH_MODE)
+        sharedImageUriSignal.value =
+            savedInstanceState.getString(STATE_SHARED_URI)?.let { raw -> runCatching { Uri.parse(raw) }.getOrNull() }
+        sharedTextSignal.value = savedInstanceState.getString(STATE_SHARED_TEXT)
     }
 
     private fun handleLaunchIntent(incoming: Intent?) {
@@ -90,18 +106,12 @@ class MainActivity : ComponentActivity() {
         }
         if (incoming.action == Intent.ACTION_SEND) {
             val mime = incoming.type.orEmpty()
-            if (mime.startsWith("image/")) {
-                val uri =
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        incoming.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-                    } else {
-                        @Suppress("DEPRECATION")
-                        incoming.getParcelableExtra(Intent.EXTRA_STREAM)
-                    }
-                if (uri != null) {
-                    sharedImageUriSignal.value = uri
+            val streamUri = readStreamUri(incoming)
+            if (mime.startsWith("image/") || ((mime.isBlank() || mime == "*/*") && streamUri != null)) {
+                if (streamUri != null) {
+                    sharedImageUriSignal.value = streamUri
                 }
-            } else if (mime.startsWith("text/")) {
+            } else if (mime.startsWith("text/") || mime.isBlank() || mime == "*/*") {
                 val shared = incoming.getStringExtra(Intent.EXTRA_TEXT)
                 if (!shared.isNullOrBlank()) {
                     sharedTextSignal.value = shared.take(MAX_SHARED_TEXT_CHARS)
@@ -110,7 +120,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun readStreamUri(incoming: Intent): Uri? = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            incoming.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            incoming.getParcelableExtra(Intent.EXTRA_STREAM)
+        }
+    }.getOrNull()
+
     companion object {
+        private const val STATE_LAUNCH_MODE = "pending_launch_mode"
+        private const val STATE_SHARED_URI = "pending_shared_uri"
+        private const val STATE_SHARED_TEXT = "pending_shared_text"
         const val MAX_SHARED_TEXT_CHARS: Int = 32_768
         const val EXTRA_LAUNCH_MODE: String = "extra_launch_mode"
         const val MODE_SCAN_FOOD: String = "scan_food"

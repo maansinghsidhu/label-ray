@@ -13,8 +13,8 @@ LabelRay contains **no advertising SDKs**, **no behavioral analytics**, and **no
 ## 3. Open-Source Offline Mode (`foss` Flavor)
 The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Releases) declares **zero `INTERNET` permission**. Saved scans, dietary family profiles, and JSON backups stay exclusively in local device storage.
 
-## 4. Optional Cloud Sync (`play` Flavor)
-Account sign-in is strictly optional. If you choose to sign in with Google or Email in the Google Play build, only your dietary family profiles are synced to your isolated LabelRay cloud workspace (`label-ray` Firestore database). You can log out with one tap or permanently delete your cloud account and synced profile data anytime from **Settings**.
+## 4. Optional Cloud Sync & Firebase Scope (`play` Flavor)
+Account sign-in is strictly optional. If you choose to sign in with Google (Credential Manager) or Email/Password in the Google Play build, authentication uses the isolated `label-ray-i9q1d` Firebase Auth tenant and only your dietary family profiles (protected in transit via TLS and encrypted at rest by Google Cloud Firestore) sync to your isolated `label-ray` named Cloud Firestore database. The `play` flavor uses Firebase Authentication and Cloud Firestore only — it does **not** bundle Firebase Crashlytics, Firebase Analytics, or Firebase Remote Config. You can log out with one tap or permanently delete your cloud account and synced profile data anytime from **Settings** (with two-step re-authentication) or via our [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#label-ray). See also the unified [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#label-ray).
 
 ## 5. Local Storage Control & Data Portability
 You have full control over your data at all times:
