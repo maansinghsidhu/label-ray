@@ -207,9 +207,9 @@ appId: io.appfactory.labelray
 - back
 
 - extendedWaitUntil:
-    visible: ".*Whey.*"
+    visible: "Inspect Whey, status avoid"
     timeout: 10000
-- tapOn: ".*Whey.*"
+- tapOn: "Inspect Whey, status avoid"
 - extendedWaitUntil:
     visible: "Plain-English Chemical & Origin Explainer"
     timeout: 10000

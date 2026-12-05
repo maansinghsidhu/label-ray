@@ -101,7 +101,7 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/07_scan_barcode_saved
 
-- tapOn: ".*Whey.*"
+- tapOn: "Inspect Whey, status avoid"
 - extendedWaitUntil:
     visible: "Profile & Family Triggers"
     timeout: 10000
