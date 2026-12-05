@@ -444,7 +444,7 @@ class ScanViewModel(
                 var thumbBitmap: Bitmap? = null
                 val banner =
                     try {
-                        syncDefaultScanModeIfUnset()
+                        syncDefaultScanModeIfUnset(savedStateHandle, preferencesRepository, localControls)
                         bitmap = ImageBitmapUtils.decodeUprightBitmapFromUri(appContext, uri)
                         if (bitmap == null) {
                             "Could not decode image URI."
@@ -568,7 +568,7 @@ class ScanViewModel(
         activeAnalysisJob?.cancel()
         activeAnalysisJob =
             viewModelScope.launch(storageErrorHandler) {
-                syncDefaultScanModeIfUnset()
+                syncDefaultScanModeIfUnset(savedStateHandle, preferencesRepository, localControls)
                 localControls.value =
                     localControls.value.copy(
                         useDemoBench = true,
@@ -586,14 +586,6 @@ class ScanViewModel(
                     )
                 result?.let { persistRestorableAnalysis(savedStateHandle, it) }
             }
-    }
-
-    private suspend fun syncDefaultScanModeIfUnset() {
-        if (!savedStateHandle.contains(ScanSavedKeys.KEY_SCAN_MODE)) {
-            val defaultMode = preferencesRepository.settings.first().defaultScanMode
-            savedStateHandle[ScanSavedKeys.KEY_SCAN_MODE] = defaultMode.name
-            localControls.value = localControls.value.copy(scanMode = defaultMode)
-        }
     }
 
     private suspend fun reAnalyzeText(request: AnalysisRequest): LabelScanAnalysis? {
@@ -664,5 +656,17 @@ class ScanViewModel(
                 return ScanViewModel(container, handle) as T
             }
         }
+    }
+}
+
+private suspend fun syncDefaultScanModeIfUnset(
+    savedStateHandle: SavedStateHandle,
+    preferencesRepository: io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository,
+    localControls: MutableStateFlow<LocalScanControls>,
+) {
+    if (!savedStateHandle.contains(ScanSavedKeys.KEY_SCAN_MODE)) {
+        val defaultMode = preferencesRepository.settings.first().defaultScanMode
+        savedStateHandle[ScanSavedKeys.KEY_SCAN_MODE] = defaultMode.name
+        localControls.value = localControls.value.copy(scanMode = defaultMode)
     }
 }

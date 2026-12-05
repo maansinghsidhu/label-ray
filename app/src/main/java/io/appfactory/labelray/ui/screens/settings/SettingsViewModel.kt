@@ -425,13 +425,17 @@ class SettingsViewModel(
         }
 
         private fun restorePendingReauth(handle: SavedStateHandle): PendingReauthState? {
-            if (handle.get<Boolean>(KEY_REAUTH_ACTIVE) != true) return null
-            val message = handle.get<String>(KEY_REAUTH_MSG) ?: return null
-            return PendingReauthState(
-                isGoogleProvider = handle.get<Boolean>(KEY_REAUTH_GOOGLE) ?: false,
-                email = handle.get<String>(KEY_REAUTH_EMAIL),
-                message = message,
-            )
+            val active = handle.get<Boolean>(KEY_REAUTH_ACTIVE) == true
+            val message = handle.get<String>(KEY_REAUTH_MSG)
+            return if (active && message != null) {
+                PendingReauthState(
+                    isGoogleProvider = handle.get<Boolean>(KEY_REAUTH_GOOGLE) ?: false,
+                    email = handle.get<String>(KEY_REAUTH_EMAIL),
+                    message = message,
+                )
+            } else {
+                null
+            }
         }
     }
 }

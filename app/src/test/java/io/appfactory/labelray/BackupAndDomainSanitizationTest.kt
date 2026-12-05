@@ -190,7 +190,9 @@ class BackupAndDomainSanitizationTest {
             val second = container.scanHistoryRepository.restoreBackup(listOf(scan), emptyList())
             assertEquals(1, first.first)
             assertEquals(0, second.first)
-            assertEquals(1, container.scanHistoryRepository.getSavedScansOnce().count { it.productName == "Dedup Snack" })
+            val dedupCount =
+                container.scanHistoryRepository.getSavedScansOnce().count { it.productName == "Dedup Snack" }
+            assertEquals(1, dedupCount)
 
             val entry = container.catalogRepository.getEntryById("inci_parfum")
             assertNotNull(entry)

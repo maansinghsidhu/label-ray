@@ -107,11 +107,9 @@ class MainActivity : ComponentActivity() {
         if (incoming.action == Intent.ACTION_SEND) {
             val mime = incoming.type.orEmpty()
             val streamUri = readStreamUri(incoming)
-            if (mime.startsWith("image/") || ((mime.isBlank() || mime == "*/*") && streamUri != null)) {
-                if (streamUri != null) {
-                    sharedImageUriSignal.value = streamUri
-                }
-            } else if (mime.startsWith("text/") || mime.isBlank() || mime == "*/*") {
+            if (isImageSend(mime, streamUri)) {
+                sharedImageUriSignal.value = streamUri
+            } else if (isTextSend(mime)) {
                 val shared = incoming.getStringExtra(Intent.EXTRA_TEXT)
                 if (!shared.isNullOrBlank()) {
                     sharedTextSignal.value = shared.take(MAX_SHARED_TEXT_CHARS)
@@ -119,6 +117,12 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    private fun isImageSend(mime: String, streamUri: Uri?): Boolean =
+        streamUri != null && (mime.startsWith("image/") || mime.isBlank() || mime == "*/*")
+
+    private fun isTextSend(mime: String): Boolean =
+        mime.startsWith("text/") || mime.isBlank() || mime == "*/*"
 
     private fun readStreamUri(incoming: Intent): Uri? = runCatching {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

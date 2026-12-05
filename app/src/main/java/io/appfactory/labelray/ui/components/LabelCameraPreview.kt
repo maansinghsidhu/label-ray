@@ -157,35 +157,23 @@ private fun bindCameraLifecycle(
     }
     providerFuture.addListener(
         {
-            if (dispatchConfig.isDisposed.get() || executor.isShutdown) return@addListener
+            if (isLifecycleOrExecutorStopped(dispatchConfig, executor)) return@addListener
             try {
                 val provider = providerFuture.get()
-                if (dispatchConfig.isDisposed.get() || executor.isShutdown) {
+                if (isLifecycleOrExecutorStopped(dispatchConfig, executor)) {
                     runCatching { provider.unbindAll() }
                     return@addListener
                 }
                 onProviderReady(provider)
-                val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
-                val analysis =
-                    ImageAnalysis
-                        .Builder()
-                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                        .build()
-                        .apply {
-                            setAnalyzer(executor) { imageProxy ->
-                                processAnalyzerFrame(imageProxy, dispatchConfig)
-                            }
-                        }
-                provider.unbindAll()
-                if (dispatchConfig.isDisposed.get() || executor.isShutdown) return@addListener
-                onCameraBound(
-                    provider.bindToLifecycle(
-                        lifecycleOwner,
-                        CameraSelector.DEFAULT_BACK_CAMERA,
-                        preview,
-                        analysis,
-                    ),
-                )
+                val camera =
+                    bindPreviewAndAnalyzer(
+                        provider = provider,
+                        lifecycleOwner = lifecycleOwner,
+                        previewView = previewView,
+                        executor = executor,
+                        dispatchConfig = dispatchConfig,
+                    )
+                if (camera != null) onCameraBound(camera)
             } catch (_: ExecutionException) {
                 onCameraUnavailable()
             } catch (_: InterruptedException) {
@@ -197,12 +185,64 @@ private fun bindCameraLifecycle(
                 onCameraUnavailable()
             } catch (_: RejectedExecutionException) {
                 onCameraUnavailable()
-            } catch (_: RuntimeException) {
-                onCameraUnavailable()
             }
         },
         ContextCompat.getMainExecutor(context),
     )
+}
+
+private fun isLifecycleOrExecutorStopped(
+    dispatchConfig: CameraFrameDispatchConfig,
+    executor: ExecutorService,
+): Boolean = dispatchConfig.isDisposed.get() || executor.isShutdown
+
+private fun bindPreviewAndAnalyzer(
+    provider: ProcessCameraProvider,
+    lifecycleOwner: LifecycleOwner,
+    previewView: PreviewView,
+    executor: ExecutorService,
+    dispatchConfig: CameraFrameDispatchConfig,
+): Camera? {
+    val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
+    val analysis =
+        ImageAnalysis
+            .Builder()
+            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+            .build()
+            .apply {
+                setAnalyzer(executor) { imageProxy ->
+                    processAnalyzerFrame(imageProxy, dispatchConfig)
+                }
+            }
+    provider.unbindAll()
+    if (isLifecycleOrExecutorStopped(dispatchConfig, executor)) return null
+    return provider.bindToLifecycle(
+        lifecycleOwner,
+        CameraSelector.DEFAULT_BACK_CAMERA,
+        preview,
+        analysis,
+    )
+}
+
+private fun shouldSkipAnalysisFrame(
+    config: CameraFrameDispatchConfig,
+    now: Long,
+): Boolean =
+    config.isDisposed.get() ||
+        config.isFrozenProvider() ||
+        config.isProcessing.get() ||
+        now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
+
+private fun decodeAnalyzerBitmap(imageProxy: ImageProxy): Bitmap? = try {
+    ImageBitmapUtils.imageProxyToBitmap(imageProxy)
+} catch (_: IllegalStateException) {
+    null
+} catch (_: IllegalArgumentException) {
+    null
+} catch (_: OutOfMemoryError) {
+    null
+} finally {
+    imageProxy.close()
 }
 
 private fun processAnalyzerFrame(
@@ -210,24 +250,11 @@ private fun processAnalyzerFrame(
     config: CameraFrameDispatchConfig,
 ) {
     val now = System.currentTimeMillis()
-    if (config.isDisposed.get() ||
-        config.isFrozenProvider() ||
-        config.isProcessing.get() ||
-        now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
-    ) {
+    if (shouldSkipAnalysisFrame(config, now)) {
         imageProxy.close()
         return
     }
-    val bitmap =
-        try {
-            ImageBitmapUtils.imageProxyToBitmap(imageProxy)
-        } catch (_: RuntimeException) {
-            null
-        } catch (_: OutOfMemoryError) {
-            null
-        } finally {
-            imageProxy.close()
-        } ?: return
+    val bitmap = decodeAnalyzerBitmap(imageProxy) ?: return
 
     if (!config.isDisposed.get() && config.isProcessing.compareAndSet(false, true)) {
         config.lastProcessedMs.set(now)
@@ -240,7 +267,7 @@ private fun processAnalyzerFrame(
                 }
             } catch (_: CancellationException) {
                 // Skip cancelled frame cleanly on teardown
-            } catch (_: RuntimeException) {
+            } catch (_: IllegalStateException) {
                 // Skip failed frame rather than tearing down CameraX analyzer executor
             } finally {
                 if (!bitmap.isRecycled) bitmap.recycle()

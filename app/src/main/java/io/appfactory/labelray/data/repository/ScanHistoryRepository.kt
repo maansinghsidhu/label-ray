@@ -146,10 +146,15 @@ class ScanHistoryRepository(
         for (record in barcodes) {
             val cleanCode = record.barcode.trim().take(MAX_BARCODE_LENGTH)
             if (cleanCode.isEmpty()) continue
+            val cleanName =
+                record.productName
+                    .trim()
+                    .ifEmpty { "Saved Item $cleanCode" }
+                    .take(MAX_PRODUCT_NAME_LENGTH)
             barcodeDao.upsert(
                 BarcodeMemoryEntity(
                     barcode = cleanCode,
-                    productName = record.productName.trim().ifEmpty { "Saved Item $cleanCode" }.take(MAX_PRODUCT_NAME_LENGTH),
+                    productName = cleanName,
                     brand = record.brand.trim().take(MAX_BRAND_LENGTH),
                     scanMode = record.scanMode.name,
                     lastRawIngredients = record.lastRawIngredients.take(MAX_RAW_TEXT_LENGTH),

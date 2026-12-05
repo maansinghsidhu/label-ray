@@ -105,54 +105,84 @@ fun LabelRayApp(
         themePreference = settings.themePreference,
         useDynamicColor = settings.useDynamicColor,
     ) {
-        Scaffold(
-            contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            snackbarHost = {
-                val hostModifier =
-                    if (!showTopLevelNav || useRail) {
-                        Modifier.navigationBarsPadding().imePadding()
-                    } else {
-                        Modifier
-                    }
-                SnackbarHost(hostState = snackbarHostState, modifier = hostModifier)
-            },
-            bottomBar = {
-                if (!useRail && showTopLevelNav) {
-                    LabelRayBottomBar(currentRoute) { navController.navigateSingleTop(it) }
+        LabelRayScaffold(
+            navController = navController,
+            currentRoute = currentRoute,
+            useRail = useRail,
+            showTopLevelNav = showTopLevelNav,
+            snackbarHostState = snackbarHostState,
+            widthSizeClass = widthSizeClass,
+            scanViewModel = scanViewModel,
+            compareViewModel = compareViewModel,
+            profilesViewModel = profilesViewModel,
+            settingsViewModel = settingsViewModel,
+            onShowSnackbar = { msg -> coroutineScope.launch { snackbarHostState.showSnackbar(msg) } },
+            onDismissSnackbar = { snackbarHostState.currentSnackbarData?.dismiss() },
+        )
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun LabelRayScaffold(
+    navController: NavHostController,
+    currentRoute: String,
+    useRail: Boolean,
+    showTopLevelNav: Boolean,
+    snackbarHostState: SnackbarHostState,
+    widthSizeClass: WindowWidthSizeClass,
+    scanViewModel: ScanViewModel,
+    compareViewModel: CompareViewModel,
+    profilesViewModel: ProfilesViewModel,
+    settingsViewModel: SettingsViewModel,
+    onShowSnackbar: (String) -> Unit,
+    onDismissSnackbar: () -> Unit,
+) {
+    Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = {
+            val hostModifier =
+                if (!showTopLevelNav || useRail) {
+                    Modifier.navigationBarsPadding().imePadding()
+                } else {
+                    Modifier
                 }
-            },
-        ) { innerPadding ->
-            Row(
-                modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .consumeWindowInsets(innerPadding)
-                    .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
-            ) {
+            SnackbarHost(hostState = snackbarHostState, modifier = hostModifier)
+        },
+        bottomBar = {
+            if (!useRail && showTopLevelNav) {
+                LabelRayBottomBar(currentRoute) { navController.navigateSingleTop(it) }
+            }
+        },
+    ) { innerPadding ->
+        Row(
+            modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
+                .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
+        ) {
+            if (useRail && showTopLevelNav) {
+                LabelRayNavigationRail(currentRoute) { navController.navigateSingleTop(it) }
+            }
+            val contentPaneModifier =
                 if (useRail && showTopLevelNav) {
-                    LabelRayNavigationRail(currentRoute) { navController.navigateSingleTop(it) }
+                    Modifier.weight(1f).fillMaxSize().navigationBarsPadding()
+                } else {
+                    Modifier.weight(1f).fillMaxSize()
                 }
-                val contentPaneModifier =
-                    if (useRail && showTopLevelNav) {
-                        Modifier.weight(1f).fillMaxSize().navigationBarsPadding()
-                    } else {
-                        Modifier.weight(1f).fillMaxSize()
-                    }
-                Box(modifier = contentPaneModifier) {
-                    LabelRayNavHost(
-                        navController = navController,
-                        widthSizeClass = widthSizeClass,
-                        scanViewModel = scanViewModel,
-                        compareViewModel = compareViewModel,
-                        profilesViewModel = profilesViewModel,
-                        settingsViewModel = settingsViewModel,
-                        onShowSnackbar = { msg ->
-                            coroutineScope.launch { snackbarHostState.showSnackbar(msg) }
-                        },
-                        onDismissSnackbar = { snackbarHostState.currentSnackbarData?.dismiss() },
-                    )
-                }
+            Box(modifier = contentPaneModifier) {
+                LabelRayNavHost(
+                    navController = navController,
+                    widthSizeClass = widthSizeClass,
+                    scanViewModel = scanViewModel,
+                    compareViewModel = compareViewModel,
+                    profilesViewModel = profilesViewModel,
+                    settingsViewModel = settingsViewModel,
+                    onShowSnackbar = onShowSnackbar,
+                    onDismissSnackbar = onDismissSnackbar,
+                )
             }
         }
     }
