@@ -57,9 +57,9 @@ internal object SettingsBackupCoordinator {
         return try {
             val raw =
                 withContext(Dispatchers.IO) {
-                    appContext.contentResolver.openInputStream(uri)?.use { stream ->
-                        readBoundedUtf8(stream, MAX_IMPORT_BYTES)
-                    } ?: throw IOException("Empty input stream")
+                    val stream =
+                        appContext.contentResolver.openInputStream(uri) ?: throw IOException("Missing stream")
+                    stream.use { readBoundedUtf8(it, MAX_IMPORT_BYTES) }
                 }
             if (raw == null) {
                 return "Selected backup file exceeds the 4 MB import limit."

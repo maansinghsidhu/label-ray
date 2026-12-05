@@ -173,7 +173,11 @@ class SettingsViewModel(
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = SettingsUiState(),
+            initialValue =
+            SettingsUiState(
+                selectedPlan = selectedPlan.value,
+                pendingReauth = pendingReauth.value,
+            ),
         )
 
     fun dispatch(action: SettingsAction) {
