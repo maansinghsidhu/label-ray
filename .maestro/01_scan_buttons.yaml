@@ -118,12 +118,12 @@ appId: io.appfactory.labelray
     timeout: 10000
 - tapOn: "Inspect Card"
 - extendedWaitUntil:
-    visible: "Multi-Field Structured Label Parser"
+    visible: ".*Multi-Field Structured Label Parser.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/09_scan_structured_sheet_free
 - back
 - extendedWaitUntil:
-    notVisible: "Multi-Field Structured Label Parser"
+    notVisible: ".*Multi-Field Structured Label Parser.*"
     timeout: 10000
 
 - extendedWaitUntil:

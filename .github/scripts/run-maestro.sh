@@ -43,7 +43,7 @@ adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 # Collect all named button screenshots regardless of where Maestro wrote them (excluding failure step-* dumps)
 echo "Debug PNG locations:"
 find . "$HOME/.maestro" -type f -name "*.png" ! -path "./maestro-artifacts/i18n/*" 2>/dev/null | head -n 30 || true
-find . "$HOME/.maestro" -type f -name "[0-9][0-9]*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "./maestro-artifacts/i18n/*" ! -path "./fastlane/*" ! -path "*/res/*" -exec cp {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+find maestro-artifacts/debug .maestro "$HOME/.maestro" -type f -name "[0-9][0-9]*_*.png" -exec cp {} maestro-artifacts/buttons/ \; 2>/dev/null || true
 echo "Collected button screenshots: $(ls -1 maestro-artifacts/buttons | wc -l)"
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true
