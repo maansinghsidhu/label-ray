@@ -216,10 +216,25 @@ data class OcrTokenBox(
     val confidence: Float = 1f,
 )
 
+enum class TriggerReasonKind {
+    PRESET_AVOID,
+    PRESET_MAY_CONTAIN,
+    PRESET_VERIFY_SOURCE,
+    CROSS_CONTACT_NOTICE,
+    CUSTOM_WATCHWORD,
+    CUSTOM_AVOID_LIST,
+}
+
+data class TriggerReasonToken(
+    val kind: TriggerReasonKind,
+    val preset: DietaryPreset? = null,
+)
+
 data class MemberTriggerHit(
     val memberName: String,
     val severity: IngredientSeverity,
     val reasons: List<String>,
+    val reasonTokens: List<TriggerReasonToken> = emptyList(),
 )
 
 data class MatchedIngredientHighlight(
@@ -237,6 +252,8 @@ data class MatchedIngredientHighlight(
     val triggeredMembers: List<MemberTriggerHit>,
     val isCrossContactWarning: Boolean,
     val boxes: List<NormalizedBoundingBox>,
+    val reasonTokens: List<TriggerReasonToken> = emptyList(),
+    val customWatchwordTerm: String? = null,
 )
 
 data class MacroField(

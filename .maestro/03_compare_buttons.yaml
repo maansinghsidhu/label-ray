@@ -1,0 +1,92 @@
+appId: io.appfactory.labelray
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Compare"
+    timeout: 20000
+- tapOn: "Compare"
+- extendedWaitUntil:
+    visible: "Compare & Pantry Lab"
+    timeout: 10000
+
+- tapOn: "Load Sample A/B Pair"
+- extendedWaitUntil:
+    visible: "Nutrition Macro Deltas"
+    timeout: 10000
+- assertVisible: "Artisan Oat & Choco Cookie"
+- assertVisible: "Organic Olive & Fig Oat Bar"
+- takeScreenshot: maestro-artifacts/buttons/26_compare_shelf_ab
+
+- tapOn: "Swap"
+- extendedWaitUntil:
+    visible: "Nutrition Macro Deltas"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/27_compare_swap
+
+- tapOn: "History"
+- extendedWaitUntil:
+    visible: ".*Batch Pantry Audit.*"
+    timeout: 10000
+- assertVisible: "Artisan Oat & Choco Cookie"
+- takeScreenshot: maestro-artifacts/buttons/28_compare_history
+
+- tapOn: "Audit"
+- takeScreenshot: maestro-artifacts/buttons/29_compare_audit_toggle
+- tapOn: "Audit"
+
+- tapOn: "Markdown"
+- takeScreenshot: maestro-artifacts/buttons/29b_compare_export_md
+- runFlow:
+    when:
+      notVisible: "Compare & Pantry Lab"
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: "Load A"
+    timeout: 10000
+
+- tapOn: "Load A"
+- extendedWaitUntil:
+    visible: "Shelf A/B"
+    timeout: 10000
+- assertVisible: "Nutrition Macro Deltas"
+- takeScreenshot: maestro-artifacts/buttons/30_compare_load_a
+
+- tapOn: "History"
+- extendedWaitUntil:
+    visible: "Load B"
+    timeout: 10000
+- tapOn: "Load B"
+- extendedWaitUntil:
+    visible: "Nutrition Macro Deltas"
+    timeout: 10000
+
+- tapOn: "History"
+- extendedWaitUntil:
+    visible: "Delete saved scan: Artisan Oat & Choco Cookie"
+    timeout: 10000
+- tapOn: "Delete saved scan: Artisan Oat & Choco Cookie"
+- extendedWaitUntil:
+    visible: "Delete Saved Scan?"
+    timeout: 10000
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "No Saved Scans Yet"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/31_compare_scan_deleted
+
+- tapOn: "Barcodes"
+- extendedWaitUntil:
+    visible: ".*5012345678900.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/32_compare_barcodes
+
+- tapOn: "Delete saved barcode: Artisan Oat & Choco Cookie"
+- extendedWaitUntil:
+    visible: "Remove Saved Barcode?"
+    timeout: 10000
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "Local Barcode Memory Empty"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/33_compare_barcode_deleted

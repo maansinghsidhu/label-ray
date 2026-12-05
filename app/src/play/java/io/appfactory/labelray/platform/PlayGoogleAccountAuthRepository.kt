@@ -2,6 +2,7 @@ package io.appfactory.labelray.platform
 
 import android.content.Context
 import com.google.firebase.FirebaseException
+import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -64,6 +65,14 @@ class PlayGoogleAccountAuthRepository(
         }
     }
 
+    private fun str(
+        resId: Int,
+        vararg args: Any,
+    ): String {
+        val ctx = AppLocaleManager.localizedContext(appContext)
+        return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+    }
+
     override suspend fun signInWithGoogle(
         activityContext: Context,
         previewName: String,
@@ -79,7 +88,7 @@ class PlayGoogleAccountAuthRepository(
                     _state.value.copy(
                         currentUser = profile,
                         isSigningIn = false,
-                        statusMessage = LOCAL_PREVIEW_SIGNIN_MSG,
+                        statusMessage = str(R.string.auth_msg_play_local_signin),
                     )
                 AuthResult.Success(profile)
             } else {
@@ -101,6 +110,7 @@ class PlayGoogleAccountAuthRepository(
         request = PlayEmailAuthRequest(email.trim(), password, isCreate = false, cleanName = ""),
         deps =
         EmailAuthDeps(
+            appContext = appContext,
             initConfigDeferred = initConfigDeferred,
             store = store,
             updateState = { transform -> _state.value = _state.value.transform() },
@@ -122,6 +132,7 @@ class PlayGoogleAccountAuthRepository(
         ),
         deps =
         EmailAuthDeps(
+            appContext = appContext,
             initConfigDeferred = initConfigDeferred,
             store = store,
             updateState = { transform -> _state.value = _state.value.transform() },
@@ -132,18 +143,18 @@ class PlayGoogleAccountAuthRepository(
     override suspend fun sendPasswordReset(email: String): Result<Unit> {
         val cleanEmail = email.trim()
         if (!PlayFirebaseEnv.EMAIL_PATTERN.matches(cleanEmail)) {
-            val msg = "Please enter a valid email address."
+            val msg = str(R.string.auth_error_invalid_email)
             _state.value = _state.value.copy(statusMessage = msg)
             return Result.failure(IllegalArgumentException(msg))
         }
         return try {
             val config = initConfigDeferred.await()
             if (!config.hasLiveFirebase) {
-                _state.value = _state.value.copy(statusMessage = RESET_REQUIRES_CLOUD_MSG)
+                _state.value = _state.value.copy(statusMessage = str(R.string.auth_msg_play_reset_requires_cloud))
                 Result.success(Unit)
             } else {
                 PlayFirebaseEnv.tenantAuth().sendPasswordResetEmail(cleanEmail).awaitTask()
-                _state.value = _state.value.copy(statusMessage = "Password reset link sent to $cleanEmail.")
+                _state.value = _state.value.copy(statusMessage = str(R.string.auth_msg_play_reset_sent, cleanEmail))
                 Result.success(Unit)
             }
         } catch (e: CancellationException) {
@@ -174,7 +185,7 @@ class PlayGoogleAccountAuthRepository(
             _state.value.copy(
                 currentUser = profile,
                 isSigningIn = false,
-                statusMessage = LOCAL_PREVIEW_SIGNIN_MSG,
+                statusMessage = str(R.string.auth_msg_play_local_signin),
             )
         return AuthResult.Success(profile)
     }
@@ -187,7 +198,7 @@ class PlayGoogleAccountAuthRepository(
     override suspend fun syncProfiles(profiles: List<FamilyMemberProfile>): Result<Int> {
         val current =
             _state.value.currentUser
-                ?: return Result.failure(IllegalStateException("Sign in to sync your family profiles."))
+                ?: return Result.failure(IllegalStateException(str(R.string.auth_msg_play_sign_in_to_sync)))
         _state.value = _state.value.copy(isSyncing = true)
         val now = System.currentTimeMillis()
         return try {
@@ -199,7 +210,7 @@ class PlayGoogleAccountAuthRepository(
                         _state.value.copy(
                             isSyncing = false,
                             currentUser = current.copy(lastSyncedEpochMs = now, lastSyncedProfileCount = count),
-                            statusMessage = "Synced $count profile(s) to cloud.",
+                            statusMessage = str(R.string.auth_msg_play_synced_cloud, count),
                         )
                 }.onFailure { err ->
                     _state.value =
@@ -215,7 +226,7 @@ class PlayGoogleAccountAuthRepository(
                     _state.value.copy(
                         isSyncing = false,
                         currentUser = current.copy(lastSyncedEpochMs = now, lastSyncedProfileCount = profiles.size),
-                        statusMessage = "Backed up ${profiles.size} profile(s) locally in preview mode.",
+                        statusMessage = str(R.string.auth_msg_play_synced_preview, profiles.size),
                     )
                 Result.success(profiles.size)
             }
@@ -237,7 +248,7 @@ class PlayGoogleAccountAuthRepository(
                     isSigningIn = false,
                     isSyncing = false,
                     isDeletingAccount = false,
-                    statusMessage = "Signed out. Your on-device scans and profiles remain safe.",
+                    statusMessage = str(R.string.auth_msg_play_signed_out),
                 )
         }
     }
@@ -248,7 +259,7 @@ class PlayGoogleAccountAuthRepository(
             val config = initConfigDeferred.await()
             if (!config.hasLiveFirebase || _state.value.currentUser?.isPreviewAccount == true) {
                 if (_state.value.currentUser == null) {
-                    DeleteAccountResult.Failure("No signed-in account found.")
+                    DeleteAccountResult.Failure(str(R.string.auth_msg_play_no_account))
                 } else {
                     val targetVersion = store.writeVersion.incrementAndGet()
                     store.clearAll()
@@ -257,7 +268,7 @@ class PlayGoogleAccountAuthRepository(
                             _state.value.copy(
                                 currentUser = null,
                                 isDeletingAccount = false,
-                                statusMessage = "Account deleted. Your on-device scans remain safe.",
+                                statusMessage = str(R.string.auth_msg_play_account_deleted),
                             )
                     }
                     DeleteAccountResult.Success
@@ -268,7 +279,7 @@ class PlayGoogleAccountAuthRepository(
                         _state.value.copy(
                             currentUser = null,
                             isDeletingAccount = false,
-                            statusMessage = "Account and synced cloud profiles permanently deleted.",
+                            statusMessage = str(R.string.auth_msg_play_cloud_deleted),
                         )
                 }
             }
@@ -282,16 +293,10 @@ class PlayGoogleAccountAuthRepository(
     override fun clearStatusMessage() {
         _state.value = _state.value.copy(statusMessage = null)
     }
-
-    private companion object {
-        const val LOCAL_PREVIEW_SIGNIN_MSG =
-            "Signed in locally. Profiles stay on this device until cloud backup is enabled."
-        const val RESET_REQUIRES_CLOUD_MSG =
-            "Password reset emails require an active cloud build configuration."
-    }
 }
 
 private data class EmailAuthDeps(
+    val appContext: Context,
     val initConfigDeferred: CompletableDeferred<PlayCloudRuntimeConfig>,
     val store: PlayAccountStoreHelper,
     val updateState: (AccountAuthState.() -> AccountAuthState) -> Unit,
@@ -314,11 +319,13 @@ private suspend fun executeEmailAuth(
             val fallback =
                 request.cleanName.ifBlank { request.email.substringBefore("@").ifBlank { "LabelRay Member" } }
             val profile = activateLocalPreviewProfile(fallback, request.email, AuthProvider.EMAIL, deps.store)
+            val localMsg =
+                AppLocaleManager.localizedContext(deps.appContext).getString(R.string.auth_msg_play_local_signin)
             deps.updateState {
                 copy(
                     currentUser = profile,
                     isSigningIn = false,
-                    statusMessage = "Signed in locally. Profiles stay on this device until cloud backup is enabled.",
+                    statusMessage = localMsg,
                 )
             }
             AuthResult.Success(profile)

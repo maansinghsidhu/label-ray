@@ -67,6 +67,7 @@ import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import io.appfactory.labelray.domain.model.IngredientEntry
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.ui.components.ProPreviewCalloutCard
+import io.appfactory.labelray.ui.screens.scan.localizedProfileName
 import io.appfactory.labelray.ui.theme.MonoCodeStyle
 import kotlinx.coroutines.delay
 
@@ -315,11 +316,12 @@ private fun FamilyMemberChip(
     onRequestDeleteMember: (Long) -> Unit,
 ) {
     val selected = member.id == state.selectedProfileId
+    val displayName = localizedProfileName(member.name)
     val sweepStateWord =
         stringResource(
             if (member.isActive) R.string.profiles_sweep_state_on else R.string.profiles_sweep_state_off,
         )
-    val sweepChipCd = stringResource(R.string.profiles_sweep_chip_cd, member.name, sweepStateWord)
+    val sweepChipCd = stringResource(R.string.profiles_sweep_chip_cd, displayName, sweepStateWord)
     Surface(
         color =
         if (selected) {
@@ -345,7 +347,7 @@ private fun FamilyMemberChip(
                 onClick = { onAction(ProfilesAction.SelectProfile(member.id)) },
                 label = {
                     Text(
-                        text = "${member.name} (${member.presets.size})",
+                        text = "$displayName (${member.presets.size})",
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -376,7 +378,7 @@ private fun FamilyMemberChip(
                 ) {
                     Icon(
                         Icons.Outlined.DeleteOutline,
-                        contentDescription = stringResource(R.string.profiles_cd_delete_member, member.name),
+                        contentDescription = stringResource(R.string.profiles_cd_delete_member, displayName),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -392,6 +394,7 @@ private fun ProfilePresetEditorCard(
     onAction: (ProfilesAction) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val displayName = localizedProfileName(profile.name)
     var customInput by rememberSaveable(profile.id) { mutableStateOf("") }
 
     Surface(
@@ -402,7 +405,7 @@ private fun ProfilePresetEditorCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                stringResource(R.string.profiles_editing_format, profile.name),
+                stringResource(R.string.profiles_editing_format, displayName),
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(

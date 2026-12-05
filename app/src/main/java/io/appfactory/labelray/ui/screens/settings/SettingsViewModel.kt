@@ -2,6 +2,7 @@ package io.appfactory.labelray.ui.screens.settings
 
 import android.content.Context
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -9,6 +10,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
@@ -17,6 +19,7 @@ import io.appfactory.labelray.data.repository.clearAllCachedScans
 import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.platform.AccountAuthRepository
 import io.appfactory.labelray.platform.AccountAuthState
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.AuthProviderMode
 import io.appfactory.labelray.platform.AuthResult
@@ -136,7 +139,8 @@ class SettingsViewModel(
     private val localFeedback = MutableStateFlow<String?>(null)
     private val ioErrorHandler =
         CoroutineExceptionHandler { _, _ ->
-            localFeedback.value = "Unable to save settings right now. Check available storage."
+            localFeedback.value =
+                settingsStr(preferencesRepository, R.string.settings_error_save)
         }
 
     private val repoCombo =
@@ -194,7 +198,11 @@ class SettingsViewModel(
                 viewModelScope.launch {
                     entitlementRepository.setPreviewTier(if (action.enabled) AppTier.PRO else AppTier.FREE)
                     localFeedback.value =
-                        if (action.enabled) "LabelRay Pro preview enabled." else "Switched to Free tier."
+                        if (action.enabled) {
+                            settingsStr(preferencesRepository, R.string.settings_banner_pro_enabled)
+                        } else {
+                            settingsStr(preferencesRepository, R.string.settings_banner_free_enabled)
+                        }
                 }
             is SettingsAction.SelectPlan -> {
                 selectedPlan.value = action.plan
@@ -204,7 +212,13 @@ class SettingsViewModel(
                 val plan = selectedPlan.value
                 viewModelScope.launch {
                     entitlementRepository.setPreviewTier(AppTier.PRO)
-                    localFeedback.value = "${plan.title} Pro access is now active on this device."
+                    val planTitle = settingsStr(preferencesRepository, plan.titleRes)
+                    localFeedback.value =
+                        settingsStr(
+                            preferencesRepository,
+                            R.string.settings_banner_plan_active,
+                            planTitle,
+                        )
                 }
             }
             SettingsAction.RestorePurchases ->
@@ -213,9 +227,12 @@ class SettingsViewModel(
                     val tier = result.getOrNull()
                     localFeedback.value =
                         when {
-                            result.isFailure -> "Couldn't check previous purchases right now. Try again shortly."
-                            tier == AppTier.PRO -> "Pro entitlement restored."
-                            else -> "No previous Pro purchase found; Free features remain ready."
+                            result.isFailure ->
+                                settingsStr(preferencesRepository, R.string.settings_banner_restore_failed)
+                            tier == AppTier.PRO ->
+                                settingsStr(preferencesRepository, R.string.settings_banner_restore_pro)
+                            else ->
+                                settingsStr(preferencesRepository, R.string.settings_banner_restore_free)
                         }
                 }
             else -> return false
@@ -238,7 +255,8 @@ class SettingsViewModel(
             SettingsAction.ClearCachedScans ->
                 viewModelScope.launch(ioErrorHandler) {
                     scanHistoryRepository.clearAllCachedScans()
-                    localFeedback.value = "Cleared saved scan history cache."
+                    localFeedback.value =
+                        settingsStr(preferencesRepository, R.string.settings_banner_cleared_cache)
                 }
             SettingsAction.ClearLocalFeedback -> localFeedback.value = null
             else -> return false
@@ -314,9 +332,9 @@ class SettingsViewModel(
             if (reauth.isFailure) {
                 val fallbackMsg =
                     if (method is ReauthMethod.Google) {
-                        "Google verification failed."
+                        settingsStr(preferencesRepository, R.string.settings_error_reauth_google)
                     } else {
-                        "Password verification failed."
+                        settingsStr(preferencesRepository, R.string.settings_error_reauth_password)
                     }
                 updatePendingReauth(
                     current.copy(
@@ -334,7 +352,8 @@ class SettingsViewModel(
         when (val res = accountAuthRepository.deleteAccount()) {
             DeleteAccountResult.Success -> {
                 updatePendingReauth(null)
-                localFeedback.value = "Account deleted. Your on-device scans remain safe."
+                localFeedback.value =
+                    settingsStr(preferencesRepository, R.string.settings_banner_account_deleted)
             }
             is DeleteAccountResult.RequiresRecentLogin -> {
                 updatePendingReauth(
@@ -444,4 +463,13 @@ class SettingsViewModel(
             }
         }
     }
+}
+
+private fun settingsStr(
+    preferencesRepository: LabelRayPreferencesRepository,
+    @StringRes resId: Int,
+    vararg args: Any,
+): String {
+    val ctx = AppLocaleManager.localizedContext(preferencesRepository.appContext)
+    return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
 }

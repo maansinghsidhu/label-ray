@@ -7,6 +7,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import io.appfactory.labelray.MainActivity
+import io.appfactory.labelray.R
 
 /**
  * Quick Settings Tile ("Quick Label Check") launching LabelRay directly into
@@ -17,9 +18,9 @@ class QuickLabelCheckTileService : TileService() {
         super.onStartListening()
         qsTile?.apply {
             state = Tile.STATE_ACTIVE
-            label = "Quick Label Check"
+            label = getString(R.string.tile_quick_label_check)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = "Offline AR Scan"
+                subtitle = getString(R.string.tile_quick_label_subtitle)
             }
             updateTile()
         }

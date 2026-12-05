@@ -1,7 +1,9 @@
 package io.appfactory.labelray.ui.screens.scan
 
+import android.content.Context
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.SavedStateHandle
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.repository.ScanHistoryRepository
 import io.appfactory.labelray.domain.model.DemoLabelBenchSamples
 import io.appfactory.labelray.domain.model.LabelScanAnalysis
@@ -166,14 +168,15 @@ internal suspend fun maybeAutoSaveResult(
 }
 
 internal suspend fun saveScanHelper(
+    context: Context,
     repository: ScanHistoryRepository,
     analysis: LabelScanAnalysis,
     action: ScanAction.SaveScan,
 ): String {
     repository.saveScan(analysis, action.productName, action.addToPantryAudit)
     return if (action.addToPantryAudit) {
-        "Saved to History & Pantry Audit."
+        context.getString(R.string.scan_banner_saved_audit)
     } else {
-        "Saved to Scan History & Barcode Memory."
+        context.getString(R.string.scan_banner_saved_history)
     }
 }

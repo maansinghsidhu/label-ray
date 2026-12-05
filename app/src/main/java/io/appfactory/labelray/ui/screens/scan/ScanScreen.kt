@@ -48,6 +48,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.labelray.R
+import io.appfactory.labelray.domain.model.DemoLabelBenchSamples
 import io.appfactory.labelray.ui.components.ArHighlightOverlay
 import io.appfactory.labelray.ui.components.IngredientDetailSheet
 import io.appfactory.labelray.ui.components.LabelCameraPreview
@@ -376,8 +377,13 @@ private fun ScanDialogsAndSheets(
         )
     }
     if (showSaveDialog) {
+        val localizedSampleTitle =
+            DemoLabelBenchSamples.samples
+                .firstOrNull { it.id == state.activeSampleId }
+                ?.let { stringResource(it.titleRes) }
         val defaultTitle =
-            state.analysis?.knownBarcodeProductName
+            localizedSampleTitle
+                ?: state.analysis?.knownBarcodeProductName
                 ?: state.analysis?.structuredFields?.productTitleGuess
                 ?: stringResource(R.string.scan_default_grocery_label)
         SaveScanDialog(

@@ -32,8 +32,18 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Fast-fail static analysis, compile & unit tests
-        run: ./gradlew spotlessCheck detekt compileFossDebugKotlin testFossDebugUnitTest --no-daemon
+      - name: Fast-fail static analysis, lint, compile & unit tests (both flavors)
+        run: ./gradlew spotlessCheck detekt lintFossDebug testFossDebugUnitTest testPlayDebugUnitTest --no-daemon
+
+      - name: Print failed test details if Stage 1 failed
+        if: failure()
+        run: |
+          for f in app/build/test-results/*/TEST-*.xml; do
+            if grep -qE '<failure|<error' "$f" 2>/dev/null; then
+              echo "=== $f ==="
+              cat "$f"
+            fi
+          done
 
   release-and-maestro:
     name: Stage 2 - Dual-Flavor R8 Release & KVM Maestro E2E
@@ -61,6 +71,39 @@ jobs:
 
       - name: Build Dual-Flavor Release APKs (R8 Check) & FossDebug APK
         run: ./gradlew assembleFossRelease assemblePlayRelease assembleFossDebug --no-daemon
+
+      - name: FOSS Binary Purity Check (Zero Google/Firebase/Billing blobs)
+        run: |
+          FOSS_APK=$(find app/build/outputs/apk/foss/release -name "*.apk" | head -n 1)
+          if [ -z "$FOSS_APK" ]; then echo "Missing fossRelease APK"; exit 1; fi
+          python3 - "$FOSS_APK" << 'PYEOF'
+          import sys, zipfile
+          apk = sys.argv[1]
+          forbidden = [
+              b"com/google/firebase",
+              b"Lcom/google/firebase",
+              b"com/google/android/gms",
+              b"Lcom/google/android/gms",
+              b"com/google/mlkit",
+              b"Lcom/google/mlkit",
+              b"com/android/billingclient",
+              b"Lcom/android/billingclient",
+              b"com/google/android/libraries/identity",
+              b"Lcom/google/android/libraries/identity",
+          ]
+          hits = []
+          with zipfile.ZipFile(apk) as zf:
+              for name in zf.namelist():
+                  if name.endswith(".dex") or name.startswith("lib/") or name.endswith(".properties"):
+                      data = zf.read(name)
+                      for pat in forbidden:
+                          if pat in data:
+                              hits.append((name, pat.decode()))
+          if hits:
+              print("FOSS purity violation:", hits[:10])
+              sys.exit(1)
+          print(f"FOSS purity check passed for {apk}")
+          PYEOF
 
       - name: Enable KVM hardware acceleration
         run: |
@@ -111,7 +154,7 @@ jobs:
 
           gh pr comment "${{ github.event.pull_request.number }}" --body "$(cat <<EOF
           ### ${STATUS_EMOJI} 2-Stage KVM + Maestro CI Summary
-          - **Stage 1 (\`compile-check\`)**: ✅ Passed (\`spotlessCheck\`, \`detekt\`, \`compileFossDebugKotlin\`, \`testFossDebugUnitTest\`)
+          - **Stage 1 (\`compile-check\`)**: ✅ Passed (\`spotlessCheck\`, \`detekt\`, \`lintFossDebug\`, \`testFossDebugUnitTest\`, \`testPlayDebugUnitTest\`)
           - **Dual-Flavor R8 Release APKs**: FOSS (\`${FOSS_SIZE}\`) | Play (\`${PLAY_SIZE}\`)
           - **Stage 2 (\`Maestro E2E\` on KVM API 33)**: \`${MAESTRO_OUTCOME}\`
           - **Review Artifacts**: Download \`ci-review-artifacts-${{ github.run_id }}\` (Maestro screenshots, screenrecord MP4, and release APKs) from [this workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).

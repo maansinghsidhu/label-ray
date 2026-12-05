@@ -1,0 +1,177 @@
+appId: io.appfactory.labelray
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible: "Food"
+    timeout: 20000
+- assertVisible: "Scan"
+- assertVisible: "Food"
+- assertVisible: "Cosmetic INCI"
+- assertVisible: "Enable Live Camera"
+- assertVisible: "Scan Photo"
+- assertVisible: "Paste Label"
+- takeScreenshot: maestro-artifacts/buttons/01_scan_home
+
+- tapOn: "Cosmetic INCI"
+- extendedWaitUntil:
+    visible: "Inspect Card"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/02_scan_mode_cosmetic
+
+- tapOn: "Food"
+- extendedWaitUntil:
+    visible: ".*5012345678900.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/03_scan_mode_food
+
+- repeat:
+    while:
+      notVisible: "Savory Pantry Broth Cube"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
+- tapOn: "Savory Pantry Broth Cube"
+- extendedWaitUntil:
+    visible: ".*4009876543211.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/04_scan_sample_broth
+
+- repeat:
+    while:
+      notVisible: "Botanical Barrier Cream INCI"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
+- tapOn: "Botanical Barrier Cream INCI"
+- extendedWaitUntil:
+    visible: ".*3600550998877.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/05_scan_sample_inci
+
+- repeat:
+    while:
+      notVisible: "Paste Label"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 24%"
+          end: "50%, 42%"
+          duration: 350
+- tapOn: "Paste Label"
+- extendedWaitUntil:
+    visible: "Analyze Offline"
+    timeout: 10000
+- tapOn: "Analyze Offline"
+- extendedWaitUntil:
+    visible: "Inspect Card"
+    timeout: 15000
+- assertVisible: "Inspect Card"
+- takeScreenshot: maestro-artifacts/buttons/06_scan_paste_analyzed
+
+- repeat:
+    while:
+      notVisible: "Artisan Oat & Choco Cookie"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
+- tapOn: "Artisan Oat & Choco Cookie"
+- extendedWaitUntil:
+    visible: ".*5012345678900.*"
+    timeout: 10000
+
+- tapOn: "Save Barcode"
+- extendedWaitUntil:
+    visible: "Remember Local Barcode"
+    timeout: 10000
+- tapOn: "Save Offline"
+- extendedWaitUntil:
+    visible: "Saved barcode 5012345678900 to local memory."
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/07_scan_barcode_saved
+
+- tapOn: "Inspect Whey, status avoid"
+- extendedWaitUntil:
+    visible: "Profile & Family Triggers"
+    timeout: 10000
+- assertVisible: "Whey"
+- assertVisible: "Explore LabelRay Pro"
+- takeScreenshot: maestro-artifacts/buttons/08_scan_ingredient_sheet
+- back
+- extendedWaitUntil:
+    notVisible: "Profile & Family Triggers"
+    timeout: 10000
+
+- extendedWaitUntil:
+    visible: "Inspect Card"
+    timeout: 10000
+- tapOn: "Inspect Card"
+- extendedWaitUntil:
+    visible: ".*Multi-Field Structured Label Parser.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/09_scan_structured_sheet_free
+- back
+- extendedWaitUntil:
+    notVisible: ".*Multi-Field Structured Label Parser.*"
+    timeout: 10000
+
+- extendedWaitUntil:
+    visible: "Inspect Card"
+    timeout: 10000
+- tapOn:
+    text: "Save"
+    below: "Inspect Whey, status avoid"
+- extendedWaitUntil:
+    visible: "Save Label & Barcode Memory"
+    timeout: 10000
+- tapOn: "Include in Batch Pantry Audit"
+- tapOn: "Include in Batch Pantry Audit"
+- tapOn:
+    text: "Save"
+    below: "Include in Batch Pantry Audit"
+- extendedWaitUntil:
+    visible: "Saved to History & Pantry Audit."
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/10_scan_saved_to_history
+
+- tapOn: "Pin A"
+- extendedWaitUntil:
+    visible: "Pinned to Compare Slot A."
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/11_scan_pin_a
+
+- repeat:
+    while:
+      notVisible: "Organic Olive & Fig Oat Bar"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
+- tapOn: "Organic Olive & Fig Oat Bar"
+- extendedWaitUntil:
+    visible: ".*7290011223344.*"
+    timeout: 10000
+- tapOn: "Pin B"
+- extendedWaitUntil:
+    visible: "Pinned to Compare Slot B."
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/12_scan_pin_b
+
+- tapOn: "Switch"
+- extendedWaitUntil:
+    visible: "Profiles & Additive Glossary"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/13_scan_profile_strip_nav

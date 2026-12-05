@@ -93,6 +93,14 @@ object AppLocaleManager {
         return if (normalized.isEmpty()) base else createLocalizedContext(base, normalized)
     }
 
+    fun localizedContext(context: Context): Context {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return context
+        }
+        val tag = getSelectedLocaleTag(context)
+        return if (tag.isEmpty()) context else createLocalizedContext(context, tag)
+    }
+
     fun createLocalizedContext(
         base: Context,
         languageTag: String,

@@ -70,9 +70,14 @@ import io.appfactory.labelray.ui.theme.ThemePreference
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
-private val SyncTimestampFormatter =
-    DateTimeFormatter.ofPattern("MMM d, HH:mm").withZone(ZoneId.systemDefault())
+private fun formatSyncTimestamp(epochMs: Long): String = DateTimeFormatter
+    .ofLocalizedDateTime(FormatStyle.SHORT)
+    .withLocale(Locale.getDefault())
+    .withZone(ZoneId.systemDefault())
+    .format(Instant.ofEpochMilli(epochMs))
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -238,7 +243,7 @@ private fun SignedInAccountBlock(
             val syncedText =
                 user.lastSyncedEpochMs?.let { epoch ->
                     val count = user.lastSyncedProfileCount ?: profileCount
-                    val timeLabel = SyncTimestampFormatter.format(Instant.ofEpochMilli(epoch))
+                    val timeLabel = formatSyncTimestamp(epoch)
                     stringResource(R.string.settings_synced_profiles_format, count, timeLabel)
                 } ?: stringResource(R.string.settings_ready_sync_profiles_format, profileCount)
             Text(

@@ -1,0 +1,217 @@
+appId: io.appfactory.labelray
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 20000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Subscription & Plan"
+    timeout: 10000
+- assertVisible: "Settings"
+- takeScreenshot: maestro-artifacts/buttons/34_settings_top
+
+- tapOn: "Create Local Vault Profile"
+- extendedWaitUntil:
+    visible: "Account & Profile Sync"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/35_auth_screen
+- tapOn: "Continue Without Account (Offline Mode)"
+- extendedWaitUntil:
+    visible: "Create Local Vault Profile"
+    timeout: 10000
+
+- tapOn: "Create Local Vault Profile"
+- extendedWaitUntil:
+    visible: "Save Local Vault Profile"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Save Local Vault Profile"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Save Local Vault Profile"
+- extendedWaitUntil:
+    visible: "Sync Now"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/36_settings_vault_signed_in
+
+- tapOn: "Sync Now"
+- extendedWaitUntil:
+    visible: "OK"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/37_settings_sync_now
+- tapOn: "OK"
+
+- tapOn: "Log Out"
+- extendedWaitUntil:
+    visible: "Log Out of Account?"
+    timeout: 10000
+- tapOn:
+    text: "Log Out"
+    below: "Log Out of Account?"
+- extendedWaitUntil:
+    visible: "Create Local Vault Profile"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/38_settings_logged_out
+
+- scrollUntilVisible:
+    element: "Compare Plans & Upgrade"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Compare Plans & Upgrade"
+- extendedWaitUntil:
+    visible: "Subscription & Plans"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/39_plans_free
+
+- scrollUntilVisible:
+    element: "Monthly"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Monthly"
+- scrollUntilVisible:
+    element: "Lifetime"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Lifetime"
+- scrollUntilVisible:
+    element: "Upgrade with Lifetime ($29.99)"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Upgrade with Lifetime ($29.99)"
+- extendedWaitUntil:
+    visible: "Switch Active Preview (Lifetime)"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/40_plans_pro_activated
+
+- scrollUntilVisible:
+    element: "Restore Purchases"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Restore Purchases"
+- tapOn: "Terms of Service"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- tapOn: "Close"
+- tapOn: "Privacy Policy"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- tapOn: "Close"
+- back
+
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Slate-Forest (Dark)"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Slate-Forest (Dark)"
+- takeScreenshot: maestro-artifacts/buttons/41_settings_dark_theme
+- tapOn: "Follow System"
+
+- scrollUntilVisible:
+    element: "Cosmetic INCI"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Cosmetic INCI"
+- tapOn: "Food Labels"
+
+- scrollUntilVisible:
+    element: "Auto-Save History"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Material You Chrome"
+- tapOn: "Allergen Lock Haptics"
+- tapOn: "Auto-Save History"
+- takeScreenshot: maestro-artifacts/buttons/42_settings_prefs
+
+- scrollUntilVisible:
+    element: "Language"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Language"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/43_settings_language_dialog
+- tapOn: "Cancel"
+
+- scrollUntilVisible:
+    element: "Privacy Policy"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Privacy Policy"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/44_settings_privacy_dialog
+- tapOn: "Close"
+
+- tapOn: "Terms of Service"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/45_settings_terms_dialog
+- tapOn: "Close"
+
+- scrollUntilVisible:
+    element: "Open-Source Licenses"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Open-Source Licenses"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/46_settings_licenses_dialog
+- tapOn: "Close"
+
+- scrollUntilVisible:
+    element: "Developer / Preview"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Developer / Preview"
+- extendedWaitUntil:
+    visible: "Preview Mode (Free ↔ Pro)"
+    timeout: 10000
+- scrollUntilVisible:
+    element: ".*Channel:.*"
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/47_settings_dev_expanded
+
+- tapOn: "Preview Mode (Free ↔ Pro)"
+- extendedWaitUntil:
+    visible: ".*Source: FREE.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/48_settings_dev_toggled_free
+- tapOn: "Preview Mode (Free ↔ Pro)"
+- extendedWaitUntil:
+    visible: ".*Source: PRO.*"
+    timeout: 10000
+
+- tapOn: "Scan"
+- extendedWaitUntil:
+    visible: "Inspect Card"
+    timeout: 10000
+- tapOn: "Inspect Card"
+- extendedWaitUntil:
+    visible: ".*Parsed Ingredients.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/49_scan_structured_sheet_pro
+- back
+
+- extendedWaitUntil:
+    visible: "Inspect Whey, status avoid"
+    timeout: 10000
+- tapOn: "Inspect Whey, status avoid"
+- extendedWaitUntil:
+    visible: "Plain-English Chemical & Origin Explainer"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/50_scan_ingredient_sheet_pro
+- back

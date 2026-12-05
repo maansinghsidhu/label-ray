@@ -28,7 +28,8 @@ data class UserSettings(
 class LabelRayPreferencesRepository(
     context: Context,
 ) {
-    private val dataStore = AppDataStoreProvider.getPreferencesDataStore(context, "labelray_settings")
+    internal val appContext: Context = context.applicationContext ?: context
+    private val dataStore = AppDataStoreProvider.getPreferencesDataStore(appContext, "labelray_settings")
 
     private val themeKey = stringPreferencesKey("theme_preference")
     private val dynamicColorKey = booleanPreferencesKey("use_dynamic_color")
