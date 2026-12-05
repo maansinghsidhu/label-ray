@@ -28,13 +28,13 @@
 | HUD Top Bar (Live Camera) | Torch `IconButton` | Toggles CameraX torch flash on/off | **REAL & WORKING** |
 | HUD Top Bar (Live Camera) | Freeze/Resume `IconButton` | Freezes preview frame & pauses OCR, or resumes live scan | **REAL & WORKING** |
 | HUD Top Bar (Camera Granted) | Demo Bench / Live Camera `IconButton` | Toggles between live CameraX viewfinder and offline Demo/Photo Bench | **REAL & WORKING** |
-| HUD Top Bar | Active Profile Strip (`Switch`) | Navigates directly to `ProfilesScreen` | **REAL & WORKING** |
+| HUD Top Bar | Active Profile Strip (`Switch`) | Navigates directly to `ProfilesScreen` | **FIXED** — Resolves default `"My Profile"` to `R.string.scan_my_profile` via `localizedProfileName` across all 13 locales |
 | Demo Bench Actions | `Enable Live Camera` Button | Requests `CAMERA` runtime permission and switches to live camera | **REAL & WORKING** |
 | Demo Bench Actions | `Scan Photo` OutlinedButton | Opens Android Photo Picker (`PickVisualMedia`) and runs offline OCR | **REAL & WORKING** |
 | Demo Bench Actions | `Paste Label` OutlinedButton | Opens `PasteLabelDialog` with editable ingredient text | **REAL & WORKING** |
 | `PasteLabelDialog` | `Analyze Offline` Button | Analyzes custom text offline and updates AR highlights + verdict tray | **FIXED** — Uses localized `R.string.scan_source_pasted_label` & localized banner |
 | `PasteLabelDialog` | `Cancel` TextButton | Dismisses dialog without changing current scan | **REAL & WORKING** |
-| Simulated Packaging / Live AR | AR Bounding-Box Pill (`ArHighlightOverlay`) | Opens `IngredientDetailSheet` for tapped compound | **REAL & WORKING** |
+| Simulated Packaging / Live AR | AR Bounding-Box Pill (`ArHighlightOverlay`) | Opens `IngredientDetailSheet` for tapped compound | **FIXED** — Wrapped `ArHighlightOverlay` inside `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr)` so AR pills stay aligned over Canvas boxes in Arabic RTL |
 | Simulated Packaging Card | Sample Title Display | Shows localized sample product title or parsed title | **FIXED** — Resolves `sample.titleRes` so non-English locales don't show English sample title |
 | Demo Sample List | 4 Sample Cards (`Cookie`, `Broth Cube`, `Clean Bar`, `Botanical Cream`) | Loads sample text + OCR tokens, runs `IngredientMatcher`, updates tray & AR boxes | **FIXED** — Localized `"Loaded sample: ..."` status banner |
 | Verdict Bottom Tray | `Save Barcode` TextButton | Opens `SaveBarcodeDialog` pre-filled with detected barcode | **REAL & WORKING** |
