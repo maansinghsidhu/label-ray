@@ -1,5 +1,6 @@
 package io.appfactory.labelray.ui.screens.profiles
 
+import android.content.Context
 import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -16,6 +17,7 @@ import io.appfactory.labelray.data.repository.FamilyProfileRepository
 import io.appfactory.labelray.domain.model.DietaryPreset
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import io.appfactory.labelray.domain.model.IngredientEntry
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.EntitlementRepository
 import kotlinx.coroutines.Dispatchers
@@ -103,6 +105,7 @@ class ProfilesViewModel(
     private val preferencesRepository: LabelRayPreferencesRepository,
     private val entitlementRepository: EntitlementRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val appContext: Context? = null,
 ) : ViewModel() {
     private val localState = MutableStateFlow(restoreLocalState(savedStateHandle))
     private val glossaryResults = MutableStateFlow<List<IngredientEntry>>(emptyList())
@@ -213,6 +216,12 @@ class ProfilesViewModel(
         }
     }
 
+    private fun str(
+        @StringRes resId: Int,
+        fallback: String,
+        vararg args: Any,
+    ): String = appContext?.let { AppLocaleManager.localizedContext(it).getString(resId, *args) } ?: fallback
+
     private fun addCustomAvoidTerm(
         profileId: Long,
         term: String,
@@ -220,7 +229,13 @@ class ProfilesViewModel(
         val clean = term.trim()
         if (clean.length < 2) {
             localState.value =
-                localState.value.copy(statusMessage = "Custom avoid watchwords must be at least 2 characters.")
+                localState.value.copy(
+                    statusMessage =
+                    str(
+                        R.string.profiles_error_watchword_short,
+                        "Custom avoid watchwords must be at least 2 characters.",
+                    ),
+                )
             return
         }
         viewModelScope.launch {
@@ -255,21 +270,36 @@ class ProfilesViewModel(
             if (entitlementRepository.tier.value != AppTier.PRO) {
                 localState.value =
                     localState.value.copy(
-                        statusMessage = "Multi-member family profiles are included with LabelRay Pro.",
+                        statusMessage =
+                        str(
+                            R.string.profiles_pro_required_family,
+                            "Multi-member family profiles are included with LabelRay Pro.",
+                        ),
                     )
                 return@launch
             }
             val newId = profileRepository.addFamilyMember(name, presets, customAvoidTerms)
             preferencesRepository.setActiveSingleProfileId(newId)
             preferencesRepository.setFamilySweepEnabled(true)
-            localState.value = localState.value.copy(statusMessage = "Added family profile \"$name\".")
+            localState.value =
+                localState.value.copy(
+                    statusMessage =
+                    str(
+                        R.string.profiles_banner_added_member,
+                        "Added family profile \"$name\".",
+                        name,
+                    ),
+                )
         }
     }
 
     private fun unlockProPreview() {
         viewModelScope.launch {
             entitlementRepository.setPreviewTier(AppTier.PRO)
-            localState.value = localState.value.copy(statusMessage = "LabelRay Pro features unlocked.")
+            localState.value =
+                localState.value.copy(
+                    statusMessage = str(R.string.profiles_banner_pro_unlocked, "LabelRay Pro features unlocked."),
+                )
         }
     }
 
@@ -336,6 +366,7 @@ class ProfilesViewModel(
             preferencesRepository = container.preferencesRepository,
             entitlementRepository = container.entitlementRepository,
             savedStateHandle = savedStateHandle,
+            appContext = container.applicationContext,
         )
 
         private fun restoreLocalState(savedStateHandle: SavedStateHandle): LocalProfilesState {

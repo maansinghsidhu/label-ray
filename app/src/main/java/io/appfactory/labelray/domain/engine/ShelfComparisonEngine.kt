@@ -4,11 +4,20 @@ import io.appfactory.labelray.domain.model.IngredientSeverity
 import io.appfactory.labelray.domain.model.LabelScanAnalysis
 import kotlin.math.abs
 
+enum class ComparisonSummaryKind {
+    LEFT_FEWER_AVOID,
+    RIGHT_FEWER_AVOID,
+    LEFT_FEWER_AMBIGUOUS,
+    RIGHT_FEWER_AMBIGUOUS,
+    TIE,
+}
+
 data class MacroDelta(
     val label: String,
     val leftDisplay: String,
     val rightDisplay: String,
     val deltaLabel: String,
+    val deltaNumericDisplay: String? = null,
 )
 
 data class ShelfComparisonResult(
@@ -25,6 +34,7 @@ data class ShelfComparisonResult(
     val rightCrossContact: List<String>,
     val macroDeltas: List<MacroDelta>,
     val cleanerChoiceSummary: String,
+    val summaryKind: ComparisonSummaryKind = ComparisonSummaryKind.TIE,
 )
 
 /**
@@ -57,6 +67,7 @@ object ShelfComparisonEngine {
             rightCrossContact = right.structuredFields.mayContainWarnings,
             macroDeltas = buildMacroDeltas(left, right),
             cleanerChoiceSummary = buildCleanerSummary(leftName, rightName, left, right),
+            summaryKind = resolveSummaryKind(left, right),
         )
     }
 
@@ -86,18 +97,36 @@ object ShelfComparisonEngine {
             val r = rightMacros[label]
             val lText = l?.let { "${it.value} ${it.unit}" } ?: "—"
             val rText = r?.let { "${it.value} ${it.unit}" } ?: "—"
-            val deltaText =
+            val numericDisplay =
                 if (l?.numericValue != null && r?.numericValue != null) {
                     val diff = r.numericValue - l.numericValue
                     val formatted =
                         if (abs(diff - diff.toLong()) < 0.01) diff.toLong().toString() else "%.1f".format(diff)
                     val prefix = if (diff > 0) "+" else ""
-                    "$prefix$formatted ${r.unit} (B vs A)"
+                    "$prefix$formatted ${r.unit}"
                 } else {
-                    "N/A"
+                    null
                 }
-            MacroDelta(label = label, leftDisplay = lText, rightDisplay = rText, deltaLabel = deltaText)
+            val deltaText = numericDisplay?.let { "$it (B vs A)" } ?: "N/A"
+            MacroDelta(
+                label = label,
+                leftDisplay = lText,
+                rightDisplay = rText,
+                deltaLabel = deltaText,
+                deltaNumericDisplay = numericDisplay,
+            )
         }
+    }
+
+    private fun resolveSummaryKind(
+        left: LabelScanAnalysis,
+        right: LabelScanAnalysis,
+    ): ComparisonSummaryKind = when {
+        left.avoidCount < right.avoidCount -> ComparisonSummaryKind.LEFT_FEWER_AVOID
+        right.avoidCount < left.avoidCount -> ComparisonSummaryKind.RIGHT_FEWER_AVOID
+        left.ambiguousCount < right.ambiguousCount -> ComparisonSummaryKind.LEFT_FEWER_AMBIGUOUS
+        right.ambiguousCount < left.ambiguousCount -> ComparisonSummaryKind.RIGHT_FEWER_AMBIGUOUS
+        else -> ComparisonSummaryKind.TIE
     }
 
     private fun buildCleanerSummary(

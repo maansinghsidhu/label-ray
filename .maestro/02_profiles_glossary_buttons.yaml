@@ -1,0 +1,133 @@
+appId: io.appfactory.labelray
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Profiles"
+    timeout: 20000
+- tapOn: "Profiles"
+- extendedWaitUntil:
+    visible: "Profiles & Additive Glossary"
+    timeout: 10000
+
+- scrollUntilVisible:
+    element: "Gluten-Free"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Gluten-Free"
+- takeScreenshot: maestro-artifacts/buttons/14_profiles_preset_toggle
+
+- scrollUntilVisible:
+    element: "Personal Avoid Watchwords"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "e.g. stevia, annatto, niacinamide"
+- inputText: "carrageenan"
+- hideKeyboard
+- tapOn: "Add watchword"
+- extendedWaitUntil:
+    visible: "carrageenan"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/15_profiles_watchword_added
+
+- tapOn: "Remove watchword carrageenan"
+- extendedWaitUntil:
+    notVisible: "carrageenan"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/16_profiles_watchword_removed
+
+- scrollUntilVisible:
+    element: "Explore LabelRay Pro"
+    direction: UP
+    timeout: 10000
+- tapOn: "Explore LabelRay Pro"
+- extendedWaitUntil:
+    visible: "Subscription & Plans"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Upgrade with Yearly ($14.99)"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Upgrade with Yearly ($14.99)"
+- extendedWaitUntil:
+    visible: "Switch Active Preview (Yearly)"
+    timeout: 10000
+- back
+
+- extendedWaitUntil:
+    visible: "Multi-Member Family Sweep"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/17_profiles_pro_family_sweep
+
+- tapOn: "Add Family Member"
+- extendedWaitUntil:
+    visible: "New Family Member Profile"
+    timeout: 10000
+- tapOn: "Member Name (e.g. Maya)"
+- inputText: "Maya"
+- hideKeyboard
+- tapOn: "Create"
+- extendedWaitUntil:
+    visible: "Maya"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/18_profiles_member_added
+
+- tapOn: "ON"
+- extendedWaitUntil:
+    visible: "OFF"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/19_profiles_member_sweep_toggle
+
+- tapOn: "Delete Maya"
+- extendedWaitUntil:
+    visible: "Remove Family Profile?"
+    timeout: 10000
+- tapOn: "Remove"
+- extendedWaitUntil:
+    notVisible: "Remove Family Profile?"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/20_profiles_member_deleted
+
+- tapOn: "E-Numbers & INCI"
+- extendedWaitUntil:
+    visible: "Search E471, casein, carmine, parfum, lanolin..."
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/21_glossary_all
+
+- tapOn: "E-Numbers"
+- tapOn: "Allergens"
+- tapOn: "Cosmetic INCI"
+- tapOn: "Ambiguous"
+- takeScreenshot: maestro-artifacts/buttons/22_glossary_filters
+- tapOn: "All"
+
+- tapOn: "Search E471, casein, carmine, parfum, lanolin..."
+- inputText: "zzzznotfound99"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "No Matching E-Numbers or INCI Terms"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/23_glossary_empty
+
+- tapOn: "Clear search"
+- extendedWaitUntil:
+    notVisible: "No Matching E-Numbers or INCI Terms"
+    timeout: 10000
+
+- tapOn: "Search E471, casein, carmine, parfum, lanolin..."
+- inputText: "E471"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Mono- and Diglycerides of Fatty Acids"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/24_glossary_search_e471
+
+- tapOn: "Mono- and Diglycerides of Fatty Acids"
+- extendedWaitUntil:
+    visible: "Done"
+    timeout: 10000
+- assertVisible: "Done"
+- takeScreenshot: maestro-artifacts/buttons/25_glossary_detail_dialog
+- tapOn: "Done"
+- extendedWaitUntil:
+    notVisible: "Done"
+    timeout: 10000

@@ -2,6 +2,7 @@ package io.appfactory.labelray.ui.screens.settings
 
 import android.content.Context
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -9,6 +10,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.preferences.LabelRayPreferencesRepository
 import io.appfactory.labelray.data.preferences.UserSettings
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
@@ -17,6 +19,7 @@ import io.appfactory.labelray.data.repository.clearAllCachedScans
 import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.platform.AccountAuthRepository
 import io.appfactory.labelray.platform.AccountAuthState
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.platform.AuthProviderMode
 import io.appfactory.labelray.platform.AuthResult
@@ -130,14 +133,25 @@ class SettingsViewModel(
     private val profileRepository: FamilyProfileRepository,
     private val scanHistoryRepository: ScanHistoryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val appContext: Context? = null,
 ) : ViewModel() {
     private val selectedPlan = MutableStateFlow(restoreSelectedPlan(savedStateHandle))
     private val pendingReauth = MutableStateFlow(restorePendingReauth(savedStateHandle))
     private val localFeedback = MutableStateFlow<String?>(null)
     private val ioErrorHandler =
         CoroutineExceptionHandler { _, _ ->
-            localFeedback.value = "Unable to save settings right now. Check available storage."
+            localFeedback.value =
+                str(
+                    R.string.settings_error_save,
+                    "Unable to save settings right now. Check available storage.",
+                )
         }
+
+    private fun str(
+        @StringRes resId: Int,
+        fallback: String,
+        vararg args: Any,
+    ): String = appContext?.let { AppLocaleManager.localizedContext(it).getString(resId, *args) } ?: fallback
 
     private val repoCombo =
         combine(
@@ -194,7 +208,11 @@ class SettingsViewModel(
                 viewModelScope.launch {
                     entitlementRepository.setPreviewTier(if (action.enabled) AppTier.PRO else AppTier.FREE)
                     localFeedback.value =
-                        if (action.enabled) "LabelRay Pro preview enabled." else "Switched to Free tier."
+                        if (action.enabled) {
+                            str(R.string.settings_banner_pro_enabled, "LabelRay Pro preview enabled.")
+                        } else {
+                            str(R.string.settings_banner_free_enabled, "Switched to Free tier.")
+                        }
                 }
             is SettingsAction.SelectPlan -> {
                 selectedPlan.value = action.plan
@@ -204,7 +222,13 @@ class SettingsViewModel(
                 val plan = selectedPlan.value
                 viewModelScope.launch {
                     entitlementRepository.setPreviewTier(AppTier.PRO)
-                    localFeedback.value = "${plan.title} Pro access is now active on this device."
+                    val planTitle = str(plan.titleRes, plan.title)
+                    localFeedback.value =
+                        str(
+                            R.string.settings_banner_plan_active,
+                            "${plan.title} Pro access is now active on this device.",
+                            planTitle,
+                        )
                 }
             }
             SettingsAction.RestorePurchases ->
@@ -213,9 +237,18 @@ class SettingsViewModel(
                     val tier = result.getOrNull()
                     localFeedback.value =
                         when {
-                            result.isFailure -> "Couldn't check previous purchases right now. Try again shortly."
-                            tier == AppTier.PRO -> "Pro entitlement restored."
-                            else -> "No previous Pro purchase found; Free features remain ready."
+                            result.isFailure ->
+                                str(
+                                    R.string.settings_banner_restore_failed,
+                                    "Couldn't check previous purchases right now. Try again shortly.",
+                                )
+                            tier == AppTier.PRO ->
+                                str(R.string.settings_banner_restore_pro, "Pro entitlement restored.")
+                            else ->
+                                str(
+                                    R.string.settings_banner_restore_free,
+                                    "No previous Pro purchase found; Free features remain ready.",
+                                )
                         }
                 }
             else -> return false
@@ -238,7 +271,8 @@ class SettingsViewModel(
             SettingsAction.ClearCachedScans ->
                 viewModelScope.launch(ioErrorHandler) {
                     scanHistoryRepository.clearAllCachedScans()
-                    localFeedback.value = "Cleared saved scan history cache."
+                    localFeedback.value =
+                        str(R.string.settings_banner_cleared_cache, "Cleared saved scan history cache.")
                 }
             SettingsAction.ClearLocalFeedback -> localFeedback.value = null
             else -> return false
@@ -314,9 +348,9 @@ class SettingsViewModel(
             if (reauth.isFailure) {
                 val fallbackMsg =
                     if (method is ReauthMethod.Google) {
-                        "Google verification failed."
+                        str(R.string.settings_error_reauth_google, "Google verification failed.")
                     } else {
-                        "Password verification failed."
+                        str(R.string.settings_error_reauth_password, "Password verification failed.")
                     }
                 updatePendingReauth(
                     current.copy(
@@ -334,7 +368,11 @@ class SettingsViewModel(
         when (val res = accountAuthRepository.deleteAccount()) {
             DeleteAccountResult.Success -> {
                 updatePendingReauth(null)
-                localFeedback.value = "Account deleted. Your on-device scans remain safe."
+                localFeedback.value =
+                    str(
+                        R.string.settings_banner_account_deleted,
+                        "Account deleted. Your on-device scans remain safe.",
+                    )
             }
             is DeleteAccountResult.RequiresRecentLogin -> {
                 updatePendingReauth(
@@ -423,6 +461,7 @@ class SettingsViewModel(
             profileRepository = container.profileRepository,
             scanHistoryRepository = container.scanHistoryRepository,
             savedStateHandle = savedStateHandle,
+            appContext = container.applicationContext,
         )
 
         private fun restoreSelectedPlan(handle: SavedStateHandle): BillingPlan {

@@ -14,6 +14,8 @@ import io.appfactory.labelray.domain.model.OcrTokenBox
 import io.appfactory.labelray.domain.model.OverallVerdict
 import io.appfactory.labelray.domain.model.ScanMode
 import io.appfactory.labelray.domain.model.StructuredLabelFields
+import io.appfactory.labelray.domain.model.TriggerReasonKind
+import io.appfactory.labelray.domain.model.TriggerReasonToken
 
 data class ScanMetadata(
     val detectedBarcode: String? = null,
@@ -141,6 +143,7 @@ class IngredientMatcher(
                         triggeredMembers = evaluation.memberHits,
                         isCrossContactWarning = isCrossContact,
                         boxes = findMatchingBoxesHelper(indexed.normalizedTerm, context.normalizedTokens),
+                        reasonTokens = evaluation.reasonTokens,
                     )
             }
         }
@@ -187,6 +190,7 @@ class IngredientMatcher(
                     memberName = member.name,
                     severity = IngredientSeverity.AVOID,
                     reasons = listOf("Custom Avoid List"),
+                    reasonTokens = listOf(TriggerReasonToken(TriggerReasonKind.CUSTOM_AVOID_LIST)),
                 )
             }
         return MatchedIngredientHighlight(
@@ -209,6 +213,8 @@ class IngredientMatcher(
             triggeredMembers = hits,
             isCrossContactWarning = isCrossContact,
             boxes = findMatchingBoxesHelper(normTerm, context.normalizedTokens),
+            reasonTokens = listOf(TriggerReasonToken(TriggerReasonKind.CUSTOM_WATCHWORD)),
+            customWatchwordTerm = displayLabel,
         )
     }
 
@@ -219,6 +225,7 @@ class IngredientMatcher(
     ): ProfileEvalResult {
         var worst = IngredientSeverity.SAFE
         val reasons = linkedSetOf<String>()
+        val reasonTokens = linkedSetOf<TriggerReasonToken>()
         val memberHits = mutableListOf<MemberTriggerHit>()
 
         for (profile in profiles) {
@@ -229,8 +236,10 @@ class IngredientMatcher(
                         memberName = profile.name,
                         severity = memberResult.severity,
                         reasons = memberResult.reasons,
+                        reasonTokens = memberResult.reasonTokens,
                     )
                 reasons.addAll(memberResult.reasons)
+                reasonTokens.addAll(memberResult.reasonTokens)
                 worst = minSeverityHelper(worst, memberResult.severity)
             }
         }
@@ -238,9 +247,10 @@ class IngredientMatcher(
         if (isCrossContact && worst == IngredientSeverity.SAFE) {
             worst = IngredientSeverity.AMBIGUOUS
             reasons += "Cross-Contact Notice"
+            reasonTokens += TriggerReasonToken(TriggerReasonKind.CROSS_CONTACT_NOTICE)
         }
 
-        return ProfileEvalResult(worst, reasons.toList(), memberHits)
+        return ProfileEvalResult(worst, reasons.toList(), reasonTokens.toList(), memberHits)
     }
 
     private fun evaluateSingleProfile(
@@ -250,17 +260,29 @@ class IngredientMatcher(
     ): SingleProfileEval {
         var worst = IngredientSeverity.SAFE
         val reasons = linkedSetOf<String>()
+        val reasonTokens = linkedSetOf<TriggerReasonToken>()
         for (preset in profile.presets) {
             if (entry.avoidPresets.contains(preset.id)) {
                 val effective = if (isCrossContact) IngredientSeverity.AMBIGUOUS else IngredientSeverity.AVOID
                 worst = minSeverityHelper(worst, effective)
                 reasons += if (isCrossContact) "${preset.shortLabel} (May Contain)" else preset.shortLabel
+                reasonTokens +=
+                    TriggerReasonToken(
+                        kind =
+                        if (isCrossContact) {
+                            TriggerReasonKind.PRESET_MAY_CONTAIN
+                        } else {
+                            TriggerReasonKind.PRESET_AVOID
+                        },
+                        preset = preset,
+                    )
             } else if (entry.ambiguousPresets.contains(preset.id)) {
                 worst = minSeverityHelper(worst, IngredientSeverity.AMBIGUOUS)
                 reasons += "${preset.shortLabel} (Verify Source)"
+                reasonTokens += TriggerReasonToken(TriggerReasonKind.PRESET_VERIFY_SOURCE, preset)
             }
         }
-        return SingleProfileEval(worst, reasons.toList())
+        return SingleProfileEval(worst, reasons.toList(), reasonTokens.toList())
     }
 
     private data class MatchScanContext(
@@ -275,11 +297,13 @@ class IngredientMatcher(
     private data class SingleProfileEval(
         val severity: IngredientSeverity,
         val reasons: List<String>,
+        val reasonTokens: List<TriggerReasonToken>,
     )
 
     private data class ProfileEvalResult(
         val severity: IngredientSeverity,
         val reasons: List<String>,
+        val reasonTokens: List<TriggerReasonToken>,
         val memberHits: List<MemberTriggerHit>,
     )
 

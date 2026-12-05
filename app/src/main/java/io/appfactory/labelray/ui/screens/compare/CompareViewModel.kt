@@ -131,7 +131,11 @@ class CompareViewModel(
                 } else {
                     null
                 }
-            val activeNames = profiles.filter { it.isActive }.joinToString(", ") { it.name }.ifEmpty { "My Profile" }
+            val activeNames =
+                profiles
+                    .filter { it.isActive }
+                    .joinToString(", ") { it.name }
+                    .ifEmpty { container.localizedContext().getString(R.string.scan_my_profile) }
             CompareUiState(
                 selectedTab = local.tab,
                 tier = local.tier,
@@ -205,26 +209,28 @@ class CompareViewModel(
                     val profiles = resolveCurrentEffectiveProfiles()
                     val sampleA = DemoLabelBenchSamples.samples[0]
                     val sampleB = DemoLabelBenchSamples.samples[2]
+                    val ctx = container.localizedContext()
                     val a =
                         matcher.analyze(
                             rawText = sampleA.rawText,
                             scanMode = sampleA.scanMode,
                             profiles = profiles,
-                            metadata = ScanMetadata(sampleA.barcode, sampleA.title, "Demo Bench"),
+                            metadata = ScanMetadata(sampleA.barcode, ctx.getString(sampleA.titleRes), "Demo Bench"),
                         )
                     val b =
                         matcher.analyze(
                             rawText = sampleB.rawText,
                             scanMode = sampleB.scanMode,
                             profiles = profiles,
-                            metadata = ScanMetadata(sampleB.barcode, sampleB.title, "Demo Bench"),
+                            metadata = ScanMetadata(sampleB.barcode, ctx.getString(sampleB.titleRes), "Demo Bench"),
                         )
                     a to b
                 }
             activeSession.assignShelfA(analyzedA)
             activeSession.assignShelfB(analyzedB)
             persistShelfSnapshot(savedStateHandle, analyzedA, analyzedB)
-            exportFeedback.value = "Loaded sample pair into Shelf A/B."
+            exportFeedback.value =
+                container.localizedContext().getString(R.string.compare_banner_loaded_demo_pair)
         }
     }
 
@@ -248,7 +254,15 @@ class CompareViewModel(
             persistShelfSnapshot(savedStateHandle, activeSession.shelfLeft.value, activeSession.shelfRight.value)
             selectedTab.value = CompareTab.SHELF_AB
             savedStateHandle[KEY_TAB] = CompareTab.SHELF_AB.name
-            exportFeedback.value = "Loaded \"${record.productName}\" into Slot ${if (isSlotA) "A" else "B"}."
+            exportFeedback.value =
+                container.localizedContext().getString(
+                    if (isSlotA) {
+                        R.string.compare_banner_loaded_slot_a
+                    } else {
+                        R.string.compare_banner_loaded_slot_b
+                    },
+                    record.productName,
+                )
         }
     }
 
@@ -256,11 +270,11 @@ class CompareViewModel(
         context: Context,
         format: ExportFormat,
     ) {
-        val appContext = context.applicationContext
+        val localizedCtx = io.appfactory.labelray.platform.AppLocaleManager.localizedContext(context)
         viewModelScope.launch {
             val state = uiState.value
             val items = state.pantryAuditItems.ifEmpty { state.savedScans }
-            exportFeedback.value = runSafeAuditExport(appContext, format, items, state.activeProfileSummary)
+            exportFeedback.value = runSafeAuditExport(localizedCtx, format, items, state.activeProfileSummary)
         }
     }
 
@@ -385,8 +399,8 @@ class CompareViewModel(
                         ExportPayload(
                             file = f,
                             mime = "text/markdown",
-                            title = "Export Pantry Audit (Markdown)",
-                            message = "Prepared Markdown audit (${items.size} items).",
+                            title = context.getString(R.string.compare_export_title_md),
+                            message = context.getString(R.string.compare_export_msg_md, items.size),
                         )
                     }
                     ExportFormat.CSV -> {
@@ -395,8 +409,8 @@ class CompareViewModel(
                         ExportPayload(
                             file = f,
                             mime = "text/csv",
-                            title = "Export Pantry Audit (CSV)",
-                            message = "Prepared CSV audit (${items.size} items).",
+                            title = context.getString(R.string.compare_export_title_csv),
+                            message = context.getString(R.string.compare_export_msg_csv, items.size),
                         )
                     }
                     ExportFormat.PDF -> {
@@ -404,8 +418,8 @@ class CompareViewModel(
                         ExportPayload(
                             file = f,
                             mime = "application/pdf",
-                            title = "Print Pantry Audit PDF",
-                            message = "Generated PDF audit (${items.size} items).",
+                            title = context.getString(R.string.compare_export_title_pdf),
+                            message = context.getString(R.string.compare_export_msg_pdf, items.size),
                         )
                     }
                 }
@@ -413,20 +427,20 @@ class CompareViewModel(
             if (launched) {
                 payload.message
             } else {
-                "No app installed to open or share this export format."
+                context.getString(R.string.compare_export_no_app)
             }
         } catch (_: IOException) {
-            "Export failed: unable to write report to cache storage."
+            context.getString(R.string.compare_export_err_io)
         } catch (_: IllegalArgumentException) {
-            "Export failed: unable to share generated file URI."
+            context.getString(R.string.compare_export_err_uri)
         } catch (_: ActivityNotFoundException) {
-            "No app installed to open or share this export format."
+            context.getString(R.string.compare_export_no_app)
         } catch (_: SecurityException) {
-            "Export blocked by system permission settings."
+            context.getString(R.string.compare_export_err_security)
         } catch (_: IllegalStateException) {
-            "Export is temporarily unavailable right now."
+            context.getString(R.string.compare_export_err_state)
         } catch (_: RuntimeException) {
-            "Export could not be launched on this device."
+            context.getString(R.string.compare_export_err_runtime)
         }
     }
 

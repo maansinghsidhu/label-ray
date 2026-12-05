@@ -33,6 +33,8 @@ import io.appfactory.labelray.R
 import io.appfactory.labelray.domain.model.LabelScanAnalysis
 import io.appfactory.labelray.domain.model.MatchedIngredientHighlight
 import io.appfactory.labelray.domain.model.StructuredLabelFields
+import io.appfactory.labelray.domain.model.TriggerReasonKind
+import io.appfactory.labelray.domain.model.TriggerReasonToken
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.ui.theme.LabelRayTheme
 import io.appfactory.labelray.ui.theme.MonoCodeStyle
@@ -59,12 +61,13 @@ fun IngredientDetailSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             IngredientHeaderRow(highlight)
-            if (highlight.triggeredReasons.isNotEmpty()) {
+            val displayReasons = resolveDisplayReasons(highlight.reasonTokens, highlight.triggeredReasons)
+            if (displayReasons.isNotEmpty()) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    for (reason in highlight.triggeredReasons) {
+                    for (reason in displayReasons) {
                         Surface(
                             color = MaterialTheme.colorScheme.surfaceContainerHigh,
                             shape = MaterialTheme.shapes.extraSmall,
@@ -81,10 +84,11 @@ fun IngredientDetailSheet(
             if (highlight.triggeredMembers.isNotEmpty()) {
                 ProfileTriggersCard(highlight)
             }
+            val summaryText = resolveHighlightSummary(highlight)
             if (tier == AppTier.PRO) {
-                ProChemicalExplainerCard(highlight)
+                ProChemicalExplainerCard(highlight, summaryText)
             } else {
-                Text(highlight.plainEnglishSummary, style = MaterialTheme.typography.bodyMedium)
+                Text(summaryText, style = MaterialTheme.typography.bodyMedium)
                 ProPreviewCalloutCard(
                     featureTitle = stringResource(R.string.inspector_pro_explainer_title),
                     featureDescription = stringResource(R.string.inspector_pro_explainer_desc),
@@ -143,6 +147,7 @@ private fun ProfileTriggersCard(highlight: MatchedIngredientHighlight) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.inspector_family_triggers_title), style = MaterialTheme.typography.titleSmall)
             for (member in highlight.triggeredMembers) {
+                val memberReasons = resolveDisplayReasons(member.reasonTokens, member.reasons)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -153,7 +158,7 @@ private fun ProfileTriggersCard(highlight: MatchedIngredientHighlight) {
                         stringResource(
                             R.string.member_triggers_row_format,
                             member.memberName,
-                            member.reasons.joinToString(", "),
+                            memberReasons.joinToString(", "),
                         ),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f),
@@ -166,7 +171,11 @@ private fun ProfileTriggersCard(highlight: MatchedIngredientHighlight) {
 }
 
 @Composable
-private fun ProChemicalExplainerCard(highlight: MatchedIngredientHighlight) {
+private fun ProChemicalExplainerCard(
+    highlight: MatchedIngredientHighlight,
+    summaryText: String,
+) {
+    val ambiguityText = resolveHighlightAmbiguity(highlight)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.medium,
@@ -184,12 +193,12 @@ private fun ProChemicalExplainerCard(highlight: MatchedIngredientHighlight) {
                 style = MonoCodeStyle,
                 color = MaterialTheme.colorScheme.secondary,
             )
-            Text(highlight.plainEnglishSummary, style = MaterialTheme.typography.bodyMedium)
-            if (highlight.ambiguityNote.isNotBlank()) {
+            Text(summaryText, style = MaterialTheme.typography.bodyMedium)
+            if (ambiguityText.isNotBlank()) {
                 HorizontalDivider()
                 Text(stringResource(R.string.inspector_ambiguity_title), style = MaterialTheme.typography.labelLarge)
                 Text(
-                    highlight.ambiguityNote,
+                    ambiguityText,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -363,7 +372,7 @@ private fun StructuredMacrosCard(structured: StructuredLabelFields) {
                             shape = MaterialTheme.shapes.extraSmall,
                         ) {
                             Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {
-                                Text(macro.label, style = MaterialTheme.typography.labelMedium)
+                                Text(localizedMacroLabel(macro.label), style = MaterialTheme.typography.labelMedium)
                                 Text("${macro.value} ${macro.unit}", style = MonoCodeStyle)
                             }
                         }
@@ -384,6 +393,7 @@ private fun MatchedHighlightsList(
         style = MaterialTheme.typography.titleSmall,
     )
     for (highlight in highlights) {
+        val reasons = resolveDisplayReasons(highlight.reasonTokens, highlight.triggeredReasons)
         Surface(
             onClick = { onSelectHighlight(highlight) },
             color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -400,7 +410,7 @@ private fun MatchedHighlightsList(
                     Text(highlight.canonicalName, style = MaterialTheme.typography.titleSmall)
                     Text(
                         text =
-                        highlight.triggeredReasons
+                        reasons
                             .ifEmpty { listOf(stringResource(highlight.origin.labelRes)) }
                             .joinToString(" • "),
                         style = MaterialTheme.typography.bodySmall,
@@ -411,4 +421,68 @@ private fun MatchedHighlightsList(
             }
         }
     }
+}
+
+@Composable
+private fun resolveDisplayReasons(
+    tokens: List<TriggerReasonToken>,
+    fallback: List<String>,
+): List<String> {
+    if (tokens.isEmpty()) return fallback
+    return tokens.map { token ->
+        val presetShort = token.preset?.let { stringResource(it.shortLabelRes) }.orEmpty()
+        when (token.kind) {
+            TriggerReasonKind.PRESET_AVOID -> presetShort
+            TriggerReasonKind.PRESET_MAY_CONTAIN ->
+                stringResource(R.string.reason_may_contain_suffix, presetShort)
+            TriggerReasonKind.PRESET_VERIFY_SOURCE ->
+                stringResource(R.string.reason_verify_source_suffix, presetShort)
+            TriggerReasonKind.CROSS_CONTACT_NOTICE ->
+                stringResource(R.string.reason_cross_contact_notice)
+            TriggerReasonKind.CUSTOM_WATCHWORD ->
+                stringResource(R.string.reason_custom_watchword)
+            TriggerReasonKind.CUSTOM_AVOID_LIST ->
+                stringResource(R.string.reason_custom_avoid_list)
+        }
+    }
+}
+
+@Composable
+private fun resolveHighlightSummary(highlight: MatchedIngredientHighlight): String {
+    val customTerm = highlight.customWatchwordTerm
+    return if (customTerm != null) {
+        stringResource(R.string.custom_watchword_summary, customTerm)
+    } else {
+        highlight.plainEnglishSummary
+    }
+}
+
+@Composable
+private fun resolveHighlightAmbiguity(highlight: MatchedIngredientHighlight): String = if (
+    highlight.customWatchwordTerm != null
+) {
+    stringResource(
+        if (highlight.isCrossContactWarning) {
+            R.string.custom_watchword_note_cross_contact
+        } else {
+            R.string.custom_watchword_note_explicit
+        },
+    )
+} else {
+    highlight.ambiguityNote
+}
+
+@Composable
+internal fun localizedMacroLabel(rawLabel: String): String = when (rawLabel) {
+    "Calories" -> stringResource(R.string.macro_calories)
+    "Total Fat" -> stringResource(R.string.macro_total_fat)
+    "Sat. Fat" -> stringResource(R.string.macro_sat_fat)
+    "Trans Fat" -> stringResource(R.string.macro_trans_fat)
+    "Sodium" -> stringResource(R.string.macro_sodium)
+    "Total Carbs" -> stringResource(R.string.macro_total_carbs)
+    "Fiber" -> stringResource(R.string.macro_fiber)
+    "Sugars" -> stringResource(R.string.macro_sugars)
+    "Added Sugars" -> stringResource(R.string.macro_added_sugars)
+    "Protein" -> stringResource(R.string.macro_protein)
+    else -> rawLabel
 }

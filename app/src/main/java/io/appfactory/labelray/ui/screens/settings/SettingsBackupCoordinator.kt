@@ -3,12 +3,14 @@ package io.appfactory.labelray.ui.screens.settings
 import android.content.Context
 import android.database.sqlite.SQLiteException
 import android.net.Uri
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.repository.FamilyProfileRepository
 import io.appfactory.labelray.data.repository.ScanHistoryRepository
 import io.appfactory.labelray.data.repository.getBarcodeMemoryOnce
 import io.appfactory.labelray.data.repository.getSavedScansOnce
 import io.appfactory.labelray.data.repository.upsertImportedProfiles
 import io.appfactory.labelray.domain.export.LabelRayBackupExporter
+import io.appfactory.labelray.platform.AppLocaleManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -23,6 +25,7 @@ internal object SettingsBackupCoordinator {
         profileRepository: FamilyProfileRepository,
         scanHistoryRepository: ScanHistoryRepository,
     ): String {
+        val localizedCtx = AppLocaleManager.localizedContext(context)
         val appContext = context.applicationContext
         return try {
             val profiles = profileRepository.getProfilesOnce()
@@ -37,13 +40,13 @@ internal object SettingsBackupCoordinator {
                     stream.write(payload.toByteArray(Charsets.UTF_8))
                 } ?: throw IOException("Unable to open backup destination")
             }
-            "Exported ${profiles.size} profile(s) and ${scans.size} saved scan(s)."
+            localizedCtx.getString(R.string.backup_exported_format, profiles.size, scans.size)
         } catch (e: CancellationException) {
             throw e
         } catch (_: IOException) {
-            "Couldn't write backup file. Check available storage and try again."
+            localizedCtx.getString(R.string.backup_err_write)
         } catch (_: SecurityException) {
-            "Storage permission was declined for that destination."
+            localizedCtx.getString(R.string.backup_err_permission_dest)
         }
     }
 
@@ -53,6 +56,7 @@ internal object SettingsBackupCoordinator {
         profileRepository: FamilyProfileRepository,
         scanHistoryRepository: ScanHistoryRepository,
     ): String {
+        val localizedCtx = AppLocaleManager.localizedContext(context)
         val appContext = context.applicationContext
         return try {
             val raw =
@@ -62,31 +66,31 @@ internal object SettingsBackupCoordinator {
                     stream.use { readBoundedUtf8(it, MAX_IMPORT_BYTES) }
                 }
             if (raw == null) {
-                return "Selected backup file exceeds the 4 MB import limit."
+                return localizedCtx.getString(R.string.backup_err_too_large_limit)
             }
             val parsed =
                 withContext(Dispatchers.Default) {
                     LabelRayBackupExporter.decodeSnapshot(raw)
                 }.getOrNull()
             if (parsed == null) {
-                "Selected file isn't a valid LabelRay backup."
+                localizedCtx.getString(R.string.backup_err_invalid_format)
             } else {
                 val importedProfiles = profileRepository.upsertImportedProfiles(parsed.profiles)
                 val (restoredScans, _) = scanHistoryRepository.restoreBackup(parsed.scans, parsed.barcodes)
-                "Restored $importedProfiles new profile(s) and $restoredScans new scan(s)."
+                localizedCtx.getString(R.string.backup_restored_format, importedProfiles, restoredScans)
             }
         } catch (e: CancellationException) {
             throw e
         } catch (_: OutOfMemoryError) {
-            "Selected backup file is too large for available memory."
+            localizedCtx.getString(R.string.backup_err_oom)
         } catch (_: IOException) {
-            "Couldn't read the selected backup file."
+            localizedCtx.getString(R.string.backup_err_read)
         } catch (_: SecurityException) {
-            "Access to the selected backup file was denied."
+            localizedCtx.getString(R.string.backup_err_access_denied)
         } catch (_: SQLiteException) {
-            "Database storage error while restoring backup."
+            localizedCtx.getString(R.string.backup_err_sqlite)
         } catch (_: RuntimeException) {
-            "Couldn't restore the selected backup file."
+            localizedCtx.getString(R.string.backup_err_restore_failed)
         }
     }
 

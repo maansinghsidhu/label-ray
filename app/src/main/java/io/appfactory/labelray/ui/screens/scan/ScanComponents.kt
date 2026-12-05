@@ -249,6 +249,7 @@ fun InteractiveDemoBenchStage(
         BenchActionButtonsRow(hasCameraPermission, onRequestCameraPermission, onPickPhoto, onOpenPasteDialog)
         SimulatedPackagingCard(
             analysis = state.analysis,
+            activeSampleId = state.activeSampleId,
             previewImage = state.previewImage,
             isAnalyzing = state.isAnalyzingPhoto,
             selectedHighlightId = state.selectedHighlight?.id,
@@ -305,12 +306,22 @@ private fun BenchActionButtonsRow(
 @Composable
 private fun SimulatedPackagingCard(
     analysis: LabelScanAnalysis?,
+    activeSampleId: String?,
     previewImage: ImageBitmap?,
     isAnalyzing: Boolean,
     selectedHighlightId: String?,
     onSelectHighlight: (MatchedIngredientHighlight) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val localizedSampleTitle =
+        DemoLabelBenchSamples.samples
+            .firstOrNull { it.id == activeSampleId }
+            ?.let { stringResource(it.titleRes) }
+    val resolvedCardTitle =
+        localizedSampleTitle
+            ?: analysis?.knownBarcodeProductName
+            ?: analysis?.structuredFields?.productTitleGuess
+            ?: stringResource(R.string.scan_bench_default_title)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.large,
@@ -338,10 +349,7 @@ private fun SimulatedPackagingCard(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text =
-                        analysis?.knownBarcodeProductName
-                            ?: analysis?.structuredFields?.productTitleGuess
-                            ?: stringResource(R.string.scan_bench_default_title),
+                        text = resolvedCardTitle,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -452,7 +460,15 @@ fun ScanVerdictBottomTray(
                     safeCount = analysis.safeCount,
                 )
                 if (!analysis.detectedBarcode.isNullOrBlank()) {
-                    BarcodeStatusRow(analysis.detectedBarcode, analysis.knownBarcodeProductName, onOpenBarcodeDialog)
+                    val localizedSampleTitle =
+                        DemoLabelBenchSamples.samples
+                            .firstOrNull { it.id == state.activeSampleId }
+                            ?.let { stringResource(it.titleRes) }
+                    BarcodeStatusRow(
+                        barcode = analysis.detectedBarcode,
+                        knownName = localizedSampleTitle ?: analysis.knownBarcodeProductName,
+                        onSaveBarcode = onOpenBarcodeDialog,
+                    )
                 }
                 if (analysis.highlights.isNotEmpty()) {
                     MatchedIngredientChipsRow(analysis.highlights) { onAction(ScanAction.SelectHighlight(it)) }
@@ -552,7 +568,7 @@ private fun BarcodeStatusRow(
             Text(
                 text =
                 if (!knownName.isNullOrBlank()) {
-                    "$barcode • $knownName"
+                    stringResource(R.string.scan_barcode_known_format, barcode, knownName)
                 } else {
                     stringResource(R.string.scan_barcode_format, barcode)
                 },

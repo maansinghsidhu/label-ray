@@ -59,11 +59,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.labelray.R
+import io.appfactory.labelray.domain.engine.ComparisonSummaryKind
 import io.appfactory.labelray.domain.engine.ShelfComparisonResult
 import io.appfactory.labelray.domain.model.BarcodeMemoryRecord
 import io.appfactory.labelray.domain.model.SavedScanRecord
 import io.appfactory.labelray.platform.AppTier
 import io.appfactory.labelray.ui.components.ProPreviewCalloutCard
+import io.appfactory.labelray.ui.components.localizedMacroLabel
 import io.appfactory.labelray.ui.theme.MonoCodeStyle
 import kotlinx.coroutines.delay
 
@@ -285,7 +287,7 @@ private fun ComparisonResultCard(comp: ShelfComparisonResult) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(comp.cleanerChoiceSummary, style = MaterialTheme.typography.titleMedium)
+            Text(comparisonSummaryText(comp), style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SlotHeaderBox(
                     slot = stringResource(R.string.compare_slot_a),
@@ -318,14 +320,17 @@ private fun ComparisonResultCard(comp: ShelfComparisonResult) {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Text(delta.label, style = MaterialTheme.typography.bodySmall)
+                        val deltaDisplay =
+                            delta.deltaNumericDisplay?.let { stringResource(R.string.compare_macro_b_vs_a, it) }
+                                ?: stringResource(R.string.compare_macro_na)
+                        Text(localizedMacroLabel(delta.label), style = MaterialTheme.typography.bodySmall)
                         Text(
                             text =
                             stringResource(
                                 R.string.compare_macro_delta_format,
                                 delta.leftDisplay,
                                 delta.rightDisplay,
-                                delta.deltaLabel,
+                                deltaDisplay,
                             ),
                             style = MonoCodeStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -335,6 +340,42 @@ private fun ComparisonResultCard(comp: ShelfComparisonResult) {
             }
         }
     }
+}
+
+@Composable
+private fun comparisonSummaryText(comp: ShelfComparisonResult): String = when (comp.summaryKind) {
+    ComparisonSummaryKind.LEFT_FEWER_AVOID ->
+        stringResource(
+            R.string.compare_summary_fewer_avoid,
+            comp.leftName,
+            comp.leftAvoidCount,
+            comp.rightAvoidCount,
+        )
+    ComparisonSummaryKind.RIGHT_FEWER_AVOID ->
+        stringResource(
+            R.string.compare_summary_fewer_avoid,
+            comp.rightName,
+            comp.rightAvoidCount,
+            comp.leftAvoidCount,
+        )
+    ComparisonSummaryKind.LEFT_FEWER_AMBIGUOUS ->
+        stringResource(
+            R.string.compare_summary_fewer_ambiguous,
+            comp.leftAvoidCount,
+            comp.leftName,
+        )
+    ComparisonSummaryKind.RIGHT_FEWER_AMBIGUOUS ->
+        stringResource(
+            R.string.compare_summary_fewer_ambiguous,
+            comp.rightAvoidCount,
+            comp.rightName,
+        )
+    ComparisonSummaryKind.TIE ->
+        stringResource(
+            R.string.compare_summary_tie,
+            comp.leftAvoidCount,
+            comp.leftAmbiguousCount,
+        )
 }
 
 @Composable
@@ -558,7 +599,12 @@ private fun BarcodeMemoryCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(record.productName, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "${record.barcode} • ${record.lastVerdict.glyph} ${record.lastVerdict.name}",
+                    stringResource(
+                        R.string.compare_barcode_meta_format,
+                        record.barcode,
+                        record.lastVerdict.glyph,
+                        stringResource(record.lastVerdict.labelRes),
+                    ),
                     style = MonoCodeStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

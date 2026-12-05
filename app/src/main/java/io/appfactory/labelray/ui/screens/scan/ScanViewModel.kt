@@ -3,6 +3,7 @@ package io.appfactory.labelray.ui.screens.scan
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.SavedStateHandle
@@ -12,6 +13,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.labelray.AppContainer
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.repository.resolveEffectiveProfilesForScan
 import io.appfactory.labelray.domain.engine.IngredientMatcher
 import io.appfactory.labelray.domain.engine.ScanMetadata
@@ -71,7 +73,7 @@ sealed interface ScanAction {
 
     data class LoadSample(val sample: DemoLabelSample, val keepLiveCamera: Boolean = false) : ScanAction
 
-    data class AnalyzeCustomText(val rawText: String, val sourceLabel: String = "Pasted Label") : ScanAction
+    data class AnalyzeCustomText(val rawText: String, val sourceLabel: String = "") : ScanAction
 
     data class SaveScan(val productName: String, val addToPantryAudit: Boolean) : ScanAction
 
@@ -124,9 +126,14 @@ class ScanViewModel(
             localControls.value =
                 localControls.value.copy(
                     isAnalyzingPhoto = false,
-                    statusBanner = "Unable to access local storage right now.",
+                    statusBanner = str(R.string.scan_banner_storage_error),
                 )
         }
+
+    private fun str(
+        @StringRes resId: Int,
+        vararg args: Any,
+    ): String = container.localizedContext().getString(resId, *args)
 
     @Volatile
     private var latestLiveFrame: ImageBitmap? = null
@@ -186,7 +193,9 @@ class ScanViewModel(
                     val customRaw = savedStateHandle.get<String>(ScanSavedKeys.KEY_CUSTOM_RAW)
                     val savedBarcode = savedStateHandle.get<String>(ScanSavedKeys.KEY_CUSTOM_BARCODE)
                     if (!customRaw.isNullOrBlank() || !savedBarcode.isNullOrBlank()) {
-                        val source = savedStateHandle.get<String>(ScanSavedKeys.KEY_CUSTOM_SOURCE) ?: "Restored Label"
+                        val source =
+                            savedStateHandle.get<String>(ScanSavedKeys.KEY_CUSTOM_SOURCE)
+                                ?: str(R.string.scan_source_restored_label)
                         val productName = savedStateHandle.get<String>(ScanSavedKeys.KEY_CUSTOM_PRODUCT)
                         val tokens = decodeSavedTokens(savedStateHandle.get<String>(ScanSavedKeys.KEY_CUSTOM_TOKENS))
                         reAnalyzeText(
@@ -259,7 +268,7 @@ class ScanViewModel(
                     entitlementRepository.setPreviewTier(AppTier.PRO)
                     localControls.value =
                         localControls.value.copy(
-                            statusBanner = "LabelRay Pro features unlocked.",
+                            statusBanner = str(R.string.scan_banner_pro_unlocked),
                         )
                 }
             }
@@ -342,12 +351,14 @@ class ScanViewModel(
             ScanAction.PinShelfA ->
                 activeSession.latestAnalysis.value?.let {
                     activeSession.assignShelfA(it)
-                    localControls.value = localControls.value.copy(statusBanner = "Pinned to Compare Slot A.")
+                    localControls.value =
+                        localControls.value.copy(statusBanner = str(R.string.scan_banner_pinned_a))
                 }
             ScanAction.PinShelfB ->
                 activeSession.latestAnalysis.value?.let {
                     activeSession.assignShelfB(it)
-                    localControls.value = localControls.value.copy(statusBanner = "Pinned to Compare Slot B.")
+                    localControls.value =
+                        localControls.value.copy(statusBanner = str(R.string.scan_banner_pinned_b))
                 }
             is ScanAction.LoadSample -> {
                 hasExplicitAnalysisRequest = true
@@ -361,7 +372,13 @@ class ScanViewModel(
             is ScanAction.SaveScan ->
                 activeSession.latestAnalysis.value?.let { current ->
                     viewModelScope.launch(storageErrorHandler) {
-                        val msg = saveScanHelper(scanHistoryRepository, current, action)
+                        val msg =
+                            saveScanHelper(
+                                context = container.localizedContext(),
+                                repository = scanHistoryRepository,
+                                analysis = current,
+                                action = action,
+                            )
                         localControls.value = localControls.value.copy(statusBanner = msg)
                     }
                 }
@@ -376,7 +393,7 @@ class ScanViewModel(
                         )
                         localControls.value =
                             localControls.value.copy(
-                                statusBanner = "Saved barcode ${action.barcode} to local memory.",
+                                statusBanner = str(R.string.scan_banner_saved_barcode, action.barcode),
                             )
                     }
                 }
@@ -438,7 +455,7 @@ class ScanViewModel(
                         isAnalyzingPhoto = true,
                         useDemoBench = true,
                         activeSampleId = null,
-                        statusBanner = "Scanning shared photo offline...",
+                        statusBanner = str(R.string.scan_banner_scanning_photo),
                     )
                 var bitmap: Bitmap? = null
                 var thumbBitmap: Bitmap? = null
@@ -447,7 +464,7 @@ class ScanViewModel(
                         syncDefaultScanModeIfUnset(savedStateHandle, preferencesRepository, localControls)
                         bitmap = ImageBitmapUtils.decodeUprightBitmapFromUri(appContext, uri)
                         if (bitmap == null) {
-                            "Could not decode image URI."
+                            str(R.string.scan_banner_decode_failed)
                         } else {
                             thumbBitmap = ImageBitmapUtils.createPreviewThumbnail(bitmap)
                             val thumb = thumbBitmap?.asImageBitmap()
@@ -456,7 +473,7 @@ class ScanViewModel(
                             val text = vision.rawText.ifBlank { known?.lastRawIngredients.orEmpty() }
                             if (text.isBlank() && vision.barcode.isNullOrBlank()) {
                                 activeSession.setPreviewImage(thumb)
-                                "No readable text found. Try sharper light or Paste Label."
+                                str(R.string.scan_banner_no_text_found)
                             } else {
                                 val meta =
                                     ScanMetadata(
@@ -473,19 +490,19 @@ class ScanViewModel(
                                         allowAutoSave = true,
                                     ),
                                 )?.let { persistRestorableAnalysis(savedStateHandle, it) }
-                                "Scanned photo via ${vision.ocrEngineName}."
+                                str(R.string.scan_banner_scanned_photo, vision.ocrEngineName)
                             }
                         }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: IOException) {
-                        "Could not read selected image file."
+                        str(R.string.scan_banner_read_failed)
                     } catch (_: OutOfMemoryError) {
-                        "Image too large to process on available memory."
+                        str(R.string.scan_banner_oom)
                     } catch (_: SecurityException) {
-                        "Image access permission expired. Re-select or paste label."
+                        str(R.string.scan_banner_perm_expired)
                     } catch (_: RuntimeException) {
-                        "Could not analyze image. Try sharper light or Paste Label."
+                        str(R.string.scan_banner_analyze_failed)
                     } finally {
                         if (bitmap != null && bitmap !== thumbBitmap) bitmap.recycle()
                     }
@@ -533,12 +550,13 @@ class ScanViewModel(
         savedStateHandle[ScanSavedKeys.KEY_USE_DEMO] = nextUseDemo
         savedStateHandle[ScanSavedKeys.KEY_ACTIVE_SAMPLE] = sample.id
         clearRestorableCustomState(savedStateHandle)
+        val sampleTitle = str(sample.titleRes)
         localControls.value =
             localControls.value.copy(
                 scanMode = effectiveMode,
                 useDemoBench = nextUseDemo,
                 activeSampleId = sample.id,
-                statusBanner = if (keepLiveCamera) null else "Loaded sample: ${sample.title}",
+                statusBanner = if (keepLiveCamera) null else str(R.string.scan_banner_loaded_sample, sampleTitle),
             )
         val knownName = sample.barcode?.let { scanHistoryRepository.lookupBarcode(it)?.productName }
         reAnalyzeText(
@@ -548,7 +566,7 @@ class ScanViewModel(
                 metadata =
                 ScanMetadata(
                     detectedBarcode = sample.barcode,
-                    knownBarcodeProductName = knownName ?: sample.title,
+                    knownBarcodeProductName = knownName ?: sampleTitle,
                     ocrEngineLabel = ScanSavedKeys.DEMO_ENGINE_LABEL,
                 ),
                 overrideMode = effectiveMode,
@@ -562,6 +580,7 @@ class ScanViewModel(
         sourceLabel: String,
     ) {
         hasExplicitAnalysisRequest = true
+        val effectiveSource = sourceLabel.ifBlank { str(R.string.scan_source_pasted_label) }
         val clamped = rawText.take(MAX_LABEL_TEXT_CHARS)
         savedStateHandle[ScanSavedKeys.KEY_USE_DEMO] = true
         savedStateHandle[ScanSavedKeys.KEY_ACTIVE_SAMPLE] = null
@@ -573,13 +592,13 @@ class ScanViewModel(
                     localControls.value.copy(
                         useDemoBench = true,
                         activeSampleId = null,
-                        statusBanner = "Analyzed $sourceLabel offline.",
+                        statusBanner = str(R.string.scan_banner_analyzed_source, effectiveSource),
                     )
                 val result =
                     reAnalyzeText(
                         AnalysisRequest(
                             rawText = clamped,
-                            metadata = ScanMetadata(ocrEngineLabel = sourceLabel),
+                            metadata = ScanMetadata(ocrEngineLabel = effectiveSource),
                             previewImage = null,
                             allowAutoSave = true,
                         ),

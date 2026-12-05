@@ -9,6 +9,7 @@ import io.appfactory.labelray.data.repository.FamilyProfileRepository
 import io.appfactory.labelray.data.repository.ScanHistoryRepository
 import io.appfactory.labelray.domain.session.ActiveLabelSession
 import io.appfactory.labelray.platform.AccountAuthRepository
+import io.appfactory.labelray.platform.AppLocaleManager
 import io.appfactory.labelray.platform.EntitlementRepository
 import io.appfactory.labelray.platform.FlavorPlatformFactory
 import io.appfactory.labelray.platform.InAppReviewHelper
@@ -20,6 +21,11 @@ import io.appfactory.labelray.platform.LocalPreviewEntitlementRepository
  */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
+
+    val applicationContext: Context
+        get() = appContext
+
+    fun localizedContext(): Context = AppLocaleManager.localizedContext(appContext)
 
     val database: LabelRayDatabase by lazy { LabelRayDatabase.getInstance(appContext) }
     val catalogRepository: IngredientCatalogRepository by lazy {

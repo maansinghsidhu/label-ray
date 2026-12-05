@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.appfactory.labelray.R
 import io.appfactory.labelray.data.preferences.AppDataStoreProvider
 import io.appfactory.labelray.domain.model.FamilyMemberProfile
 import kotlinx.coroutines.CoroutineScope
@@ -30,7 +31,8 @@ class FossLocalAccountRepository(
     context: Context,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) : AccountAuthRepository {
-    private val dataStore = AppDataStoreProvider.getPreferencesDataStore(context, "foss_local_account")
+    private val appContext = context.applicationContext ?: context
+    private val dataStore = AppDataStoreProvider.getPreferencesDataStore(appContext, "foss_local_account")
     private val nameKey = stringPreferencesKey("local_display_name")
     private val emailKey = stringPreferencesKey("local_note_email")
     private val syncedAtKey = longPreferencesKey("local_synced_at")
@@ -61,31 +63,30 @@ class FossLocalAccountRepository(
         }
     }
 
+    private fun str(
+        resId: Int,
+        vararg args: Any,
+    ): String = AppLocaleManager.localizedContext(appContext).getString(resId, *args)
+
     override suspend fun signInWithGoogle(
         activityContext: Context,
         previewName: String,
         previewEmail: String,
-    ): AuthResult = AuthResult.Error(
-        "This open-source build runs 100% offline. Create an On-Device Vault Profile or export JSON backups.",
-    )
+    ): AuthResult = AuthResult.Error(str(R.string.auth_msg_foss_no_google))
 
     override suspend fun signInWithEmail(
         email: String,
         password: String,
-    ): AuthResult = AuthResult.Error(
-        "This open-source build runs 100% offline with no cloud accounts.",
-    )
+    ): AuthResult = AuthResult.Error(str(R.string.auth_msg_foss_no_email))
 
     override suspend fun createAccountWithEmail(
         displayName: String,
         email: String,
         password: String,
-    ): AuthResult = AuthResult.Error(
-        "This open-source build runs 100% offline with no cloud accounts.",
-    )
+    ): AuthResult = AuthResult.Error(str(R.string.auth_msg_foss_no_email))
 
     override suspend fun sendPasswordReset(email: String): Result<Unit> = Result.failure(
-        UnsupportedOperationException("Cloud password reset is unavailable in the offline FOSS build."),
+        UnsupportedOperationException(str(R.string.auth_msg_foss_no_reset)),
     )
 
     override suspend fun signInLocalProfile(
@@ -121,7 +122,7 @@ class FossLocalAccountRepository(
             _state.value =
                 _state.value.copy(
                     currentUser = profile,
-                    statusMessage = "On-device vault profile saved. All scans and profiles stay 100% offline.",
+                    statusMessage = str(R.string.auth_msg_foss_vault_saved),
                 )
         }
         return AuthResult.Success(profile)
@@ -145,7 +146,7 @@ class FossLocalAccountRepository(
             _state.value =
                 _state.value.copy(
                     currentUser = current.copy(lastSyncedEpochMs = now, lastSyncedProfileCount = profiles.size),
-                    statusMessage = "Saved ${profiles.size} profile(s) to on-device vault.",
+                    statusMessage = str(R.string.auth_msg_foss_synced, profiles.size),
                 )
         }
         return Result.success(profiles.size)
@@ -162,7 +163,7 @@ class FossLocalAccountRepository(
             _state.value =
                 _state.value.copy(
                     currentUser = null,
-                    statusMessage = "Signed out of local vault profile. On-device scans and profiles remain safe.",
+                    statusMessage = str(R.string.auth_msg_foss_signed_out),
                 )
         }
     }
@@ -178,7 +179,7 @@ class FossLocalAccountRepository(
             _state.value =
                 _state.value.copy(
                     currentUser = null,
-                    statusMessage = "Local vault profile removed.",
+                    statusMessage = str(R.string.auth_msg_foss_deleted),
                 )
         }
         return DeleteAccountResult.Success
