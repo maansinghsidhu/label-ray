@@ -133,7 +133,6 @@ class SettingsViewModel(
     private val profileRepository: FamilyProfileRepository,
     private val scanHistoryRepository: ScanHistoryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
-    private val appContext: Context? = null,
 ) : ViewModel() {
     private val selectedPlan = MutableStateFlow(restoreSelectedPlan(savedStateHandle))
     private val pendingReauth = MutableStateFlow(restorePendingReauth(savedStateHandle))
@@ -141,17 +140,8 @@ class SettingsViewModel(
     private val ioErrorHandler =
         CoroutineExceptionHandler { _, _ ->
             localFeedback.value =
-                str(
-                    R.string.settings_error_save,
-                    "Unable to save settings right now. Check available storage.",
-                )
+                settingsStr(preferencesRepository, R.string.settings_error_save)
         }
-
-    private fun str(
-        @StringRes resId: Int,
-        fallback: String,
-        vararg args: Any,
-    ): String = appContext?.let { AppLocaleManager.localizedContext(it).getString(resId, *args) } ?: fallback
 
     private val repoCombo =
         combine(
@@ -209,9 +199,9 @@ class SettingsViewModel(
                     entitlementRepository.setPreviewTier(if (action.enabled) AppTier.PRO else AppTier.FREE)
                     localFeedback.value =
                         if (action.enabled) {
-                            str(R.string.settings_banner_pro_enabled, "LabelRay Pro preview enabled.")
+                            settingsStr(preferencesRepository, R.string.settings_banner_pro_enabled)
                         } else {
-                            str(R.string.settings_banner_free_enabled, "Switched to Free tier.")
+                            settingsStr(preferencesRepository, R.string.settings_banner_free_enabled)
                         }
                 }
             is SettingsAction.SelectPlan -> {
@@ -222,11 +212,11 @@ class SettingsViewModel(
                 val plan = selectedPlan.value
                 viewModelScope.launch {
                     entitlementRepository.setPreviewTier(AppTier.PRO)
-                    val planTitle = str(plan.titleRes, plan.title)
+                    val planTitle = settingsStr(preferencesRepository, plan.titleRes)
                     localFeedback.value =
-                        str(
+                        settingsStr(
+                            preferencesRepository,
                             R.string.settings_banner_plan_active,
-                            "${plan.title} Pro access is now active on this device.",
                             planTitle,
                         )
                 }
@@ -238,17 +228,11 @@ class SettingsViewModel(
                     localFeedback.value =
                         when {
                             result.isFailure ->
-                                str(
-                                    R.string.settings_banner_restore_failed,
-                                    "Couldn't check previous purchases right now. Try again shortly.",
-                                )
+                                settingsStr(preferencesRepository, R.string.settings_banner_restore_failed)
                             tier == AppTier.PRO ->
-                                str(R.string.settings_banner_restore_pro, "Pro entitlement restored.")
+                                settingsStr(preferencesRepository, R.string.settings_banner_restore_pro)
                             else ->
-                                str(
-                                    R.string.settings_banner_restore_free,
-                                    "No previous Pro purchase found; Free features remain ready.",
-                                )
+                                settingsStr(preferencesRepository, R.string.settings_banner_restore_free)
                         }
                 }
             else -> return false
@@ -272,7 +256,7 @@ class SettingsViewModel(
                 viewModelScope.launch(ioErrorHandler) {
                     scanHistoryRepository.clearAllCachedScans()
                     localFeedback.value =
-                        str(R.string.settings_banner_cleared_cache, "Cleared saved scan history cache.")
+                        settingsStr(preferencesRepository, R.string.settings_banner_cleared_cache)
                 }
             SettingsAction.ClearLocalFeedback -> localFeedback.value = null
             else -> return false
@@ -348,9 +332,9 @@ class SettingsViewModel(
             if (reauth.isFailure) {
                 val fallbackMsg =
                     if (method is ReauthMethod.Google) {
-                        str(R.string.settings_error_reauth_google, "Google verification failed.")
+                        settingsStr(preferencesRepository, R.string.settings_error_reauth_google)
                     } else {
-                        str(R.string.settings_error_reauth_password, "Password verification failed.")
+                        settingsStr(preferencesRepository, R.string.settings_error_reauth_password)
                     }
                 updatePendingReauth(
                     current.copy(
@@ -369,10 +353,7 @@ class SettingsViewModel(
             DeleteAccountResult.Success -> {
                 updatePendingReauth(null)
                 localFeedback.value =
-                    str(
-                        R.string.settings_banner_account_deleted,
-                        "Account deleted. Your on-device scans remain safe.",
-                    )
+                    settingsStr(preferencesRepository, R.string.settings_banner_account_deleted)
             }
             is DeleteAccountResult.RequiresRecentLogin -> {
                 updatePendingReauth(
@@ -461,7 +442,6 @@ class SettingsViewModel(
             profileRepository = container.profileRepository,
             scanHistoryRepository = container.scanHistoryRepository,
             savedStateHandle = savedStateHandle,
-            appContext = container.applicationContext,
         )
 
         private fun restoreSelectedPlan(handle: SavedStateHandle): BillingPlan {
@@ -484,3 +464,9 @@ class SettingsViewModel(
         }
     }
 }
+
+private fun settingsStr(
+    preferencesRepository: LabelRayPreferencesRepository,
+    @StringRes resId: Int,
+    vararg args: Any,
+): String = AppLocaleManager.localizedContext(preferencesRepository.appContext).getString(resId, *args)

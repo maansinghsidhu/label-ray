@@ -216,12 +216,6 @@ class ProfilesViewModel(
         }
     }
 
-    private fun str(
-        @StringRes resId: Int,
-        fallback: String,
-        vararg args: Any,
-    ): String = appContext?.let { AppLocaleManager.localizedContext(it).getString(resId, *args) } ?: fallback
-
     private fun addCustomAvoidTerm(
         profileId: Long,
         term: String,
@@ -231,7 +225,8 @@ class ProfilesViewModel(
             localState.value =
                 localState.value.copy(
                     statusMessage =
-                    str(
+                    profilesStr(
+                        appContext,
                         R.string.profiles_error_watchword_short,
                         "Custom avoid watchwords must be at least 2 characters.",
                     ),
@@ -271,7 +266,8 @@ class ProfilesViewModel(
                 localState.value =
                     localState.value.copy(
                         statusMessage =
-                        str(
+                        profilesStr(
+                            appContext,
                             R.string.profiles_pro_required_family,
                             "Multi-member family profiles are included with LabelRay Pro.",
                         ),
@@ -284,7 +280,8 @@ class ProfilesViewModel(
             localState.value =
                 localState.value.copy(
                     statusMessage =
-                    str(
+                    profilesStr(
+                        appContext,
                         R.string.profiles_banner_added_member,
                         "Added family profile \"$name\".",
                         name,
@@ -298,7 +295,12 @@ class ProfilesViewModel(
             entitlementRepository.setPreviewTier(AppTier.PRO)
             localState.value =
                 localState.value.copy(
-                    statusMessage = str(R.string.profiles_banner_pro_unlocked, "LabelRay Pro features unlocked."),
+                    statusMessage =
+                    profilesStr(
+                        appContext,
+                        R.string.profiles_banner_pro_unlocked,
+                        "LabelRay Pro features unlocked.",
+                    ),
                 )
         }
     }
@@ -383,3 +385,10 @@ class ProfilesViewModel(
         }
     }
 }
+
+private fun profilesStr(
+    appContext: Context?,
+    @StringRes resId: Int,
+    fallback: String,
+    vararg args: Any,
+): String = appContext?.let { AppLocaleManager.localizedContext(it).getString(resId, *args) } ?: fallback
