@@ -96,8 +96,26 @@ appId: io.appfactory.labelray
 - tapOn: "E-Numbers"
 - tapOn: "Allergens"
 - tapOn: "Cosmetic INCI"
+- repeat:
+    while:
+      notVisible: "Ambiguous"
+    times: 4
+    commands:
+      - swipe:
+          start: "88%, 32%"
+          end: "18%, 32%"
+          duration: 300
 - tapOn: "Ambiguous"
 - takeScreenshot: maestro-artifacts/buttons/22_glossary_filters
+- repeat:
+    while:
+      notVisible: "All"
+    times: 4
+    commands:
+      - swipe:
+          start: "18%, 32%"
+          end: "88%, 32%"
+          duration: 300
 - tapOn: "All"
 
 - tapOn: "Search E471, casein, carmine, parfum, lanolin..."

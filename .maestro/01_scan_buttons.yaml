@@ -27,30 +27,45 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/03_scan_mode_food
 
-- scrollUntilVisible:
-    element: "Savory Pantry Broth Cube"
-    direction: DOWN
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Savory Pantry Broth Cube"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
 - tapOn: "Savory Pantry Broth Cube"
 - extendedWaitUntil:
     visible: ".*4009876543211.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/04_scan_sample_broth
 
-- scrollUntilVisible:
-    element: "Botanical Barrier Cream INCI"
-    direction: DOWN
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Botanical Barrier Cream INCI"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
 - tapOn: "Botanical Barrier Cream INCI"
 - extendedWaitUntil:
     visible: ".*3600550998877.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/05_scan_sample_inci
 
-- scrollUntilVisible:
-    element: "Paste Label"
-    direction: UP
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Paste Label"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 24%"
+          end: "50%, 42%"
+          duration: 350
 - tapOn: "Paste Label"
 - extendedWaitUntil:
     visible: "Analyze Offline"
@@ -62,19 +77,20 @@ appId: io.appfactory.labelray
 - assertVisible: "Inspect Card"
 - takeScreenshot: maestro-artifacts/buttons/06_scan_paste_analyzed
 
-- scrollUntilVisible:
-    element: "Artisan Oat & Choco Cookie"
-    direction: DOWN
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Artisan Oat & Choco Cookie"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
 - tapOn: "Artisan Oat & Choco Cookie"
 - extendedWaitUntil:
     visible: ".*5012345678900.*"
     timeout: 10000
 
-- scrollUntilVisible:
-    element: "Save Barcode"
-    direction: DOWN
-    timeout: 10000
 - tapOn: "Save Barcode"
 - extendedWaitUntil:
     visible: "Remember Local Barcode"
@@ -85,10 +101,6 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/07_scan_barcode_saved
 
-- scrollUntilVisible:
-    element: "Inspect Card"
-    direction: DOWN
-    timeout: 10000
 - tapOn: ".*Whey.*"
 - extendedWaitUntil:
     visible: "Whey Powder"
@@ -126,27 +138,24 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/10_scan_saved_to_history
 
-- scrollUntilVisible:
-    element: "Pin A"
-    direction: DOWN
-    timeout: 10000
 - tapOn: "Pin A"
 - extendedWaitUntil:
     visible: "Pinned to Compare Slot A."
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/11_scan_pin_a
 
-- scrollUntilVisible:
-    element: "Organic Olive & Fig Oat Bar"
-    direction: DOWN
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Organic Olive & Fig Oat Bar"
+    times: 6
+    commands:
+      - swipe:
+          start: "50%, 42%"
+          end: "50%, 24%"
+          duration: 350
 - tapOn: "Organic Olive & Fig Oat Bar"
 - extendedWaitUntil:
     visible: ".*7290011223344.*"
-    timeout: 10000
-- scrollUntilVisible:
-    element: "Pin B"
-    direction: DOWN
     timeout: 10000
 - tapOn: "Pin B"
 - extendedWaitUntil:
@@ -154,10 +163,6 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/12_scan_pin_b
 
-- scrollUntilVisible:
-    element: "Switch"
-    direction: UP
-    timeout: 10000
 - tapOn: "Switch"
 - extendedWaitUntil:
     visible: "Profiles & Additive Glossary"

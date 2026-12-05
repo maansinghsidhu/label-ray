@@ -23,10 +23,14 @@ REC_PID=$!
 
 MAESTRO_EXIT=0
 if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 -name '*.yaml' -o -name '*.yml')" ]; then
-  maestro test .maestro/ \
-    --format junit \
-    --output maestro-artifacts/maestro-report.xml \
-    --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
+  for flow in $(find .maestro -maxdepth 1 \( -name '*.yaml' -o -name '*.yml' \) | sort); do
+    flow_name=$(basename "$flow" .yaml)
+    echo "=== Running Maestro flow: $flow ==="
+    maestro test "$flow" \
+      --format junit \
+      --output "maestro-artifacts/maestro-${flow_name}.xml" \
+      --debug-output "maestro-artifacts/debug/${flow_name}" || MAESTRO_EXIT=1
+  done
 else
   echo "No .maestro/*.yaml flows found; capturing launch screenshot only."
   adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
@@ -34,8 +38,8 @@ else
 fi
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
-# Collect any Maestro-captured button screenshots written relative to .maestro/ or debug output
-find . -type f -path "*buttons/*.png" ! -path "./maestro-artifacts/buttons/*" -exec cp {} maestro-artifacts/buttons/ \; || true
+# Collect any Maestro-captured button screenshots written relative to .maestro/ (excluding debug dumps)
+find . -type f -path "*buttons/*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "*debug*" -exec cp {} maestro-artifacts/buttons/ \; || true
 echo "Collected button screenshots: $(ls -1 maestro-artifacts/buttons | wc -l)"
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true
