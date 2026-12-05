@@ -23,9 +23,11 @@ REC_PID=$!
 
 MAESTRO_EXIT=0
 if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 -name '*.yaml' -o -name '*.yml')" ]; then
+  mkdir -p maestro-artifacts/debug
   for flow in $(find .maestro -maxdepth 1 \( -name '*.yaml' -o -name '*.yml' \) | sort); do
     flow_name=$(basename "$flow" .yaml)
     echo "=== Running Maestro flow: $flow ==="
+    mkdir -p "maestro-artifacts/debug/${flow_name}"
     maestro test "$flow" \
       --format junit \
       --output "maestro-artifacts/maestro-${flow_name}.xml" \
@@ -38,8 +40,10 @@ else
 fi
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
-# Collect any Maestro-captured button screenshots written relative to .maestro/ (excluding debug dumps)
-find . -type f -path "*buttons/*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "*debug*" -exec cp {} maestro-artifacts/buttons/ \; || true
+# Collect all named button screenshots regardless of where Maestro wrote them (excluding failure step-* dumps)
+echo "Debug PNG locations:"
+find . "$HOME/.maestro" -type f -name "*.png" ! -path "./maestro-artifacts/i18n/*" 2>/dev/null | head -n 30 || true
+find . "$HOME/.maestro" -type f -name "[0-9][0-9]*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "./maestro-artifacts/i18n/*" -exec cp {} maestro-artifacts/buttons/ \; 2>/dev/null || true
 echo "Collected button screenshots: $(ls -1 maestro-artifacts/buttons | wc -l)"
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true
