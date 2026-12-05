@@ -204,7 +204,8 @@ internal suspend fun ScanHistoryRepository.getBarcodeMemoryOnce(): List<BarcodeM
 }
 
 internal suspend fun ScanHistoryRepository.insertScanRecord(record: SavedScanRecord): Long {
-    return withContext(Dispatchers.IO) { scanDao.insert(record.toSanitizedEntity()) }
+    val entity = record.toSanitizedEntity()
+    return withContext(Dispatchers.IO) { scanDao.insert(entity) }
 }
 
 internal fun SavedScanRecord.toSanitizedEntity(): SavedScanEntity = SavedScanEntity(

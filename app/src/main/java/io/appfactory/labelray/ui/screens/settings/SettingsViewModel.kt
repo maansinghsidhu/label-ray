@@ -404,7 +404,8 @@ class SettingsViewModel(
 
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return createInstance(container, SavedStateHandle()) as T
+                val handle = SavedStateHandle()
+                return createInstance(container, handle) as T
             }
         }
 
