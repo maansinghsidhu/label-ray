@@ -109,6 +109,9 @@ appId: io.appfactory.labelray
 - assertVisible: "Explore LabelRay Pro"
 - takeScreenshot: maestro-artifacts/buttons/08_scan_ingredient_sheet
 - back
+- extendedWaitUntil:
+    notVisible: "Profile & Family Triggers"
+    timeout: 10000
 
 - extendedWaitUntil:
     visible: "Inspect Card"
@@ -119,13 +122,16 @@ appId: io.appfactory.labelray
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/09_scan_structured_sheet_free
 - back
+- extendedWaitUntil:
+    notVisible: "Multi-Field Structured Label Parser"
+    timeout: 10000
 
 - extendedWaitUntil:
     visible: "Inspect Card"
     timeout: 10000
 - tapOn:
     text: "Save"
-    below: ".*Whey.*"
+    below: "Inspect Whey, status avoid"
 - extendedWaitUntil:
     visible: "Save Label & Barcode Memory"
     timeout: 10000
