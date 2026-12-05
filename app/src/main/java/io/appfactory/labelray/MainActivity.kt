@@ -118,7 +118,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun isImageSend(mime: String, streamUri: Uri?): Boolean = streamUri != null && (mime.startsWith("image/") || mime.isBlank() || mime == "*/*")
+    private fun isImageSend(
+        mime: String,
+        streamUri: Uri?,
+    ): Boolean {
+        val imageOrWildcard = mime.startsWith("image/") || mime.isBlank() || mime == "*/*"
+        return streamUri != null && imageOrWildcard
+    }
 
     private fun isTextSend(mime: String): Boolean = mime.startsWith("text/") || mime.isBlank() || mime == "*/*"
 

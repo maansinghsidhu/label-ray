@@ -403,7 +403,9 @@ class SettingsViewModel(
             ): T = createInstance(container, extras.createSavedStateHandle()) as T
 
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = createInstance(container, SavedStateHandle()) as T
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return createInstance(container, SavedStateHandle()) as T
+            }
         }
 
         private fun createInstance(
